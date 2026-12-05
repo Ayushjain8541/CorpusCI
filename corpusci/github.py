@@ -1,13 +1,14 @@
 """Run the pilot check on trusted runner code and publish to the exact PR head."""
 import argparse
 from base64 import b64encode
+from contextlib import AbstractContextManager, nullcontext
 from dataclasses import dataclass
 import os
 from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
-from typing import Mapping, Sequence
+from typing import Callable, Mapping, Sequence
 from urllib.parse import urlsplit
 
 from corpusci.__main__ import main as corpusci_main
@@ -41,19 +42,22 @@ class Pull:
 
 
 class GitHubClient:
-    def __init__(self, repository: str, token: str, *, status_token: str):
+    def __init__(
+        self, repository: str, token: str, *, status_token: str | None, status_context: str = STATUS_CONTEXT,
+    ):
         if not valid_web_repo(repository) or not token.strip():
             raise GitHubError("invalid_github_configuration")
-        if not status_token.strip() or status_token == token:
+        if status_token is not None and (not status_token.strip() or status_token == token):
             raise GitHubError("invalid_status_publisher")
         self.repository = repository
+        self.status_context = status_context
         self.api = f"https://api.github.com/repos/{repository}"
         self.headers = {
             "Accept": "application/vnd.github+json",
             "Authorization": f"Bearer {token}",
             "X-GitHub-Api-Version": "2022-11-28",
         }
-        self.status_headers = {**self.headers, "Authorization": f"Bearer {status_token}"}
+        self.status_headers = {**self.headers, "Authorization": f"Bearer {status_token}"} if status_token else None
 
     def get_pull(self, number: int) -> Pull:
         try:
@@ -73,11 +77,13 @@ class GitHubClient:
             raise GitHubError("invalid_pull_response") from error
 
     def post_status(self, commit: str, state: str, target_url: str) -> None:
+        if self.status_headers is None:
+            raise GitHubError("invalid_status_publisher")
         if not COMMIT_ID.fullmatch(commit) or (state != "pending" and state not in STATUS_STATES.values()):
             raise GitHubError("invalid_commit_status")
         try:
             request_json(f"{self.api}/statuses/{commit}", method="POST", headers=self.status_headers, body={
-                "context": STATUS_CONTEXT,
+                "context": self.status_context,
                 "state": state,
                 "target_url": target_url,
                 "description": "CorpusCI source and staged answer checks",
@@ -148,16 +154,24 @@ def _fetch(repo: Path, repository: str, checked: Pull, token: str) -> None:
     _git(repo, "merge-base", "--is-ancestor", checked.base, checked.head)
 
 
-def _check_and_publish(client: GitHubClient, checked: Pull, run_url: str, token: str, summary: Path) -> int:
+def _check_and_publish(
+    client: GitHubClient, checked: Pull, run_url: str, token: str, summary: Path, *,
+    docs_dir: str, start_staging: Callable[[Path, Pull], AbstractContextManager[str]] | None,
+    publish_status: bool,
+) -> int:
     with TemporaryDirectory(prefix="corpusci-pr-") as temporary:
         repo = Path(temporary) / "git"
         repo.mkdir()
         _fetch(repo, client.repository, checked, token)
         output = Path(temporary) / "report"
-        result = corpusci_main([
-            "check", "--repo", str(repo), "--base", checked.base, "--head", checked.head,
-            "--out", str(output), "--web-repo", client.repository,
-        ])
+        try:
+            with (start_staging(repo, checked) if start_staging else nullcontext()) as app_url:
+                result = corpusci_main([
+                    "check", "--repo", str(repo), "--base", checked.base, "--head", checked.head,
+                    "--out", str(output), "--web-repo", client.repository, "--docs-dir", docs_dir,
+                ], app_url=app_url)
+        except (RuntimeError, ValueError) as error:
+            raise GitHubError("cannot_start_or_run_pilot_check") from error
         try:
             report = load_json((output / "report.json").read_text(encoding="utf-8"))
             text = (output / "report.md").read_text(encoding="utf-8")
@@ -175,12 +189,18 @@ def _check_and_publish(client: GitHubClient, checked: Pull, run_url: str, token:
     with summary.open("a", encoding="utf-8") as writer:
         writer.write(text + "\n")
 
-    if not publish_if_current(client, checked, report, run_url):
+    if publish_status and not publish_if_current(client, checked, report, run_url):
         raise GitHubError("status_not_published_current_head_requires_rerun")
     return result
 
 
-def main(argv: Sequence[str] | None = None) -> int:
+def main(
+    argv: Sequence[str] | None = None, *,
+    docs_dir: str = "docs",
+    start_staging: Callable[[Path, Pull], AbstractContextManager[str]] | None = None,
+    status_context: str = STATUS_CONTEXT,
+    publish_status: bool = True,
+) -> int:
     parser = argparse.ArgumentParser(prog="python3 -m corpusci.github")
     parser.add_argument("--repository", required=True)
     parser.add_argument("--pr", type=int, required=True)
@@ -194,15 +214,18 @@ def main(argv: Sequence[str] | None = None) -> int:
         if not summary:
             raise GitHubError("missing_step_summary")
         client = GitHubClient(args.repository, token,
-                              status_token=os.environ.get("CORPUSCI_GITHUB_STATUS_TOKEN", ""))
+                              status_token=os.environ.get("CORPUSCI_GITHUB_STATUS_TOKEN", "") if publish_status else None,
+                              status_context=status_context)
         checked = client.get_pull(args.pr)
         if not _checks_pr(checked) or checked.base != os.environ.get("GITHUB_SHA"):
             raise GitHubError("requires_open_same_repository_pr_at_workflow_base")
-        client.post_status(checked.head, "pending", args.run_url)
+        if publish_status:
+            client.post_status(checked.head, "pending", args.run_url)
         try:
-            return _check_and_publish(client, checked, args.run_url, token, Path(summary))
+            return _check_and_publish(client, checked, args.run_url, token, Path(summary),
+                                      docs_dir=docs_dir, start_staging=start_staging, publish_status=publish_status)
         except (GitHubError, OSError):
-            if client.get_pull(checked.number) == checked:
+            if publish_status and client.get_pull(checked.number) == checked:
                 client.post_status(checked.head, "error", args.run_url)
             raise
     except (GitHubError, OSError) as error:
