@@ -1,0 +1,650 @@
+{
+  "repository": "https://github.com/fastapi/fastapi",
+  "commit": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+  "source_archive": "https://codeload.github.com/fastapi/fastapi/tar.gz/0ff563d328525a8e963d2ecc50e0e63ad737af06",
+  "license": "MIT",
+  "license_source": "https://github.com/fastapi/fastapi/blob/0ff563d328525a8e963d2ecc50e0e63ad737af06/LICENSE",
+  "license_sha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e",
+  "language": "en",
+  "selection": "All tracked .md files recursively under docs/en/docs/ in the pinned archive",
+  "text": "Raw UTF-8 Markdown, no expansion of includes or generated content",
+  "document_count": 159,
+  "documents": [
+    {
+      "path": "docs/en/docs/_llm-test.md",
+      "sha256": "384c47b1755eeef2a43b217aef5f21a0136a001e0517d7739ec03f14963f3dfa"
+    },
+    {
+      "path": "docs/en/docs/about/index.md",
+      "sha256": "b47a19143ea8845206cffb90103e3d1aaf5fc081891acc6c78d6310893b5d3a9"
+    },
+    {
+      "path": "docs/en/docs/advanced/additional-responses.md",
+      "sha256": "28c52600dd7fd914e51a99648cdb6e68552730b98bfea8e5ea6047c753a7e364"
+    },
+    {
+      "path": "docs/en/docs/advanced/additional-status-codes.md",
+      "sha256": "0d98e5a16f84e518f7b08e11f2dc5aa4c1f03a37286e3fe4d3b07bf1022f9d97"
+    },
+    {
+      "path": "docs/en/docs/advanced/advanced-dependencies.md",
+      "sha256": "04ccb47f56792fdcdb462de8337fab3436d38c41d0a06391003446981ed076ba"
+    },
+    {
+      "path": "docs/en/docs/advanced/advanced-python-types.md",
+      "sha256": "cabf2d7ccaa178c7163899e837190bb89e90df1cc03db53acb256e74ab37ff9a"
+    },
+    {
+      "path": "docs/en/docs/advanced/async-tests.md",
+      "sha256": "ed15db0cd641a8102b96b8ddaf6478cf5103efb19b244acb371b7eb9dd3d8f59"
+    },
+    {
+      "path": "docs/en/docs/advanced/behind-a-proxy.md",
+      "sha256": "25f5a7e667a541a38604175f3367269b4f77e2bfa77d41924ea849818ff478a6"
+    },
+    {
+      "path": "docs/en/docs/advanced/custom-response.md",
+      "sha256": "28083ea9bd282e35d0988b748944c3fdcfc2d69ac8c55ad197993a68c474335b"
+    },
+    {
+      "path": "docs/en/docs/advanced/dataclasses.md",
+      "sha256": "3ae17f6058d1e690d5b3196b2609f54322d5d346f5050a282b140e6316e8155a"
+    },
+    {
+      "path": "docs/en/docs/advanced/events.md",
+      "sha256": "bbc4e252c6f2d3b9a7b8569f328790a87000ac699947907fd965e47e15076792"
+    },
+    {
+      "path": "docs/en/docs/advanced/generate-clients.md",
+      "sha256": "a7b70e6e851ca01bb18d6700a4079fe89c22de8072ba15a652f3fa2c354c0c35"
+    },
+    {
+      "path": "docs/en/docs/advanced/index.md",
+      "sha256": "b1f89adea85d3293e397ac6dccc774b4aa04cbc94b5d63604d272bf5c9df7f6c"
+    },
+    {
+      "path": "docs/en/docs/advanced/json-base64-bytes.md",
+      "sha256": "f4c699cd7f5f9a7d1af642c88aca802e30817dbe60ea5fb408d5f17649e81e67"
+    },
+    {
+      "path": "docs/en/docs/advanced/middleware.md",
+      "sha256": "7f5135045004b86a50bc6d8db08b69f055c73af031b1a15f03868e4c340506ff"
+    },
+    {
+      "path": "docs/en/docs/advanced/openapi-callbacks.md",
+      "sha256": "52ef8816972557300d40ffbe05fdbaf7f193e03f6dc6629ee4f24dd744d809ff"
+    },
+    {
+      "path": "docs/en/docs/advanced/openapi-webhooks.md",
+      "sha256": "12f0ceed27aa76a916f6632ab470084d11259a00f11afda572608ce5c61c15f0"
+    },
+    {
+      "path": "docs/en/docs/advanced/opentelemetry.md",
+      "sha256": "6f49c9e11ed8790057163b25ff252e3c6f48d202aa95f76fb412ef8faa4fdb45"
+    },
+    {
+      "path": "docs/en/docs/advanced/path-operation-advanced-configuration.md",
+      "sha256": "98401952d5a5dcb99c059c8e9cbf41cb6555a27a57ed929549434eead5f7a71e"
+    },
+    {
+      "path": "docs/en/docs/advanced/request-body-limits.md",
+      "sha256": "7a9a7fc4fba406d5a8897c5b0dcdafe7e030fb9b925770c8cc8fb5386c704482"
+    },
+    {
+      "path": "docs/en/docs/advanced/response-change-status-code.md",
+      "sha256": "8fa0d26f3e9d5e7f77f8d917958e7485c59389057e34c38c3a047fcc2a677008"
+    },
+    {
+      "path": "docs/en/docs/advanced/response-cookies.md",
+      "sha256": "c949687cbc70cd1511f51a6d8a1817e94277009c3d16acaa7e98ab67d2e7b505"
+    },
+    {
+      "path": "docs/en/docs/advanced/response-directly.md",
+      "sha256": "d4c7e7e040ec1ce923703595a78f6bde056c68bfebed779c9b39f05f5cbf90bb"
+    },
+    {
+      "path": "docs/en/docs/advanced/response-headers.md",
+      "sha256": "f742ad1dc4c068527db6c686367e7ff11e89dd9acbfa9956b61b240de564aa56"
+    },
+    {
+      "path": "docs/en/docs/advanced/security/http-basic-auth.md",
+      "sha256": "0a3bb9546f8054419968b310500879aee419aff72ca4b2c8fbf99a53e71e4264"
+    },
+    {
+      "path": "docs/en/docs/advanced/security/index.md",
+      "sha256": "533f365dfe52ab453074e3ccf4e551a5dad6620028aa7ab1787cc24f5dc5e415"
+    },
+    {
+      "path": "docs/en/docs/advanced/security/oauth2-scopes.md",
+      "sha256": "2f544820482bf8c2f3398bdcbf5704eb9ef1f14738d98512369b69a3763e1469"
+    },
+    {
+      "path": "docs/en/docs/advanced/settings.md",
+      "sha256": "979f0a7a259bc128383096b01241595760d29688841d18cbe95e7a3cf1589706"
+    },
+    {
+      "path": "docs/en/docs/advanced/stream-data.md",
+      "sha256": "f2236244fecf992cd5a26dc58e2060c47f1f99febdfdd73e973e7b97569ded36"
+    },
+    {
+      "path": "docs/en/docs/advanced/strict-content-type.md",
+      "sha256": "e56b1477e6963682f83d9e7359a5a389d22c1bccd1f2c879f120f703902ab9ce"
+    },
+    {
+      "path": "docs/en/docs/advanced/sub-applications.md",
+      "sha256": "c9a327efb4ea3654a503a16a4fd3f2ee662fa26f4bd253bc758233610e00f3d4"
+    },
+    {
+      "path": "docs/en/docs/advanced/templates.md",
+      "sha256": "31e1d81a6e8e289a22aa5c6d2b20cddbf507c1b8c8d17a6293efd6f01b7a77bd"
+    },
+    {
+      "path": "docs/en/docs/advanced/testing-dependencies.md",
+      "sha256": "e47d7ded4a25aad464ad4e237d375285762846e55039b27d0c661559f44dd710"
+    },
+    {
+      "path": "docs/en/docs/advanced/testing-events.md",
+      "sha256": "e54ad0e1175f4e08d65dfdd1765d0e2aedd89f81afc06be99ef646103799eb89"
+    },
+    {
+      "path": "docs/en/docs/advanced/testing-websockets.md",
+      "sha256": "e6d24beb7d8d3a77ff728c9c792ea856f1c590d20b28dca829bb67014dfb87cf"
+    },
+    {
+      "path": "docs/en/docs/advanced/using-request-directly.md",
+      "sha256": "0c0823d63fcdb4fab91165d7852797f41f35bd8f5c133997e1fe3f02ab11a46d"
+    },
+    {
+      "path": "docs/en/docs/advanced/websockets.md",
+      "sha256": "1ab125c65801ab9ef029ac5a3bbbcbd36e48d59b31ceecfb2960640eebf20f1b"
+    },
+    {
+      "path": "docs/en/docs/advanced/wsgi.md",
+      "sha256": "ae2c14def40da4b3fadd0a6a6f9598f5c16b1b6af548cad593d54c26687001bb"
+    },
+    {
+      "path": "docs/en/docs/agent-banner.md",
+      "sha256": "2ec16592177611850f50d93e5b5ee86cb64b097b48986fa9ea304358e32bd610"
+    },
+    {
+      "path": "docs/en/docs/ai-development.md",
+      "sha256": "e217ae20d2a4d665d4d0b925584e0583332208ff37c74069e9509f9f9534733f"
+    },
+    {
+      "path": "docs/en/docs/alternatives.md",
+      "sha256": "7b733200900f4ed3885c719c95bc50e40dbe00dcbe9b5466de8d3d6b7ea45475"
+    },
+    {
+      "path": "docs/en/docs/async.md",
+      "sha256": "5c112ab0e608d07324b13d9e8e61f670a932437a159d34e6a73779f65bfc9960"
+    },
+    {
+      "path": "docs/en/docs/benchmarks.md",
+      "sha256": "8834332af09b28fdee2c2490a8f9422b8f6d4952d4fd0517edf7a09f213608c6"
+    },
+    {
+      "path": "docs/en/docs/contributing.md",
+      "sha256": "6dc18b05e194e864a9fd0353ae68bf89d66a531517306a38687f7b2d1b577126"
+    },
+    {
+      "path": "docs/en/docs/deployment/cloud.md",
+      "sha256": "dbd7b0dfca7df7e9dc2fd864050e1c88ff5c2cc54ecea77ae5626b1041423974"
+    },
+    {
+      "path": "docs/en/docs/deployment/concepts.md",
+      "sha256": "cd6e86bb5725fed1807b343a17b302ea8b1106b9049326b63707de499e2ee606"
+    },
+    {
+      "path": "docs/en/docs/deployment/docker.md",
+      "sha256": "0337b98d51778755f59aa1b96ba319f0decc20136f3b3ff1b7547619a5c71100"
+    },
+    {
+      "path": "docs/en/docs/deployment/fastapicloud.md",
+      "sha256": "2b1367d719cb81aaff9bd51e1d75de96ddb5e376245b1ef78ba07fe54d3756c5"
+    },
+    {
+      "path": "docs/en/docs/deployment/https.md",
+      "sha256": "96ab47d0bdd57399bc93fcf44877c6849e7f0513377273e25f783b5bb3117ad6"
+    },
+    {
+      "path": "docs/en/docs/deployment/index.md",
+      "sha256": "db01bbd0f4bc3cb78acaeec8a4a7ba94f11b4ca08acbd78d5f56f466cab0f1c0"
+    },
+    {
+      "path": "docs/en/docs/deployment/manually.md",
+      "sha256": "092f1a9a7b85634c20c2fd9a709f274201d109accdf620ccda12ff7be285c410"
+    },
+    {
+      "path": "docs/en/docs/deployment/server-workers.md",
+      "sha256": "5b4bd1b6afe1c9ef70bd210aa101ce386f6c48ee9f8c97e4066ab667545b74da"
+    },
+    {
+      "path": "docs/en/docs/deployment/versions.md",
+      "sha256": "be142679260fcd584d5b67d82099ef853ff095b0ba9b436d464794c08ab20432"
+    },
+    {
+      "path": "docs/en/docs/editor-support.md",
+      "sha256": "0129f93f962812b8868c7d5db2df9e9e6be79c7574c9db6ecbb53fcad6fb5454"
+    },
+    {
+      "path": "docs/en/docs/environment-variables.md",
+      "sha256": "a2e41b48587953b605929203b7ab6c4cec51e6bec79c22e8b2c55aa37b356277"
+    },
+    {
+      "path": "docs/en/docs/external-links.md",
+      "sha256": "169ce77a08238c80a1ef51ba77ebf14c542bc4e641830789d7604a9ce38d76d8"
+    },
+    {
+      "path": "docs/en/docs/fastapi-cli.md",
+      "sha256": "ad3860dd30364ab774324d61580dd2b7b175e28a0a3fbd3fc1b2c5ec779ffe3f"
+    },
+    {
+      "path": "docs/en/docs/fastapi-people.md",
+      "sha256": "2381d7e4dce0bc2a9c9f61ca0c41d3e4bb49238ba80ed2490c5455599316a994"
+    },
+    {
+      "path": "docs/en/docs/features.md",
+      "sha256": "ceab6dbf056ac5aa7fc8be04f9b124d4e707f56342c62c300835cda9af094c2f"
+    },
+    {
+      "path": "docs/en/docs/help-fastapi.md",
+      "sha256": "e62936152a7bd13f0736c9232b88e26bf793426b2480888024a15740b17b2b2f"
+    },
+    {
+      "path": "docs/en/docs/history-design-future.md",
+      "sha256": "c557c39563c2d67ce6516d0753aa9e12b22e6208d066c698dfbf59b2c269e16a"
+    },
+    {
+      "path": "docs/en/docs/how-to/authentication-error-status-code.md",
+      "sha256": "bc9913a8337366520584825c53b6dfe9d45bffd5209aafb6834eb8c12cf81c6a"
+    },
+    {
+      "path": "docs/en/docs/how-to/conditional-openapi.md",
+      "sha256": "b73412e57dab947f1199b20ec196eebc7d489030bc280fe3e04d987a3b6824f8"
+    },
+    {
+      "path": "docs/en/docs/how-to/configure-swagger-ui.md",
+      "sha256": "726198f071374e270dd513acd2a2ce2746cd648fb845fae69a5bbb28a2c58af0"
+    },
+    {
+      "path": "docs/en/docs/how-to/custom-docs-ui-assets.md",
+      "sha256": "81535ba4afc378fbfcb73b543eedc69f683fd3abc9fbef84c20b3b7656cd18af"
+    },
+    {
+      "path": "docs/en/docs/how-to/custom-request-and-route.md",
+      "sha256": "f22f7309453123859584576d2c566edbfddf2ccf44285d5d987289171a057857"
+    },
+    {
+      "path": "docs/en/docs/how-to/extending-openapi.md",
+      "sha256": "a101fcc2d2a1595c55bbfe1c8bf4509319832d457f7ce1b6269d5c3833a800c2"
+    },
+    {
+      "path": "docs/en/docs/how-to/general.md",
+      "sha256": "e500a3aabb5ea2498feea2dd4eb8bab22546a1f7c29b5ca3fd7dfd485eb0351e"
+    },
+    {
+      "path": "docs/en/docs/how-to/graphql.md",
+      "sha256": "fe103fde3a61f9badf26cadc7ee0d99f6c49d90364ef2f3d103cc1ddae981263"
+    },
+    {
+      "path": "docs/en/docs/how-to/index.md",
+      "sha256": "def013c4e40ea6573fa8a87beaa0fc7867b84b8ce8138936fca25f25c8d06e95"
+    },
+    {
+      "path": "docs/en/docs/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+      "sha256": "05ce70438b3a3e28a73db9828bdb7c5f91d6b3e811f50145273ffea111cf8c43"
+    },
+    {
+      "path": "docs/en/docs/how-to/separate-openapi-schemas.md",
+      "sha256": "51c83c504660ced85c74e0000088842cb3f212610c319d991b22c9907a7320bd"
+    },
+    {
+      "path": "docs/en/docs/how-to/testing-database.md",
+      "sha256": "9e6f3d9e2344cc927bd48e4ac8b7cb30b7acec46887a25778c602fef132b159d"
+    },
+    {
+      "path": "docs/en/docs/index.md",
+      "sha256": "16ee17123cbc82849d01ead37201be5da6a9272b15d3e9a8682938607cbaf056"
+    },
+    {
+      "path": "docs/en/docs/learn/index.md",
+      "sha256": "accb670db6bc727d40aca998f2cef1a6c510c0f76cf5d9b84bf5c39e45dbfb72"
+    },
+    {
+      "path": "docs/en/docs/management.md",
+      "sha256": "f7a2054cb40fae265b595a3797dc08a9ae20789fe84977f52d7f76c14ed256e0"
+    },
+    {
+      "path": "docs/en/docs/newsletter.md",
+      "sha256": "cda957d4cf844d0b63ffa6b57822a6ed7d4670cc7ba33f3a80141ec9d0166f12"
+    },
+    {
+      "path": "docs/en/docs/project-generation.md",
+      "sha256": "100e076b86ce3c10b8b434e6de36632436dc83a9009fbe595c699a8c6aaf2b2c"
+    },
+    {
+      "path": "docs/en/docs/python-types.md",
+      "sha256": "2481c22eea5676d681cdd8c6bf863234965fb9ef7abe79b700c516988359ac44"
+    },
+    {
+      "path": "docs/en/docs/reference/apirouter.md",
+      "sha256": "7fc7c1b8504cdb80e8ab1fcf232e12b45a9a4b06d2603bca45b32afb44995c7e"
+    },
+    {
+      "path": "docs/en/docs/reference/background.md",
+      "sha256": "895ad7f9418b148b66ecd9a50b66e02bc1bf55a0f4abb0b6db87090ec60122d1"
+    },
+    {
+      "path": "docs/en/docs/reference/dependencies.md",
+      "sha256": "7c4376a61fa086d3d8cfbfe59e80e401ba50aaf6149a0fec4c1d457008841444"
+    },
+    {
+      "path": "docs/en/docs/reference/encoders.md",
+      "sha256": "1da15322f32044f832a48395b252c975d4fdf227f15c44be05d2f0de6d57341a"
+    },
+    {
+      "path": "docs/en/docs/reference/exceptions.md",
+      "sha256": "409cadc3d831c4487ed7b67277cac93f91a8494a7827009cc3150aff264a0f50"
+    },
+    {
+      "path": "docs/en/docs/reference/fastapi.md",
+      "sha256": "24ae7edeabea12e47165c6026470a201b261c67ea108f762ef4faff756b72504"
+    },
+    {
+      "path": "docs/en/docs/reference/httpconnection.md",
+      "sha256": "fa08fcde919ccc974cab1fc4228e3f32da33172d006a31306f019ad95bb74cbb"
+    },
+    {
+      "path": "docs/en/docs/reference/index.md",
+      "sha256": "153c1466906b1b0b31ac74273b1da7a1887b9384e2ec386b56051dd51d650afa"
+    },
+    {
+      "path": "docs/en/docs/reference/middleware.md",
+      "sha256": "cd65f3b4089c7dc3471549c08cbce75c279875400bc5febbd9bc37030b9e1131"
+    },
+    {
+      "path": "docs/en/docs/reference/openapi/docs.md",
+      "sha256": "b33fe420bac7a66e3ed06f242d5001c47f0d35be5fcd8bea9e43e2a7f829865d"
+    },
+    {
+      "path": "docs/en/docs/reference/openapi/index.md",
+      "sha256": "3c0b3bcf377c4701e62dcde0c58194c90885d66f11f1f7fd577e63aada0f9d71"
+    },
+    {
+      "path": "docs/en/docs/reference/openapi/models.md",
+      "sha256": "edcc6862b45c3c393494c66db826080da6125afb4cbe13f9d05c182db49a45ab"
+    },
+    {
+      "path": "docs/en/docs/reference/parameters.md",
+      "sha256": "205cda636e7a52445ae377baddff4f81a1c5337b9bfa7ed8e61379cefc98d4e8"
+    },
+    {
+      "path": "docs/en/docs/reference/request.md",
+      "sha256": "0ce7d18cde49f128ebf837f9cd601736aab9ba6f6b0effec70188e2fe66ab75e"
+    },
+    {
+      "path": "docs/en/docs/reference/response.md",
+      "sha256": "fffc4a258731280cb16ff0af65a9865d9755ecdf26340bcc36b45508cbef1560"
+    },
+    {
+      "path": "docs/en/docs/reference/responses.md",
+      "sha256": "6ef59328b4a2ecc399c5e366f8ac098311792e12f428f2c43de0be55f2f86282"
+    },
+    {
+      "path": "docs/en/docs/reference/security/index.md",
+      "sha256": "7ada99ce8cc1150a0ec6723958bcc377a51ed7afddd1cf9f00593c15a2a96dc1"
+    },
+    {
+      "path": "docs/en/docs/reference/sse.md",
+      "sha256": "9181734adce713f41d7bd3f6079f0c60842e0200b5ffc3ffd6cc03f99657eba0"
+    },
+    {
+      "path": "docs/en/docs/reference/staticfiles.md",
+      "sha256": "1a70b7a256609449b572980901b2afefc157cb4361ed436dd96d1c43da8787f8"
+    },
+    {
+      "path": "docs/en/docs/reference/status.md",
+      "sha256": "9b7a73cf2afbb76cc22678027f5240c6c676b65bd0ba68a06586e1fe75d86ac3"
+    },
+    {
+      "path": "docs/en/docs/reference/templating.md",
+      "sha256": "fed7923444090e924caa677c451b93920a5d84a6c5b1b71e0c8c5c2bb927ffeb"
+    },
+    {
+      "path": "docs/en/docs/reference/testclient.md",
+      "sha256": "5c2c07456342432f90fd3596262011d9f318d6de98ea9027c6ecb12f9b6aee71"
+    },
+    {
+      "path": "docs/en/docs/reference/uploadfile.md",
+      "sha256": "977f6f171246d09756fc71a52e3129e312f3480b8043b9e6930f55afe61eb40b"
+    },
+    {
+      "path": "docs/en/docs/reference/websockets.md",
+      "sha256": "a7c65db4bd585c2057badb95d059d0d34c408fc906721960fa67a7640b7e13d6"
+    },
+    {
+      "path": "docs/en/docs/release-notes.md",
+      "sha256": "311c6e70e2432d4af7c05de9303cf65dcca0858e9975afe8de365ff5b96457a5"
+    },
+    {
+      "path": "docs/en/docs/resources/index.md",
+      "sha256": "620b83b00fa7bd7c3a6ffa4c1675232f08c7662806847b2bb6769b3ef45e4303"
+    },
+    {
+      "path": "docs/en/docs/translation-banner.md",
+      "sha256": "55f3f738430273583b97595d37ca427e42f55eb0d546fdee2ce4a8840e4b1a46"
+    },
+    {
+      "path": "docs/en/docs/translations.md",
+      "sha256": "ea75834d82cca26c8b89381bba93000938d17b7f882ded58ee2fc81b15059905"
+    },
+    {
+      "path": "docs/en/docs/tutorial/background-tasks.md",
+      "sha256": "2e822de65be155162bd0e3b410503e63be6f9838064fc3c971dd394335df8aa4"
+    },
+    {
+      "path": "docs/en/docs/tutorial/bigger-applications.md",
+      "sha256": "779545cc4d693ef5c07c1d304f916cb8f072f23355467d8edb76ad1a27d8a436"
+    },
+    {
+      "path": "docs/en/docs/tutorial/body-fields.md",
+      "sha256": "09d3ce7b11549944923750a55c94e912bc661cdd9fc67feb98b6f10369f18ba3"
+    },
+    {
+      "path": "docs/en/docs/tutorial/body-multiple-params.md",
+      "sha256": "ef4a0598b4640b2a836501444addc3c76b4a16882e7b00970502255d0c95f010"
+    },
+    {
+      "path": "docs/en/docs/tutorial/body-nested-models.md",
+      "sha256": "76c0b2e28c6dd92556ee8331fc438eee442dd6df8a1d71f655491276af038455"
+    },
+    {
+      "path": "docs/en/docs/tutorial/body-updates.md",
+      "sha256": "47851de8f8acce5d4d85da0fed66a839a814897ffa01b69d45c45d1afb72c746"
+    },
+    {
+      "path": "docs/en/docs/tutorial/body.md",
+      "sha256": "c6a169cc7d6c273457811a905acab92edc2db7755445991ca694aaca57645cbc"
+    },
+    {
+      "path": "docs/en/docs/tutorial/cookie-param-models.md",
+      "sha256": "f3ca7fc80ef07f721da2245b723b2181aa9e69a37c2694c3592ec3c88ea72a1a"
+    },
+    {
+      "path": "docs/en/docs/tutorial/cookie-params.md",
+      "sha256": "8adba2a96a9cb7a142281760f190908dc1c4ca7fee8d099e4cf9af6023b7a423"
+    },
+    {
+      "path": "docs/en/docs/tutorial/cors.md",
+      "sha256": "e22353c42a79d2e4f1fc4de52ea21148121dc1107cc78a8af927c20e3a51016a"
+    },
+    {
+      "path": "docs/en/docs/tutorial/debugging.md",
+      "sha256": "5290ab730afc0c24df1ad90c4a9cf89004c9403d6a723c321e1e5ceac1bdf488"
+    },
+    {
+      "path": "docs/en/docs/tutorial/dependencies/classes-as-dependencies.md",
+      "sha256": "8fe5d10ccc81f2c50968b5fc6e660c213dd1b8fbb77c57c74bb7b0e7259b1577"
+    },
+    {
+      "path": "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+      "sha256": "70ac33b60615550663a82a1b3cbedcb18641857ce663a01d30d093f1ad444b18"
+    },
+    {
+      "path": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+      "sha256": "dbf51641d9e67e54a1eb9d08c144aff71b41a2c4285faaf95ea73a5feb5d3a53"
+    },
+    {
+      "path": "docs/en/docs/tutorial/dependencies/global-dependencies.md",
+      "sha256": "e0d1193ef92c42a0b9f804b74af814e55f0acb6561cb415f63ac7d063b7e2923"
+    },
+    {
+      "path": "docs/en/docs/tutorial/dependencies/index.md",
+      "sha256": "8fa701ac03aa4d71accac607f58e11e355793e33253734398393a7891a92e806"
+    },
+    {
+      "path": "docs/en/docs/tutorial/dependencies/sub-dependencies.md",
+      "sha256": "fb5f022e4726e6f83e0fd2956bfb1d23a483c641bbd5142fdc8991a70a4c977b"
+    },
+    {
+      "path": "docs/en/docs/tutorial/encoder.md",
+      "sha256": "795afb65a57ff333bfd1a479498bb3007ddb65acbc296324d76ad577dcdd47c8"
+    },
+    {
+      "path": "docs/en/docs/tutorial/extra-data-types.md",
+      "sha256": "0fde7d8736126dfa6175740effa9f49bf7188c5234932e94d468ebe9c0f49bd5"
+    },
+    {
+      "path": "docs/en/docs/tutorial/extra-models.md",
+      "sha256": "675d48cfabec31048fa7abf0bc0e73d8e52a1d8b9015a80c8fcdc9568bd857c4"
+    },
+    {
+      "path": "docs/en/docs/tutorial/first-steps.md",
+      "sha256": "d5ad797fb65e7cb856cd6ff8561de588e9e3541e50978d9e8d4d674bfb1bb56c"
+    },
+    {
+      "path": "docs/en/docs/tutorial/frontend.md",
+      "sha256": "868599ad227dd8621f0c87bf385be851683be6188274053d8910ea70df50b238"
+    },
+    {
+      "path": "docs/en/docs/tutorial/handling-errors.md",
+      "sha256": "02631dd41c0067e7e09090693d99211bb76f089e267db897e87df37be6717b2f"
+    },
+    {
+      "path": "docs/en/docs/tutorial/header-param-models.md",
+      "sha256": "0486066d53b5ba82eb0cbad2a5359551130a919dbc55a8d2a410b36e373ef0e5"
+    },
+    {
+      "path": "docs/en/docs/tutorial/header-params.md",
+      "sha256": "6c7b021eb4ab9af536bd6b07cf9ec2ec5e87c36f56feae2ef9f7ab44423516e3"
+    },
+    {
+      "path": "docs/en/docs/tutorial/index.md",
+      "sha256": "60dee1f6297d2c980b0017a56aa1f9d7ad726cc42e860d4156a549abd82392a8"
+    },
+    {
+      "path": "docs/en/docs/tutorial/metadata.md",
+      "sha256": "6c8cea05fd1c9a6ffda4addb65fd26c857a4cda29fcf034886f5405c8f971d1f"
+    },
+    {
+      "path": "docs/en/docs/tutorial/middleware.md",
+      "sha256": "cbeaadf4e1a352dcb8f4373f94223f834ff53409626c63094311d92ad739c151"
+    },
+    {
+      "path": "docs/en/docs/tutorial/path-operation-configuration.md",
+      "sha256": "059ba43489690a51df4d1cfe2e77153650d3b553e59f5ce14356e17a9902a04a"
+    },
+    {
+      "path": "docs/en/docs/tutorial/path-params-numeric-validations.md",
+      "sha256": "57ec8cc17cd226cf1456a132a76f58df0e3429209235619a3bc57ec6e4e37812"
+    },
+    {
+      "path": "docs/en/docs/tutorial/path-params.md",
+      "sha256": "3a7d794074c198916ffb114c2b95814cc8e988120663a3876133d82138147279"
+    },
+    {
+      "path": "docs/en/docs/tutorial/query-param-models.md",
+      "sha256": "63bbbc5880a429815e75aaf6a7a16c39550655399382a1fc50cda99a707e0b10"
+    },
+    {
+      "path": "docs/en/docs/tutorial/query-params-str-validations.md",
+      "sha256": "4b4a8e9918e40e915f8e39155ca5acff4bbb517423859b55d8146411efe88cca"
+    },
+    {
+      "path": "docs/en/docs/tutorial/query-params.md",
+      "sha256": "e992ad7135f43859d186dfd87b5cdeb47c97251fef7ede0d41c749be2162010e"
+    },
+    {
+      "path": "docs/en/docs/tutorial/request-files.md",
+      "sha256": "a3796a64708a8bb58c8bf847ad3db61b7afa5065eeccb20f96a58eebc3dbf060"
+    },
+    {
+      "path": "docs/en/docs/tutorial/request-form-models.md",
+      "sha256": "5fd864ef77bfccaa8e58204927fe158279ae75689a0d5df8cfd7b79c0603c826"
+    },
+    {
+      "path": "docs/en/docs/tutorial/request-forms-and-files.md",
+      "sha256": "e042ee9117f062e40b3af5625253d9fb43e3483118560165362cafc57732cc09"
+    },
+    {
+      "path": "docs/en/docs/tutorial/request-forms.md",
+      "sha256": "31a0d46965c44c90010f43d7b95d9fa78a0c0799b64a119cf36a8bc5202ac681"
+    },
+    {
+      "path": "docs/en/docs/tutorial/response-model.md",
+      "sha256": "20b443e3c8a83615c7ffd4b493a36e60c7fdd7d4455b5bc2a8bb272a7db4c2f3"
+    },
+    {
+      "path": "docs/en/docs/tutorial/response-status-code.md",
+      "sha256": "9ba821b5a9ea30375dafa6d0c977ff4bcafc96b2ff08f240b9e10b709056d599"
+    },
+    {
+      "path": "docs/en/docs/tutorial/schema-extra-example.md",
+      "sha256": "7759b710e1bc7e6b0f8efc9d600628f03933aa087e70240d94ef3a2b77933ab6"
+    },
+    {
+      "path": "docs/en/docs/tutorial/security/first-steps.md",
+      "sha256": "869cd38783f91ccecc407ffadc477556997d918e432a07666952655ad22bdb11"
+    },
+    {
+      "path": "docs/en/docs/tutorial/security/get-current-user.md",
+      "sha256": "d927ba0bca8eefa9fea7e34a2de16d0d3a69cc37aa9fc6f7d84b187d48ab1b9f"
+    },
+    {
+      "path": "docs/en/docs/tutorial/security/index.md",
+      "sha256": "6c316110d145e16cc08e6e3caff00ebe7247470e85af3ce212d1ba3391092da8"
+    },
+    {
+      "path": "docs/en/docs/tutorial/security/oauth2-jwt.md",
+      "sha256": "c7c0dfee0213c7cc4c72ef7a088425231cd10787ce651d2acf7aafaf61f69e19"
+    },
+    {
+      "path": "docs/en/docs/tutorial/security/simple-oauth2.md",
+      "sha256": "99c0601a7bdaca603ffc1599936be647824c4d08a9b75a8ceeebb35a3c2601d5"
+    },
+    {
+      "path": "docs/en/docs/tutorial/server-sent-events.md",
+      "sha256": "5b9e589cbc6ae387ceb3f3f11f38e9c958d28a135f42682406564108193501ae"
+    },
+    {
+      "path": "docs/en/docs/tutorial/sql-databases.md",
+      "sha256": "1d04c154caa6414de3e496959803d08e5ecce30a8582331a49a6fdbdd59d17c7"
+    },
+    {
+      "path": "docs/en/docs/tutorial/static-files.md",
+      "sha256": "f9ca5b775d78169fa527b4ae0d2fb6182bdf13337eea59ae7f6e85f149c976bd"
+    },
+    {
+      "path": "docs/en/docs/tutorial/stream-json-lines.md",
+      "sha256": "852907bdae0fedb09e82e12687c8311f5a9d964bb0c9e99449a02f150de1dc6d"
+    },
+    {
+      "path": "docs/en/docs/tutorial/testing.md",
+      "sha256": "f241b926ac6f2e4cab5d53046862c5eff65b3f776f3ec5ec7bc217edd1c83e4e"
+    },
+    {
+      "path": "docs/en/docs/virtual-environments.md",
+      "sha256": "c8b41132d9979b10fdb6e469f87f3c0425fec59b710336d2e4e053007ec40dcc"
+    }
+  ]
+}
