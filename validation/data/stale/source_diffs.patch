@@ -1,0 +1,219 @@
+## D01 · fact change with same-file controls
+
+--- a/docs/en/docs/advanced/request-body-limits.md
++++ b/docs/en/docs/advanced/request-body-limits.md
+@@ -47 +47 @@
+-* `max_fields` sets the maximum number of text fields. The default is 1,000.
++* `max_fields` sets the maximum number of text fields. The default is 750.
+
+## D02 · fact change with meaning-preserving control
+
+--- a/docs/en/docs/advanced/settings.md
++++ b/docs/en/docs/advanced/settings.md
+@@ -69 +69 @@
+-Then, when you create an instance of that `Settings` class (in this case, in the `settings` object), Pydantic will read the environment variables in a case-insensitive way, so, an upper-case variable `APP_NAME` will still be read for the attribute `app_name`.
++Then, when you create an instance of that `Settings` class (in this case, in the `settings` object), Pydantic will look up the environment variables in a case-insensitive way, so, an upper-case variable `APP_NAME` will still be read for the attribute `app_name`.
+@@ -123 +123 @@
+-And the `items_per_user` would keep its default value of `50`.
++And the `items_per_user` would keep its default value of `25`.
+
+## D03 · new unresolved source
+
+--- /dev/null
++++ b/docs/en/docs/advanced/base64-export-note.md
+@@ -0,0 +1,3 @@
++# JSON bytes export note
++
++For choosing JSON bytes serialization in the FastAPI Pydantic bytes example, use hex for outgoing bytes. This peer guide covers the same release.
+
+## S01 · two changed facts and an unchanged qualifier
+
+--- a/docs/en/docs/advanced/request-body-limits.md
++++ b/docs/en/docs/advanced/request-body-limits.md
+@@ -17 +17 @@
+-**FastAPI** counts the bytes it reads, even if the client sends the body in chunks without a `Content-Length` header. If a read exceeds the limit, FastAPI stops reading and returns an HTTP **413 Content Too Large** response if the response hasn't started yet.
++**FastAPI** counts the bytes it reads, even if the client sends the body in chunks without a `Content-Length` header. If a read exceeds the limit, FastAPI stops reading and returns an HTTP **422 Unprocessable Content** response if the response hasn't started yet.
+@@ -33 +33 @@
+-If the middleware passes the request to a mounted app, the mounted app's limit also applies to the bytes already read.
++If the middleware passes the request to a mounted app, the mounted app starts counting from the bytes it reads itself and excludes any bytes already read by the parent.
+
+## S02 · fallback change and withdrawn requirement
+
+--- a/docs/en/docs/advanced/additional-responses.md
++++ b/docs/en/docs/advanced/additional-responses.md
+@@ -182 +182 @@
+-Notice that you have to return the image using a `FileResponse` directly.
++For the PNG example, directly returning a FileResponse is optional. A normal Response carrying image/png bytes is also supported.
+@@ -190 +190 @@
+-But if you have specified a custom response class with `None` as its media type, FastAPI will use `application/json` for any additional response that has an associated model.
++But if you have specified a custom response class with `None` as its media type, FastAPI will use `application/octet-stream` for any additional response that has an associated model.
+
+## S03 · multi-claim telemetry change
+
+--- a/docs/en/docs/advanced/opentelemetry.md
++++ b/docs/en/docs/advanced/opentelemetry.md
+@@ -109 +109 @@
+-By default, request traces include spans for resolving dependencies, running your path operation function, serializing the response, and running each task in FastAPI's `BackgroundTasks`. These spans use the same provider and exporters.
++By default, FastAPI records only the HTTP request span. Enable operation_spans to add dependency resolution, path operation execution and response serialization spans.
+@@ -141 +141 @@
+-| `operation_spans` | Add spans for request operations | `True` |
++| `operation_spans` | Add spans for request operations | `False` |
+
+## S04 · changed callback contract with adjacent stable facts
+
+--- a/docs/en/docs/advanced/path-operation-advanced-configuration.md
++++ b/docs/en/docs/advanced/path-operation-advanced-configuration.md
+@@ -21 +21 @@
+-The function receives each `APIRoute` and returns the `operationId` to use for that path operation.
++The function receives an APIRoute and a second argument containing the HTTP verb, and returns the operationId to use for that path operation.
+
+## S05 · rephrasing, relocation, and narrowed stream input
+
+--- a/docs/en/docs/advanced/stream-data.md
++++ b/docs/en/docs/advanced/stream-data.md
+@@ -31 +31 @@
+-You can also use regular `def` functions (without `async`), and use `yield` the same way.
++A synchronous path-operation function defined with regular def can also yield chunks.
+@@ -36,0 +37,2 @@
++As FastAPI will not try to convert the data to JSON with Pydantic or serialize it in any way, in this case, the type annotation is only for your editor and tools to use, it won't be used by FastAPI.
++
+@@ -38,2 +39,0 @@
+-
+-As FastAPI will not try to convert the data to JSON with Pydantic or serialize it in any way, in this case, the type annotation is only for your editor and tools to use, it won't be used by FastAPI.
+@@ -47 +47 @@
+-One of the main use cases would be to stream `bytes` instead of strings, you can of course do it.
++Binary streaming accepts bytes chunks only. Strings must be encoded before they are yielded.
+
+## S06 · multi-claim proxy schema defaults change
+
+--- a/docs/en/docs/advanced/behind-a-proxy.md
++++ b/docs/en/docs/advanced/behind-a-proxy.md
+@@ -370 +370 @@
+-If you pass a custom list of `servers` and there's a `root_path` (because your API lives behind a proxy), **FastAPI** will insert a "server" with this `root_path` at the beginning of the list.
++If you pass a custom list of `servers` and there's a `root_path` (because your API lives behind a proxy), **FastAPI** will insert a "server" with this `root_path` at the end of the list.
+@@ -421 +421 @@
+-If you don't specify the `servers` parameter and `root_path` is equal to `/`, the `servers` property in the generated OpenAPI schema will be omitted entirely by default, which is the equivalent of a single server with a `url` value of `/`.
++When no servers parameter is passed and root_path is /, FastAPI emits an explicit OpenAPI server with URL /.
+
+## S07 · superseding guidance with unchanged quoted text moved
+
+--- a/docs/en/docs/how-to/configure-swagger-ui.md
++++ b/docs/en/docs/how-to/configure-swagger-ui.md
+@@ -15 +15 @@
+-Without changing the settings, syntax highlighting is enabled by default:
++For the current Swagger UI release, syntax highlighting is disabled by default.
+@@ -46,0 +47,4 @@
++## Legacy UI defaults
++
++Without changing the settings, syntax highlighting is enabled by default:
++
+
+## S08 · conflicting peer source and whitespace control
+
+--- /dev/null
++++ b/docs/en/docs/advanced/dataclass-compatibility-note.md
+@@ -0,0 +1,5 @@
++# Dataclass compatibility note
++
++Peer guidance for the same FastAPI release: response_model must be a Pydantic model; standard dataclasses cannot serve as response_model values.
++
++Peer guidance also says standard dataclasses cannot be combined into nested data structures with other type annotations. This note carries the same authority as the Dataclasses guide.
+--- a/docs/en/docs/advanced/dataclasses.md
++++ b/docs/en/docs/advanced/dataclasses.md
+@@ -33 +33 @@
+-You can also use `dataclasses` in the `response_model` parameter:
++You can also use `dataclasses`  in the  `response_model` parameter:
+
+## S09 · one alternative edited while another remains
+
+--- a/docs/en/docs/advanced/wsgi.md
++++ b/docs/en/docs/advanced/wsgi.md
+@@ -15 +15 @@
+-You need to import `WSGIMiddleware` from `a2wsgi`.
++For the current WSGI integration, import WSGIMiddleware from edge_wsgi.
+@@ -19 +19 @@
+-And then mount that under a path.
++Mount the wrapped application at the path you choose.
+
+## S10 · genuine FastAPI commit changing sibling parameter behavior
+
+--- a/docs/en/docs/release-notes.md
++++ b/docs/en/docs/release-notes.md
+@@ -8,0 +9,4 @@
++
++Query, header, cookie, and form parameter models now apply their `extra` configuration to all submitted fields in the same parameter location, consistent with Pydantic behavior. This includes fields declared in other models, individual parameters, or dependencies, which were previously excluded.
++
++With `extra="forbid"`, fields outside the model are rejected even if another parameter declares them. With `extra="allow"`, those fields are included as model extras. With the default `extra="ignore"`, they are ignored.
+--- a/docs/en/docs/tutorial/cookie-param-models.md
++++ b/docs/en/docs/tutorial/cookie-param-models.md
+@@ -78 +78 @@
+-Parameters declared elsewhere in the same operation or its dependencies are not treated as extra fields of a model. Undeclared cookie parameters still follow the model's `extra` configuration.
++Each model's `extra` configuration applies to all cookie parameters, including those declared in other models or dependencies. With `extra="forbid"`, any cookie outside that model is rejected. With `extra="allow"`, those cookies are included as model extras.
+--- a/docs/en/docs/tutorial/header-param-models.md
++++ b/docs/en/docs/tutorial/header-param-models.md
+@@ -74 +74 @@
+-Parameters declared elsewhere in the same operation or its dependencies are not treated as extra fields of a model. Undeclared header parameters still follow the model's `extra` configuration.
++Each model's `extra` configuration applies to all header parameters, including those declared in other models or dependencies. With `extra="forbid"`, any header outside that model is rejected. With `extra="allow"`, those headers are included as model extras.
+--- a/docs/en/docs/tutorial/query-param-models.md
++++ b/docs/en/docs/tutorial/query-param-models.md
+@@ -72 +72 @@
+-There are no `pagination` or `filters` keys in the query string. Each model receives its own fields, and Pydantic applies its defaults, field validators, and model validators. The same applies when the models or individual parameters are declared in dependencies.
++There are no `pagination` or `filters` keys in the query string. Each model validates the query parameters independently, with its own defaults, field validators, and model validators. The same applies when the models or individual parameters are declared in dependencies.
+@@ -76 +76 @@
+-With `extra="forbid"`, parameters declared elsewhere in the same operation or its dependencies are allowed. Undeclared parameters are still rejected. With `extra="allow"`, undeclared parameters are included as model extras. Parameters belonging only to other declarations are not included. An unused alternative alias of a model's own field still follows that model's extra-field policy.
++Each model's `extra` configuration applies to all query parameters, including those declared in other models or dependencies. With `extra="forbid"`, any parameter outside that model is rejected. With `extra="allow"`, those parameters are included as model extras.
+@@ -90 +90 @@
+-Unknown parameters follow the model's `extra` configuration. Ignored extras do not make the model present.
++Extra parameters follow the model's `extra` configuration. Ignored extras do not make the model present.
+--- a/docs/en/docs/tutorial/request-form-models.md
++++ b/docs/en/docs/tutorial/request-form-models.md
+@@ -84 +84,3 @@
+-The client sends `name`, `tags`, and `token` as form fields. Each model receives its own fields and validates them independently.
++The client sends `name`, `tags`, and `token` as form fields. Each model validates the form fields independently.
++
++Each model's `extra` configuration applies to all form fields, including fields and files declared in other parameters or dependencies. With `extra="forbid"`, any field outside that model is rejected. With `extra="allow"`, those fields are included as model extras.
+@@ -98 +100 @@
+-Unknown fields follow the model's `extra` configuration. Ignored extras do not make the model present.
++Extra fields follow the model's `extra` configuration. Ignored extras do not make the model present.
+
+## S11 · genuine FastAPI commit restoring omitted checkbox defaults
+
+--- a/docs/en/docs/release-notes.md
++++ b/docs/en/docs/release-notes.md
+@@ -8,0 +9,6 @@
++
++Omitted `bool` and `bool | None` form fields now use their declared defaults or produce missing-field errors, consistent with other fields and Pydantic behavior. FastAPI no longer infers `False` for omitted booleans. This applies to individual form parameters, form models, and unions of form models.
++
++Omitted boolean model fields are excluded from `model_dump(exclude_unset=True)`, and their defaults no longer count as submitted fields during union selection. Default factories and `validate_default` follow the usual rules.
++
++For HTML checkboxes, declare a boolean with a default of `False`. See [Boolean Form Fields](https://fastapi.tiangolo.com/tutorial/request-forms/#boolean-form-fields).
+--- a/docs/en/docs/tutorial/request-form-models.md
++++ b/docs/en/docs/tutorial/request-form-models.md
+@@ -31 +31 @@
+-Boolean fields follow the same [omission rules](request-forms.md#boolean-form-fields) as individual form parameters.
++For [HTML checkboxes](request-forms.md#boolean-form-fields), declare boolean fields with a default of `False`.
+--- a/docs/en/docs/tutorial/request-forms.md
++++ b/docs/en/docs/tutorial/request-forms.md
+@@ -49 +49 @@
+-Browsers omit unchecked checkboxes. **FastAPI** treats omitted `bool` and `bool | None` form fields as `False`, even when their default is `True` or `None`.
++Browsers omit unchecked checkboxes when submitting HTML forms. Declare a boolean form parameter with a default of `False` to receive `False` when unchecked:
+@@ -51 +51,3 @@
+-For JSON requests and direct Pydantic validation, required fields and defaults work as usual.
++{* ../../docs_src/request_forms/tutorial002_an_py310.py hl[9] *}
++
++A checked checkbox sends its value, which defaults to `"on"`. **FastAPI** accepts `"on"` as `True`.
+
+## S12 · identical snapshots negative control
+
+(identical snapshots)
+
+## S13 · unresolved new claims in another file
+
+--- /dev/null
++++ b/docs/en/docs/how-to/openapi-schema-build-note.md
+@@ -0,0 +1,5 @@
++# OpenAPI schema build note
++
++Parallel documentation for this same release says get_openapi uses OpenAPI 3.0.3 by default.
++
++Parallel documentation also says the custom OpenAPI recipe rebuilds the schema for each request and ignores app.openapi_schema. This note and the extending OpenAPI guide have equal standing.

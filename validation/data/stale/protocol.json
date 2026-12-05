@@ -1,0 +1,18 @@
+{
+  "model": "qwen3.8:27b",
+  "provider": "NUS SoCLaaS",
+  "endpoint": "https://soclaas-api.comp.nus.edu.sg/v1",
+  "temperature": 0,
+  "max_tokens": 320,
+  "branch_depth": 6,
+  "candidate_depth": 8,
+  "uncached_repeats": 3,
+  "minimum_outdated_review_recall": 0.9,
+  "minimum_inference_savings_vs_full": 0.5,
+  "max_extra_valid_reviews_vs_full": 2,
+  "minimum_additional_outdated_caught_vs_retrieval": 1,
+  "max_extra_valid_reviews_vs_retrieval": 2,
+  "label_status": "provisional_reference_labels_and_links",
+  "trigger": "Path, enclosing heading or whitespace-normalized chunk text changes, or any change in their ordered list. Position-only moves are ignored when that ordered list remains identical.",
+  "decision": "Across each uncached repeat, preserve every outdated case surfaced by the full judge, reach at least 90% absolute outdated review recall, save at least half its candidate judge calls, and require no more than two additional reviews of valid cases. Prefer retrieval-only if it meets the gate and a hybrid cannot add at least one outdated case at no more than two extra valid-case reviews compared with retrieval-only in every repeat."
+}

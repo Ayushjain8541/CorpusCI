@@ -1,0 +1,323 @@
+{
+  "repository": "https://github.com/fastapi/fastapi",
+  "license": "MIT",
+  "archive_sha256": {
+    "0ff563d328525a8e963d2ecc50e0e63ad737af06": "087c1ddf5945d3f61805f1aaa7552a8f618c9a7285d722a562e99f2b1d799a12",
+    "ce6ee83e5411b98582e996e47edf7870418a68f4": "de0051d1fc95d3cccec336dc5f4ac5cc527a43d7071120cf66c8147b03cdbb08",
+    "91a335ce946c7a832da973f2acf69b8876594216": "9ba5b1ce085afbe78ffa0998eaf828c7a75ff44cf4f16f6e0d69ba38709a38ef",
+    "69ddc2badf9da1123bba4d360225ae6b085985f6": "9da64e7fa8957c7498c70eb5fca3dbd43f2b10b351a26ca2e59408f5973ec034",
+    "f02ef4900bacc28942a051b95b9719c5002a7858": "7679314854d8d6cb8be4188b24be7e334ca1c39193ba383dddaab012d9a665bf"
+  },
+  "scenarios": [
+    {
+      "id": "D01",
+      "split": "dev",
+      "kind": "fact change with same-file controls",
+      "base_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "candidate_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "fixtures": [],
+      "edits": [
+        {
+          "path": "docs/en/docs/advanced/request-body-limits.md",
+          "before": "* `max_fields` sets the maximum number of text fields. The default is 1,000.",
+          "after": "* `max_fields` sets the maximum number of text fields. The default is 750."
+        }
+      ],
+      "base_hash": "a6d219c3f46ccedf79741ace9fdef1e338119a4c0c4ba676f457621665dd8451",
+      "candidate_hash": "f11d34b171c3875ad81cd9989339334a17bb718125804f55dae6ab4b72c7edb8"
+    },
+    {
+      "id": "D02",
+      "split": "dev",
+      "kind": "fact change with meaning-preserving control",
+      "base_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "candidate_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "fixtures": [],
+      "edits": [
+        {
+          "path": "docs/en/docs/advanced/settings.md",
+          "before": "And the `items_per_user` would keep its default value of `50`.",
+          "after": "And the `items_per_user` would keep its default value of `25`."
+        },
+        {
+          "path": "docs/en/docs/advanced/settings.md",
+          "before": "Then, when you create an instance of that `Settings` class (in this case, in the `settings` object), Pydantic will read the environment variables in a case-insensitive way, so, an upper-case variable `APP_NAME` will still be read for the attribute `app_name`.",
+          "after": "Then, when you create an instance of that `Settings` class (in this case, in the `settings` object), Pydantic will look up the environment variables in a case-insensitive way, so, an upper-case variable `APP_NAME` will still be read for the attribute `app_name`."
+        }
+      ],
+      "base_hash": "a6d219c3f46ccedf79741ace9fdef1e338119a4c0c4ba676f457621665dd8451",
+      "candidate_hash": "b6cc9565239fd0550b1b11d8af0252197df58831690f433079067ff5c682c660"
+    },
+    {
+      "id": "D03",
+      "split": "dev",
+      "kind": "new unresolved source",
+      "base_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "candidate_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "fixtures": [],
+      "edits": [
+        {
+          "path": "docs/en/docs/advanced/base64-export-note.md",
+          "before": null,
+          "after": "# JSON bytes export note\n\nFor choosing JSON bytes serialization in the FastAPI Pydantic bytes example, use hex for outgoing bytes. This peer guide covers the same release.\n"
+        }
+      ],
+      "base_hash": "a6d219c3f46ccedf79741ace9fdef1e338119a4c0c4ba676f457621665dd8451",
+      "candidate_hash": "c28057af52bfd15282626bc44162ba8184507b46e21d7d603b58f98bbb65f1b0"
+    },
+    {
+      "id": "S01",
+      "split": "held_out",
+      "kind": "two changed facts and an unchanged qualifier",
+      "base_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "candidate_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "fixtures": [],
+      "edits": [
+        {
+          "path": "docs/en/docs/advanced/request-body-limits.md",
+          "before": "**FastAPI** counts the bytes it reads, even if the client sends the body in chunks without a `Content-Length` header. If a read exceeds the limit, FastAPI stops reading and returns an HTTP **413 Content Too Large** response if the response hasn't started yet.",
+          "after": "**FastAPI** counts the bytes it reads, even if the client sends the body in chunks without a `Content-Length` header. If a read exceeds the limit, FastAPI stops reading and returns an HTTP **422 Unprocessable Content** response if the response hasn't started yet."
+        },
+        {
+          "path": "docs/en/docs/advanced/request-body-limits.md",
+          "before": "If the middleware passes the request to a mounted app, the mounted app's limit also applies to the bytes already read.",
+          "after": "If the middleware passes the request to a mounted app, the mounted app starts counting from the bytes it reads itself and excludes any bytes already read by the parent."
+        }
+      ],
+      "base_hash": "a6d219c3f46ccedf79741ace9fdef1e338119a4c0c4ba676f457621665dd8451",
+      "candidate_hash": "d49adebf51b3e1addec573b818cf09b990f8b799463ddb4235ce6e9f1d2116f7"
+    },
+    {
+      "id": "S02",
+      "split": "held_out",
+      "kind": "fallback change and withdrawn requirement",
+      "base_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "candidate_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "fixtures": [],
+      "edits": [
+        {
+          "path": "docs/en/docs/advanced/additional-responses.md",
+          "before": "Notice that you have to return the image using a `FileResponse` directly.",
+          "after": "For the PNG example, directly returning a FileResponse is optional. A normal Response carrying image/png bytes is also supported."
+        },
+        {
+          "path": "docs/en/docs/advanced/additional-responses.md",
+          "before": "But if you have specified a custom response class with `None` as its media type, FastAPI will use `application/json` for any additional response that has an associated model.",
+          "after": "But if you have specified a custom response class with `None` as its media type, FastAPI will use `application/octet-stream` for any additional response that has an associated model."
+        }
+      ],
+      "base_hash": "a6d219c3f46ccedf79741ace9fdef1e338119a4c0c4ba676f457621665dd8451",
+      "candidate_hash": "804d68d33b6de3f128d15a630173719501465afb9bb1b4c7ccc784f8b617415b"
+    },
+    {
+      "id": "S03",
+      "split": "held_out",
+      "kind": "multi-claim telemetry change",
+      "base_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "candidate_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "fixtures": [],
+      "edits": [
+        {
+          "path": "docs/en/docs/advanced/opentelemetry.md",
+          "before": "By default, request traces include spans for resolving dependencies, running your path operation function, serializing the response, and running each task in FastAPI's `BackgroundTasks`. These spans use the same provider and exporters.",
+          "after": "By default, FastAPI records only the HTTP request span. Enable operation_spans to add dependency resolution, path operation execution and response serialization spans."
+        },
+        {
+          "path": "docs/en/docs/advanced/opentelemetry.md",
+          "before": "| `operation_spans` | Add spans for request operations | `True` |",
+          "after": "| `operation_spans` | Add spans for request operations | `False` |"
+        }
+      ],
+      "base_hash": "a6d219c3f46ccedf79741ace9fdef1e338119a4c0c4ba676f457621665dd8451",
+      "candidate_hash": "166db3ed3710256623c925a911520ddc5b1fe290104309eaa9f706d3354b26d7"
+    },
+    {
+      "id": "S04",
+      "split": "held_out",
+      "kind": "changed callback contract with adjacent stable facts",
+      "base_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "candidate_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "fixtures": [],
+      "edits": [
+        {
+          "path": "docs/en/docs/advanced/path-operation-advanced-configuration.md",
+          "before": "The function receives each `APIRoute` and returns the `operationId` to use for that path operation.",
+          "after": "The function receives an APIRoute and a second argument containing the HTTP verb, and returns the operationId to use for that path operation."
+        }
+      ],
+      "base_hash": "a6d219c3f46ccedf79741ace9fdef1e338119a4c0c4ba676f457621665dd8451",
+      "candidate_hash": "1a3afb797124b1564ed9aa165e97c95c8a37153e6518b13bae5818343627ec44"
+    },
+    {
+      "id": "S05",
+      "split": "held_out",
+      "kind": "rephrasing, relocation, and narrowed stream input",
+      "base_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "candidate_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "fixtures": [],
+      "edits": [
+        {
+          "path": "docs/en/docs/advanced/stream-data.md",
+          "before": "You don't really need to declare the return type annotation for streaming binary data.\n\nAs FastAPI will not try to convert the data to JSON with Pydantic or serialize it in any way, in this case, the type annotation is only for your editor and tools to use, it won't be used by FastAPI.",
+          "after": "As FastAPI will not try to convert the data to JSON with Pydantic or serialize it in any way, in this case, the type annotation is only for your editor and tools to use, it won't be used by FastAPI.\n\nYou don't really need to declare the return type annotation for streaming binary data."
+        },
+        {
+          "path": "docs/en/docs/advanced/stream-data.md",
+          "before": "You can also use regular `def` functions (without `async`), and use `yield` the same way.",
+          "after": "A synchronous path-operation function defined with regular def can also yield chunks."
+        },
+        {
+          "path": "docs/en/docs/advanced/stream-data.md",
+          "before": "One of the main use cases would be to stream `bytes` instead of strings, you can of course do it.",
+          "after": "Binary streaming accepts bytes chunks only. Strings must be encoded before they are yielded."
+        }
+      ],
+      "base_hash": "a6d219c3f46ccedf79741ace9fdef1e338119a4c0c4ba676f457621665dd8451",
+      "candidate_hash": "998a6332b9994491bcc362c9803e17eb3b1b5c9ea8e578a88225fb01a21538ff"
+    },
+    {
+      "id": "S06",
+      "split": "held_out",
+      "kind": "multi-claim proxy schema defaults change",
+      "base_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "candidate_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "fixtures": [],
+      "edits": [
+        {
+          "path": "docs/en/docs/advanced/behind-a-proxy.md",
+          "before": "If you pass a custom list of `servers` and there's a `root_path` (because your API lives behind a proxy), **FastAPI** will insert a \"server\" with this `root_path` at the beginning of the list.",
+          "after": "If you pass a custom list of `servers` and there's a `root_path` (because your API lives behind a proxy), **FastAPI** will insert a \"server\" with this `root_path` at the end of the list."
+        },
+        {
+          "path": "docs/en/docs/advanced/behind-a-proxy.md",
+          "before": "If you don't specify the `servers` parameter and `root_path` is equal to `/`, the `servers` property in the generated OpenAPI schema will be omitted entirely by default, which is the equivalent of a single server with a `url` value of `/`.",
+          "after": "When no servers parameter is passed and root_path is /, FastAPI emits an explicit OpenAPI server with URL /."
+        }
+      ],
+      "base_hash": "a6d219c3f46ccedf79741ace9fdef1e338119a4c0c4ba676f457621665dd8451",
+      "candidate_hash": "756d1bfc6a735a37bf2c07abee68c22d66aecb3d180a674b2199dc83fcaf7e6f"
+    },
+    {
+      "id": "S07",
+      "split": "held_out",
+      "kind": "superseding guidance with unchanged quoted text moved",
+      "base_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "candidate_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "fixtures": [],
+      "edits": [
+        {
+          "path": "docs/en/docs/how-to/configure-swagger-ui.md",
+          "before": "Without changing the settings, syntax highlighting is enabled by default:",
+          "after": "For the current Swagger UI release, syntax highlighting is disabled by default."
+        },
+        {
+          "path": "docs/en/docs/how-to/configure-swagger-ui.md",
+          "before": "You can override any of them by setting a different value in the argument `swagger_ui_parameters`.",
+          "after": "You can override any of them by setting a different value in the argument `swagger_ui_parameters`.\n\n## Legacy UI defaults\n\nWithout changing the settings, syntax highlighting is enabled by default:"
+        }
+      ],
+      "base_hash": "a6d219c3f46ccedf79741ace9fdef1e338119a4c0c4ba676f457621665dd8451",
+      "candidate_hash": "28166c28f767696aea9f39b9aedd9ed8795e16b6b231d6138c229be495acf6d7"
+    },
+    {
+      "id": "S08",
+      "split": "held_out",
+      "kind": "conflicting peer source and whitespace control",
+      "base_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "candidate_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "fixtures": [],
+      "edits": [
+        {
+          "path": "docs/en/docs/advanced/dataclasses.md",
+          "before": "You can also use `dataclasses` in the `response_model` parameter:",
+          "after": "You can also use `dataclasses`  in the  `response_model` parameter:"
+        },
+        {
+          "path": "docs/en/docs/advanced/dataclass-compatibility-note.md",
+          "before": null,
+          "after": "# Dataclass compatibility note\n\nPeer guidance for the same FastAPI release: response_model must be a Pydantic model; standard dataclasses cannot serve as response_model values.\n\nPeer guidance also says standard dataclasses cannot be combined into nested data structures with other type annotations. This note carries the same authority as the Dataclasses guide.\n"
+        }
+      ],
+      "base_hash": "a6d219c3f46ccedf79741ace9fdef1e338119a4c0c4ba676f457621665dd8451",
+      "candidate_hash": "b74bd43a30f88431803a4101731a39e1e7f4b9481ef6aa7cca64864b2f938c3d"
+    },
+    {
+      "id": "S09",
+      "split": "held_out",
+      "kind": "one alternative edited while another remains",
+      "base_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "candidate_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "fixtures": [
+        {
+          "path": "docs/en/docs/how-to/wsgi-migration-notes.md",
+          "before": null,
+          "after": "# WSGI migration notes\n\nFor this FastAPI release, import WSGIMiddleware from a2wsgi. These integration notes and the WSGI guide are peers.\n\nAfter wrapping a WSGI application, mount it under a URL path.\n"
+        }
+      ],
+      "edits": [
+        {
+          "path": "docs/en/docs/advanced/wsgi.md",
+          "before": "You need to import `WSGIMiddleware` from `a2wsgi`.",
+          "after": "For the current WSGI integration, import WSGIMiddleware from edge_wsgi."
+        },
+        {
+          "path": "docs/en/docs/advanced/wsgi.md",
+          "before": "And then mount that under a path.",
+          "after": "Mount the wrapped application at the path you choose."
+        }
+      ],
+      "base_hash": "c32b605e178a8d730bfa6d2df71b12cf529d98bd325d48fa2df65898150c7c95",
+      "candidate_hash": "94d30f6c311765e4a60e3f3e58e1a7f9c5ecdd6c6fac364a1fdd5a60093bcc9a"
+    },
+    {
+      "id": "S10",
+      "split": "held_out",
+      "kind": "genuine FastAPI commit changing sibling parameter behavior",
+      "base_revision": "ce6ee83e5411b98582e996e47edf7870418a68f4",
+      "candidate_revision": "91a335ce946c7a832da973f2acf69b8876594216",
+      "fixtures": [],
+      "edits": [],
+      "base_hash": "83db99dd3d86353017f145729adeb1d6cbeab21f092f40ee6ee74de1b6f92c3f",
+      "candidate_hash": "13974694b01976b1ed79d7432c9666c7b3bad1fad89d047eefb7d58c0e41afb3"
+    },
+    {
+      "id": "S11",
+      "split": "held_out",
+      "kind": "genuine FastAPI commit restoring omitted checkbox defaults",
+      "base_revision": "69ddc2badf9da1123bba4d360225ae6b085985f6",
+      "candidate_revision": "f02ef4900bacc28942a051b95b9719c5002a7858",
+      "fixtures": [],
+      "edits": [],
+      "base_hash": "81415a138796bf8ac95f242a7025e462c4ffac6df63b9f317f7988e997af68a0",
+      "candidate_hash": "b6419badd4317b851101b3135c123e4f1eefc9d96425645f772590237f9932d6"
+    },
+    {
+      "id": "S12",
+      "split": "held_out",
+      "kind": "identical snapshots negative control",
+      "base_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "candidate_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "fixtures": [],
+      "edits": [],
+      "base_hash": "a6d219c3f46ccedf79741ace9fdef1e338119a4c0c4ba676f457621665dd8451",
+      "candidate_hash": "a6d219c3f46ccedf79741ace9fdef1e338119a4c0c4ba676f457621665dd8451"
+    },
+    {
+      "id": "S13",
+      "split": "held_out",
+      "kind": "unresolved new claims in another file",
+      "base_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "candidate_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "fixtures": [],
+      "edits": [
+        {
+          "path": "docs/en/docs/how-to/openapi-schema-build-note.md",
+          "before": null,
+          "after": "# OpenAPI schema build note\n\nParallel documentation for this same release says get_openapi uses OpenAPI 3.0.3 by default.\n\nParallel documentation also says the custom OpenAPI recipe rebuilds the schema for each request and ignores app.openapi_schema. This note and the extending OpenAPI guide have equal standing.\n"
+        }
+      ],
+      "base_hash": "a6d219c3f46ccedf79741ace9fdef1e338119a4c0c4ba676f457621665dd8451",
+      "candidate_hash": "5d62c6921d28c26bd801a5bdd405dd73df3d39cf4b027723fa6adf2787ac4660"
+    }
+  ]
+}
