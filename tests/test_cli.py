@@ -1,0 +1,155 @@
+import json
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import os
+from pathlib import Path
+from socketserver import TCPServer
+import subprocess
+import sys
+import tempfile
+import threading
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class LoopbackServer(ThreadingHTTPServer):
+    def server_bind(self):
+        TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address
+
+
+class CliTests(unittest.TestCase):
+    def setUp(self):
+        work = tempfile.TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.repo = Path(work.name)
+        self.git("init", "-q")
+        self.git("config", "user.name", "CorpusCI Test")
+        self.git("config", "user.email", "test@example.invalid")
+        self.doc = self.repo / "docs/refunds.md"
+        self.doc.parent.mkdir()
+        self.case_file = self.repo / "corpusci/cases.jsonl"
+        self.case_file.parent.mkdir()
+        self.doc.write_text("# Refunds\nReturns qualify for 30 days.\n")
+        self.write_case("30 days")
+        self.base = self.commit()
+        self.doc.write_text("# Refunds\nReturns qualify for 14 days.\n")
+        self.head = self.commit()
+        self.write_case("14 days")
+        self.revised_head = self.commit()
+
+        self.app_calls = []
+        self.app_answer = "30 days"
+        self.index_digest = None
+        self.judge_fault = None
+        owner = self
+
+        class Service(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def do_POST(self):
+                payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                if self.path == "/app":
+                    owner.app_calls.append(payload)
+                    reply = {"answer": owner.app_answer, "indexed_source_sha256": owner.index_digest}
+                elif self.path == "/v1/chat/completions":
+                    data = json.loads(payload["messages"][-1]["content"])
+                    expected = data["expected_answer"]
+                    if "evidence" in data:
+                        supported = any(expected in evidence["text"] for evidence in data["evidence"])
+                        verdict = {"status": "SUPPORTED" if supported else "POTENTIALLY_OUTDATED",
+                                   "sources": [1]}
+                    else:
+                        verdict = {"status": "MATCH" if data["actual_answer"] == expected else "MISMATCH"}
+                    if owner.judge_fault == "redirect":
+                        self.send_response(307)
+                        self.send_header("Location", "/app")
+                        self.end_headers()
+                        return
+                    reply = {"choices": [{"message": {"content": json.dumps(verdict)},
+                                         "finish_reason": owner.judge_fault or "stop"}]}
+                else:
+                    self.send_error(404)
+                    return
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps(reply).encode())
+
+        self.server = LoopbackServer(("127.0.0.1", 0), Service)
+        self.addCleanup(self.server.server_close)
+        thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        thread.start()
+        self.addCleanup(thread.join, 5)
+        self.addCleanup(self.server.shutdown)
+        address = f"http://127.0.0.1:{self.server.server_port}"
+        self.env = dict(os.environ, CORPUSCI_JUDGE_URL=address + "/v1", CORPUSCI_JUDGE_MODEL="fake",
+                        CORPUSCI_JUDGE_TOKEN="test-only", CORPUSCI_APP_URL=address + "/app",
+                        CORPUSCI_APP_TOKEN="test-only", NO_PROXY="127.0.0.1")
+
+    def write_case(self, answer):
+        self.case_file.write_text(json.dumps({"id": "refund", "question": "How long is the refund period?",
+                                              "expected_answer": answer}) + "\n")
+
+    def git(self, *args):
+        return subprocess.check_output(["git", "-C", str(self.repo), *args], text=True).strip()
+
+    def commit(self):
+        self.git("add", "-A")
+        self.git("commit", "-qm", "fixture")
+        return self.git("rev-parse", "HEAD")
+
+    def cli(self, *args):
+        return subprocess.run([sys.executable, "-m", "corpusci", *args], cwd=ROOT,
+                              env=self.env, text=True, capture_output=True, timeout=15)
+
+    def check(self, head, name):
+        out = self.repo / name
+        result = self.cli("check", "--repo", str(self.repo), "--base", self.base, "--head", head,
+                          "--out", str(out), "--web-repo", "example/pilot")
+        return result, out
+
+    def report(self, out):
+        return json.loads((out / "report.json").read_text())
+
+    def test_refund_pr_reaches_review_then_fail_then_pass(self):
+        source_id = self.cli("source-id", "--repo", str(self.repo), "--commit", self.head)
+        self.assertEqual(source_id.returncode, 0, source_id.stderr)
+        self.index_digest = source_id.stdout.strip()
+        unresolved, unresolved_out = self.check(self.head, "review")
+        incorrect, _ = self.check(self.revised_head, "old-answer")
+        self.app_answer = "14 days"
+        ok, out = self.check(self.revised_head, "new-answer")
+
+        self.assertEqual([unresolved.returncode, incorrect.returncode, ok.returncode], [2, 1, 0])
+        self.assertEqual(len(self.app_calls), 2)
+        self.assertEqual(self.app_calls[0]["source_sha256"], self.index_digest)
+        report = self.report(out)
+        self.assertEqual(report["candidate_commit"], self.revised_head)
+        self.assertEqual(report["candidate_source_sha256"], self.index_digest)
+        self.assertEqual(report["cases"][0]["app_status"], "MATCH")
+        self.assertEqual(self.report(unresolved_out)["cases"][0]["source"]["verdict"], "POTENTIALLY_OUTDATED")
+        markdown = (out / "report.md").read_text()
+        self.assertIn(f"/blob/{self.revised_head}/docs/refunds.md#L", markdown)
+
+    def test_source_id_and_incomplete_input(self):
+        self.case_file.unlink()
+        no_eval = self.commit()
+        source_id = self.cli("source-id", "--repo", str(self.repo), "--commit", no_eval)
+        self.assertEqual(source_id.returncode, 0, source_id.stderr)
+        self.assertRegex(source_id.stdout.strip(), r"^[0-9a-f]{64}$")
+        self.assertEqual(len(source_id.stdout.splitlines()), 1)
+        broken, out = self.check(no_eval, "broken")
+        self.assertEqual(broken.returncode, 3, broken.stderr)
+        self.assertEqual(self.report(out)["status"], "INCOMPLETE")
+
+    def test_judge_redirect_and_truncation_cannot_pass_or_call_app(self):
+        for fault, error in (("redirect", "http_307"), ("length", "truncated_judge_response")):
+            with self.subTest(fault=fault):
+                self.judge_fault = fault
+                result, out = self.check(self.revised_head, fault)
+                self.assertEqual(result.returncode, 3, result.stderr)
+                self.assertEqual(self.report(out)["cases"][0]["source"]["error"], error)
+        self.assertEqual(self.app_calls, [])
