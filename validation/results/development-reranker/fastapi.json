@@ -1,0 +1,149 @@
+{
+  "dataset": "fastapi",
+  "corpus": {
+    "revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+    "labels": "provisional_ai_audit"
+  },
+  "document_count": 159,
+  "chunk_count": 1355,
+  "index_seconds_including_load": 9.316362250014208,
+  "depth_locked_from_dev": 20,
+  "split": "dev",
+  "dev_retrieval": {
+    "question": {
+      "5": {
+        "found_spans": 9,
+        "required_spans": 11,
+        "relevant_chunks": 10,
+        "retrieved_chunks": 45,
+        "complete_cases": 7,
+        "document_hits": 8,
+        "supported_cases": 9,
+        "ranking_seconds_at_max_depth": 25.308041959040565
+      },
+      "10": {
+        "found_spans": 9,
+        "required_spans": 11,
+        "relevant_chunks": 10,
+        "retrieved_chunks": 90,
+        "complete_cases": 7,
+        "document_hits": 9,
+        "supported_cases": 9,
+        "ranking_seconds_at_max_depth": 25.308041959040565
+      },
+      "20": {
+        "found_spans": 10,
+        "required_spans": 11,
+        "relevant_chunks": 13,
+        "retrieved_chunks": 180,
+        "complete_cases": 8,
+        "document_hits": 9,
+        "supported_cases": 9,
+        "ranking_seconds_at_max_depth": 25.308041959040565
+      }
+    },
+    "question_answer": {
+      "5": {
+        "found_spans": 9,
+        "required_spans": 11,
+        "relevant_chunks": 10,
+        "retrieved_chunks": 45,
+        "complete_cases": 7,
+        "document_hits": 8,
+        "supported_cases": 9,
+        "ranking_seconds_at_max_depth": 8.104169332014862
+      },
+      "10": {
+        "found_spans": 9,
+        "required_spans": 11,
+        "relevant_chunks": 10,
+        "retrieved_chunks": 90,
+        "complete_cases": 7,
+        "document_hits": 9,
+        "supported_cases": 9,
+        "ranking_seconds_at_max_depth": 8.104169332014862
+      },
+      "20": {
+        "found_spans": 10,
+        "required_spans": 11,
+        "relevant_chunks": 13,
+        "retrieved_chunks": 180,
+        "complete_cases": 8,
+        "document_hits": 9,
+        "supported_cases": 9,
+        "ranking_seconds_at_max_depth": 8.104169332014862
+      }
+    }
+  },
+  "evaluated_split_retrieval": {
+    "question": {
+      "5": {
+        "found_spans": 9,
+        "required_spans": 11,
+        "relevant_chunks": 10,
+        "retrieved_chunks": 45,
+        "complete_cases": 7,
+        "document_hits": 8,
+        "supported_cases": 9,
+        "ranking_seconds_at_max_depth": 0.06841812396305613
+      },
+      "10": {
+        "found_spans": 9,
+        "required_spans": 11,
+        "relevant_chunks": 10,
+        "retrieved_chunks": 90,
+        "complete_cases": 7,
+        "document_hits": 9,
+        "supported_cases": 9,
+        "ranking_seconds_at_max_depth": 0.06841812396305613
+      },
+      "20": {
+        "found_spans": 10,
+        "required_spans": 11,
+        "relevant_chunks": 13,
+        "retrieved_chunks": 180,
+        "complete_cases": 8,
+        "document_hits": 9,
+        "supported_cases": 9,
+        "ranking_seconds_at_max_depth": 0.06841812396305613
+      }
+    },
+    "question_answer": {
+      "5": {
+        "found_spans": 9,
+        "required_spans": 11,
+        "relevant_chunks": 10,
+        "retrieved_chunks": 45,
+        "complete_cases": 7,
+        "document_hits": 8,
+        "supported_cases": 9,
+        "ranking_seconds_at_max_depth": 0.09658479093923233
+      },
+      "10": {
+        "found_spans": 9,
+        "required_spans": 11,
+        "relevant_chunks": 10,
+        "retrieved_chunks": 90,
+        "complete_cases": 7,
+        "document_hits": 9,
+        "supported_cases": 9,
+        "ranking_seconds_at_max_depth": 0.09658479093923233
+      },
+      "20": {
+        "found_spans": 10,
+        "required_spans": 11,
+        "relevant_chunks": 13,
+        "retrieved_chunks": 180,
+        "complete_cases": 8,
+        "document_hits": 9,
+        "supported_cases": 9,
+        "ranking_seconds_at_max_depth": 0.09658479093923233
+      }
+    }
+  },
+  "embedding_reranker": {
+    "model": "BAAI/bge-small-en-v1.5",
+    "library": "0.9.1",
+    "bm25_pool": 40
+  }
+}

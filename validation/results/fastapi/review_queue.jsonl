@@ -1,0 +1,12 @@
+{"id":"FAPI-04","status":"NEEDS_REVIEW","support":"full","path":"docs/en/docs/tutorial/response-status-code.md","start":1923,"end":2246,"reason":"no_match_in_frozen_evidence"}
+{"id":"FAPI-08","status":"NEEDS_REVIEW","support":"full","path":"docs/en/docs/tutorial/index.md","start":5211,"end":5260,"reason":"no_match_in_frozen_evidence"}
+{"id":"FAPI-14","status":"NEEDS_REVIEW","support":"full","path":"docs/en/docs/tutorial/request-form-models.md","start":1308,"end":1367,"reason":"no_match_in_frozen_evidence"}
+{"id":"FAPI-22","status":"NEEDS_REVIEW","support":"full","path":"docs/en/docs/advanced/stream-data.md","start":4839,"end":5055,"reason":"no_match_in_frozen_evidence"}
+{"id":"FAPI-25","status":"NEEDS_REVIEW","support":"full","path":"docs/en/docs/advanced/sub-applications.md","start":1157,"end":1279,"reason":"no_match_in_frozen_evidence"}
+{"id":"FAPI-25","status":"NEEDS_REVIEW","support":"full","path":"docs/en/docs/advanced/sub-applications.md","start":1081,"end":1214,"reason":"no_match_in_frozen_evidence"}
+{"id":"FAPI-28","status":"NEEDS_REVIEW","support":"full","path":"docs/en/docs/advanced/response-headers.md","start":877,"end":1142,"reason":"no_match_in_frozen_evidence"}
+{"id":"FAPI-31","status":"NEEDS_REVIEW","support":"full","path":"docs/en/docs/advanced/response-change-status-code.md","start":287,"end":636,"reason":"no_match_in_frozen_evidence"}
+{"id":"FAPI-34","status":"NEEDS_REVIEW","support":"full","path":"docs/en/docs/tutorial/query-params-str-validations.md","start":8904,"end":9509,"reason":"no_match_in_frozen_evidence"}
+{"id":"FAPI-35","status":"PROPOSED","support":"full","path":"docs/en/docs/advanced/response-cookies.md","start":253,"end":746,"reason":"no_match_in_frozen_evidence"}
+{"id":"FAPI-38","status":"NEEDS_REVIEW","support":"none","path":"docs/en/docs/release-notes.md","start":616920,"end":617291,"reason":"no_match_in_frozen_evidence"}
+{"id":"FAPI-39","status":"NEEDS_REVIEW","support":"partial","path":"docs/en/docs/tutorial/security/first-steps.md","start":3805,"end":3948,"reason":"no_match_in_frozen_evidence"}

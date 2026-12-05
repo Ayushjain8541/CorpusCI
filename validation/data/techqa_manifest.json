@@ -1,0 +1,12 @@
+{
+  "repository": "https://huggingface.co/datasets/nvidia/TechQA-RAG-Eval",
+  "revision": "0b5bbc84b7f07d6d09d063130e90b716d8d4a32a",
+  "declared_license": "Apache-2.0",
+  "sha256": {
+    "train.json": "69d97231509482ed6bd5ec1c4bc0607acb82a88d11169eb8383592d0ca8b93c7",
+    "corpus.zip": "c06aa287dcc1abf8db6b49b8495df095db73342d729f6451ac330785245d10be"
+  },
+  "sample_seed": "corpusci-techqa-v1",
+  "development_cases": 10,
+  "held_out_cases": 30
+}

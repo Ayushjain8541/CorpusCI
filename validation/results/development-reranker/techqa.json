@@ -1,0 +1,153 @@
+{
+  "dataset": "techqa",
+  "corpus": {
+    "revision": "0b5bbc84b7f07d6d09d063130e90b716d8d4a32a",
+    "labels": "published_extractive",
+    "sample_seed": "corpusci-techqa-v1",
+    "no_expected_answer": 300,
+    "non_verbatim_answer": 11,
+    "eligible_exact_answer": 599
+  },
+  "document_count": 28481,
+  "chunk_count": 95801,
+  "index_seconds_including_load": 6.824047583999345,
+  "depth_locked_from_dev": 20,
+  "split": "dev",
+  "dev_retrieval": {
+    "question": {
+      "5": {
+        "found_spans": 3,
+        "required_spans": 10,
+        "relevant_chunks": 4,
+        "retrieved_chunks": 50,
+        "complete_cases": 3,
+        "document_hits": 4,
+        "supported_cases": 10,
+        "ranking_seconds_at_max_depth": 45.97956712503219
+      },
+      "10": {
+        "found_spans": 6,
+        "required_spans": 10,
+        "relevant_chunks": 7,
+        "retrieved_chunks": 100,
+        "complete_cases": 6,
+        "document_hits": 7,
+        "supported_cases": 10,
+        "ranking_seconds_at_max_depth": 45.97956712503219
+      },
+      "20": {
+        "found_spans": 7,
+        "required_spans": 10,
+        "relevant_chunks": 8,
+        "retrieved_chunks": 200,
+        "complete_cases": 7,
+        "document_hits": 7,
+        "supported_cases": 10,
+        "ranking_seconds_at_max_depth": 45.97956712503219
+      }
+    },
+    "question_answer": {
+      "5": {
+        "found_spans": 5,
+        "required_spans": 10,
+        "relevant_chunks": 5,
+        "retrieved_chunks": 50,
+        "complete_cases": 5,
+        "document_hits": 6,
+        "supported_cases": 10,
+        "ranking_seconds_at_max_depth": 22.545152208942454
+      },
+      "10": {
+        "found_spans": 7,
+        "required_spans": 10,
+        "relevant_chunks": 7,
+        "retrieved_chunks": 100,
+        "complete_cases": 7,
+        "document_hits": 7,
+        "supported_cases": 10,
+        "ranking_seconds_at_max_depth": 22.545152208942454
+      },
+      "20": {
+        "found_spans": 8,
+        "required_spans": 10,
+        "relevant_chunks": 8,
+        "retrieved_chunks": 200,
+        "complete_cases": 8,
+        "document_hits": 8,
+        "supported_cases": 10,
+        "ranking_seconds_at_max_depth": 22.545152208942454
+      }
+    }
+  },
+  "evaluated_split_retrieval": {
+    "question": {
+      "5": {
+        "found_spans": 3,
+        "required_spans": 10,
+        "relevant_chunks": 4,
+        "retrieved_chunks": 50,
+        "complete_cases": 3,
+        "document_hits": 4,
+        "supported_cases": 10,
+        "ranking_seconds_at_max_depth": 2.9445165819779504
+      },
+      "10": {
+        "found_spans": 6,
+        "required_spans": 10,
+        "relevant_chunks": 7,
+        "retrieved_chunks": 100,
+        "complete_cases": 6,
+        "document_hits": 7,
+        "supported_cases": 10,
+        "ranking_seconds_at_max_depth": 2.9445165819779504
+      },
+      "20": {
+        "found_spans": 7,
+        "required_spans": 10,
+        "relevant_chunks": 8,
+        "retrieved_chunks": 200,
+        "complete_cases": 7,
+        "document_hits": 7,
+        "supported_cases": 10,
+        "ranking_seconds_at_max_depth": 2.9445165819779504
+      }
+    },
+    "question_answer": {
+      "5": {
+        "found_spans": 5,
+        "required_spans": 10,
+        "relevant_chunks": 5,
+        "retrieved_chunks": 50,
+        "complete_cases": 5,
+        "document_hits": 6,
+        "supported_cases": 10,
+        "ranking_seconds_at_max_depth": 4.0247014990018215
+      },
+      "10": {
+        "found_spans": 7,
+        "required_spans": 10,
+        "relevant_chunks": 7,
+        "retrieved_chunks": 100,
+        "complete_cases": 7,
+        "document_hits": 7,
+        "supported_cases": 10,
+        "ranking_seconds_at_max_depth": 4.0247014990018215
+      },
+      "20": {
+        "found_spans": 8,
+        "required_spans": 10,
+        "relevant_chunks": 8,
+        "retrieved_chunks": 200,
+        "complete_cases": 8,
+        "document_hits": 8,
+        "supported_cases": 10,
+        "ranking_seconds_at_max_depth": 4.0247014990018215
+      }
+    }
+  },
+  "embedding_reranker": {
+    "model": "BAAI/bge-small-en-v1.5",
+    "library": "0.9.1",
+    "bm25_pool": 40
+  }
+}

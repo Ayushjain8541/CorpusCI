@@ -1,6 +1,6 @@
 # CorpusCI public documentation pilot
 
-**Status — PROVISIONAL with independent AI review.** GPT‑6.2 Astra audited all 40 labels. The retrieval and selection benchmark has yet to run.
+**Status — PROVISIONAL with independent AI review.** GPT‑6.2 Astra audited all 40 labels. See the pilot report for the held-out benchmark.
 
 ## Review packet
 
@@ -31,3 +31,24 @@ GPT‑6.2 Astra checked all 40 cases against the pinned corpus and agreed with a
 For FAPI-33, the current guides agree that `scope="function"` moves cleanup before the response. An older release-note bullet gives the opposite scope, so it is included as conflicting context. Before tuning, FAPI-31 and FAPI-32 exchanged splits to keep the shared response passage used in FAPI-31 and FAPI-35 entirely within the held-out split. No annotated positive span now overlaps across the two splits.
 
 The cases were drafted from the documentation. Any resulting scores will describe this curated pilot and use model-audited labels. There are four abstention cases in the held-out split, so report their counts alongside any rate.
+
+
+## Run the evidence-linking pilot
+
+From the repository root with Python 3.12:
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r validation/requirements.txt
+.venv/bin/python -m unittest discover -s validation/tests
+.venv/bin/python -m validation.run --output validation/runs/pilot
+```
+
+The default selector downloads the pinned 4-bit Qwen2.5 7B model and runs it on Apple silicon using MLX. Give `--model-path` a local copy of the recorded revision if it was downloaded separately. For a compatible model server, use `--endpoint https://host/v1 --model MODEL_NAME`. The optional `CORPUSCI_MODEL_API_KEY` environment variable supplies a bearer token for that endpoint. Compatible API runs can use standard-library Python. Use `--dataset fastapi` or `--dataset techqa` to run a single dataset. `--retrieval-only` skips loading a selector and `--dev-only` restricts the evaluated split to development cases.
+
+The runner verifies the FastAPI file hashes and both TechQA distribution hashes. It caches the archives under `validation/.cache/`. TechQA uses the 28,481-file NVIDIA archive as its search corpus. The [TechQA manifest](data/techqa_manifest.json) fixes the revision and the hash seed. The sample uses 10 distinct-document answerable cases from the original training IDs and 30 from the original development IDs. Details of the retrieval settings, scoring and outcomes are in [the pilot report](REPORT.md).
+
+Results from a new run contain case IDs, retrieval counts, per-case status, source offsets and exact source quotes. Git-tracked results store passage offsets so a quote can be reproduced from the pinned source. The full-run output stays under the ignored `validation/runs/` directory.
+
+
+For the optional cosine reranker, install `fastembed==0.9.1` and run the command with `--embedding-model BAAI/bge-small-en-v1.5`. This reranks a 40-chunk BM25 pool before taking the requested depth. You can combine it with `--retrieval-only --dev-only` to reproduce the exploratory development comparison. The main reported held-out run used BM25.
