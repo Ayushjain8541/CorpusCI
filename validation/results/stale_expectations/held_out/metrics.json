@@ -1,0 +1,2765 @@
+{
+  "split": "held_out",
+  "pairs": 37,
+  "snapshots": 13,
+  "repeats": 3,
+  "config": {
+    "model": "qwen3.8:27b",
+    "endpoint": "https://soclaas-api.comp.nus.edu.sg/v1",
+    "temperature": 0,
+    "max_tokens": 320,
+    "judge_prompt_sha256": "92d1df96e5059e606c5cd2d67cf2870c40c9479c3b50c821712d72be521ae4e5",
+    "selector_prompt_sha256": "e00d9a2ed7d2725a022b2b3e12c184ddb6d086f5d0e302276544f21e46fb4d0b"
+  },
+  "methods": {
+    "full": [
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 19,
+          "judge_calls": 37,
+          "judge_api_attempts": 37,
+          "prompt_tokens": 108477,
+          "completion_tokens": 2300,
+          "judge_invalid": 0,
+          "valid": 18,
+          "supported_by_judge": 18,
+          "unclear": 5,
+          "unclear_reviewed": 5
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 3
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 3
+          },
+          "S05": {
+            "cases": 3,
+            "judge_calls": 3,
+            "reviews": 1
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 1,
+            "judge_calls": 4
+          },
+          "S08": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S09": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 3
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3,
+            "judge_calls": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 3
+          },
+          "S12": {
+            "cases": 1,
+            "judge_calls": 1
+          },
+          "S13": {
+            "cases": 2,
+            "reviews": 2,
+            "judge_calls": 2
+          }
+        },
+        "judge_serial_seconds": 29.816700007009786,
+        "median_judge_seconds": 0.7597230419924017
+      },
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 19,
+          "judge_calls": 37,
+          "judge_api_attempts": 37,
+          "prompt_tokens": 108513,
+          "completion_tokens": 2570,
+          "judge_invalid": 1,
+          "valid": 18,
+          "supported_by_judge": 18,
+          "unclear": 5,
+          "unclear_reviewed": 5
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 3
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 3
+          },
+          "S05": {
+            "cases": 3,
+            "judge_calls": 3,
+            "reviews": 1
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 1,
+            "judge_calls": 4
+          },
+          "S08": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S09": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 3
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3,
+            "judge_calls": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 3
+          },
+          "S12": {
+            "cases": 1,
+            "judge_calls": 1
+          },
+          "S13": {
+            "cases": 2,
+            "reviews": 2,
+            "judge_calls": 2
+          }
+        },
+        "judge_serial_seconds": 32.444410792028066,
+        "median_judge_seconds": 0.756215000001248
+      },
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 22,
+          "judge_calls": 37,
+          "judge_api_attempts": 45,
+          "prompt_tokens": 98708,
+          "completion_tokens": 2121,
+          "judge_invalid": 3,
+          "valid": 18,
+          "supported_by_judge": 15,
+          "unclear": 5,
+          "unclear_reviewed": 5
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [
+          "S11-2",
+          "S11-3",
+          "S12-1"
+        ],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 3
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 3
+          },
+          "S05": {
+            "cases": 3,
+            "judge_calls": 3,
+            "reviews": 1
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 1,
+            "judge_calls": 4
+          },
+          "S08": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S09": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 3
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3,
+            "judge_calls": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 3,
+            "judge_calls": 3
+          },
+          "S12": {
+            "cases": 1,
+            "reviews": 1,
+            "judge_calls": 1
+          },
+          "S13": {
+            "cases": 2,
+            "reviews": 2,
+            "judge_calls": 2
+          }
+        },
+        "judge_serial_seconds": 48.91461579193128,
+        "median_judge_seconds": 0.7353453329997137
+      }
+    ],
+    "retrieval": [
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 19,
+          "judge_calls": 35,
+          "judge_api_attempts": 35,
+          "prompt_tokens": 101701,
+          "completion_tokens": 2195,
+          "judge_invalid": 0,
+          "valid": 18,
+          "supported_by_judge": 16,
+          "reuse": 2,
+          "unclear": 5,
+          "unclear_reviewed": 5
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 3
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 3
+          },
+          "S05": {
+            "cases": 3,
+            "judge_calls": 3,
+            "reviews": 1
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 1,
+            "judge_calls": 3
+          },
+          "S08": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S09": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 3
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3,
+            "judge_calls": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 3
+          },
+          "S12": {
+            "cases": 1
+          },
+          "S13": {
+            "cases": 2,
+            "reviews": 2,
+            "judge_calls": 2
+          }
+        },
+        "judge_serial_seconds": 27.95451942400541,
+        "median_judge_seconds": 0.7467853339912836
+      },
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 19,
+          "judge_calls": 35,
+          "judge_api_attempts": 35,
+          "prompt_tokens": 101737,
+          "completion_tokens": 2430,
+          "judge_invalid": 1,
+          "valid": 18,
+          "supported_by_judge": 16,
+          "reuse": 2,
+          "unclear": 5,
+          "unclear_reviewed": 5
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 3
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 3
+          },
+          "S05": {
+            "cases": 3,
+            "judge_calls": 3,
+            "reviews": 1
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 1,
+            "judge_calls": 3
+          },
+          "S08": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S09": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 3
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3,
+            "judge_calls": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 3
+          },
+          "S12": {
+            "cases": 1
+          },
+          "S13": {
+            "cases": 2,
+            "reviews": 2,
+            "judge_calls": 2
+          }
+        },
+        "judge_serial_seconds": 31.030187083029887,
+        "median_judge_seconds": 0.756215000001248
+      },
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 21,
+          "judge_calls": 35,
+          "judge_api_attempts": 41,
+          "prompt_tokens": 95335,
+          "completion_tokens": 2067,
+          "judge_invalid": 2,
+          "valid": 18,
+          "supported_by_judge": 14,
+          "reuse": 2,
+          "unclear": 5,
+          "unclear_reviewed": 5
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [
+          "S11-2",
+          "S11-3"
+        ],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 3
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 3
+          },
+          "S05": {
+            "cases": 3,
+            "judge_calls": 3,
+            "reviews": 1
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 1,
+            "judge_calls": 3
+          },
+          "S08": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S09": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 3
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3,
+            "judge_calls": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 3,
+            "judge_calls": 3
+          },
+          "S12": {
+            "cases": 1
+          },
+          "S13": {
+            "cases": 2,
+            "reviews": 2,
+            "judge_calls": 2
+          }
+        },
+        "judge_serial_seconds": 41.547387374943355,
+        "median_judge_seconds": 0.7242226249945816
+      }
+    ],
+    "passage_reference": [
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 19,
+          "valid": 18,
+          "links_intact": 18,
+          "unclear": 5,
+          "unclear_reviewed": 1
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [
+          "S01-2",
+          "S05-2",
+          "S09-2",
+          "S11-2"
+        ],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 1
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 1
+          },
+          "S05": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 1
+          },
+          "S08": {
+            "cases": 3
+          },
+          "S09": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S12": {
+            "cases": 1
+          },
+          "S13": {
+            "cases": 2
+          }
+        },
+        "judge_serial_seconds": 0,
+        "median_judge_seconds": null
+      },
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 19,
+          "valid": 18,
+          "links_intact": 18,
+          "unclear": 5,
+          "unclear_reviewed": 1
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [
+          "S01-2",
+          "S05-2",
+          "S09-2",
+          "S11-2"
+        ],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 1
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 1
+          },
+          "S05": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 1
+          },
+          "S08": {
+            "cases": 3
+          },
+          "S09": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S12": {
+            "cases": 1
+          },
+          "S13": {
+            "cases": 2
+          }
+        },
+        "judge_serial_seconds": 0,
+        "median_judge_seconds": null
+      },
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 19,
+          "valid": 18,
+          "links_intact": 18,
+          "unclear": 5,
+          "unclear_reviewed": 1
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [
+          "S01-2",
+          "S05-2",
+          "S09-2",
+          "S11-2"
+        ],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 1
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 1
+          },
+          "S05": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 1
+          },
+          "S08": {
+            "cases": 3
+          },
+          "S09": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S12": {
+            "cases": 1
+          },
+          "S13": {
+            "cases": 2
+          }
+        },
+        "judge_serial_seconds": 0,
+        "median_judge_seconds": null
+      }
+    ],
+    "passage_single_alternative": [
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 17,
+          "valid": 18,
+          "links_intact": 20,
+          "unclear": 5
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [
+          "S01-2",
+          "S05-2",
+          "S11-2"
+        ],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 1
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 1
+          },
+          "S05": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 1
+          },
+          "S08": {
+            "cases": 3
+          },
+          "S09": {
+            "cases": 3
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S12": {
+            "cases": 1
+          },
+          "S13": {
+            "cases": 2
+          }
+        },
+        "judge_serial_seconds": 0,
+        "median_judge_seconds": null
+      },
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 17,
+          "valid": 18,
+          "links_intact": 20,
+          "unclear": 5
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [
+          "S01-2",
+          "S05-2",
+          "S11-2"
+        ],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 1
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 1
+          },
+          "S05": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 1
+          },
+          "S08": {
+            "cases": 3
+          },
+          "S09": {
+            "cases": 3
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S12": {
+            "cases": 1
+          },
+          "S13": {
+            "cases": 2
+          }
+        },
+        "judge_serial_seconds": 0,
+        "median_judge_seconds": null
+      },
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 17,
+          "valid": 18,
+          "links_intact": 20,
+          "unclear": 5
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [
+          "S01-2",
+          "S05-2",
+          "S11-2"
+        ],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 1
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 1
+          },
+          "S05": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 1
+          },
+          "S08": {
+            "cases": 3
+          },
+          "S09": {
+            "cases": 3
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S12": {
+            "cases": 1
+          },
+          "S13": {
+            "cases": 2
+          }
+        },
+        "judge_serial_seconds": 0,
+        "median_judge_seconds": null
+      }
+    ],
+    "passage_automatic": [
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 19,
+          "valid": 18,
+          "untracked": 2,
+          "links_intact": 16,
+          "unclear": 5,
+          "unclear_reviewed": 1
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [
+          "S01-2",
+          "S05-1",
+          "S05-2",
+          "S11-2"
+        ],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 1
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 1
+          },
+          "S05": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 1
+          },
+          "S08": {
+            "cases": 3
+          },
+          "S09": {
+            "cases": 3,
+            "reviews": 1
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S12": {
+            "cases": 1
+          },
+          "S13": {
+            "cases": 2
+          }
+        },
+        "judge_serial_seconds": 0,
+        "median_judge_seconds": null
+      },
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 19,
+          "valid": 18,
+          "untracked": 2,
+          "links_intact": 16,
+          "unclear": 5,
+          "unclear_reviewed": 1
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [
+          "S01-2",
+          "S05-1",
+          "S05-2",
+          "S11-2"
+        ],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 1
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 1
+          },
+          "S05": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 1
+          },
+          "S08": {
+            "cases": 3
+          },
+          "S09": {
+            "cases": 3,
+            "reviews": 1
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S12": {
+            "cases": 1
+          },
+          "S13": {
+            "cases": 2
+          }
+        },
+        "judge_serial_seconds": 0,
+        "median_judge_seconds": null
+      },
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 19,
+          "valid": 18,
+          "untracked": 2,
+          "links_intact": 16,
+          "unclear": 5,
+          "unclear_reviewed": 1
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [
+          "S01-2",
+          "S05-1",
+          "S05-2",
+          "S11-2"
+        ],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 1
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 1
+          },
+          "S05": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 1
+          },
+          "S08": {
+            "cases": 3
+          },
+          "S09": {
+            "cases": 3,
+            "reviews": 1
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S12": {
+            "cases": 1
+          },
+          "S13": {
+            "cases": 2
+          }
+        },
+        "judge_serial_seconds": 0,
+        "median_judge_seconds": null
+      }
+    ],
+    "document_reference": [
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 33,
+          "valid": 18,
+          "links_intact": 4,
+          "unclear": 5,
+          "unclear_reviewed": 3
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [
+          "S01-2",
+          "S02-3",
+          "S03-2",
+          "S03-3",
+          "S04-2",
+          "S04-3",
+          "S05-1",
+          "S05-2",
+          "S06-3",
+          "S07-2",
+          "S07-3",
+          "S08-3",
+          "S09-2",
+          "S09-3",
+          "S11-2",
+          "S11-3"
+        ],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S05": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 3
+          },
+          "S08": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S09": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S12": {
+            "cases": 1
+          },
+          "S13": {
+            "cases": 2
+          }
+        },
+        "judge_serial_seconds": 0,
+        "median_judge_seconds": null
+      },
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 33,
+          "valid": 18,
+          "links_intact": 4,
+          "unclear": 5,
+          "unclear_reviewed": 3
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [
+          "S01-2",
+          "S02-3",
+          "S03-2",
+          "S03-3",
+          "S04-2",
+          "S04-3",
+          "S05-1",
+          "S05-2",
+          "S06-3",
+          "S07-2",
+          "S07-3",
+          "S08-3",
+          "S09-2",
+          "S09-3",
+          "S11-2",
+          "S11-3"
+        ],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S05": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 3
+          },
+          "S08": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S09": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S12": {
+            "cases": 1
+          },
+          "S13": {
+            "cases": 2
+          }
+        },
+        "judge_serial_seconds": 0,
+        "median_judge_seconds": null
+      },
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 33,
+          "valid": 18,
+          "links_intact": 4,
+          "unclear": 5,
+          "unclear_reviewed": 3
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [
+          "S01-2",
+          "S02-3",
+          "S03-2",
+          "S03-3",
+          "S04-2",
+          "S04-3",
+          "S05-1",
+          "S05-2",
+          "S06-3",
+          "S07-2",
+          "S07-3",
+          "S08-3",
+          "S09-2",
+          "S09-3",
+          "S11-2",
+          "S11-3"
+        ],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S05": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 3
+          },
+          "S08": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S09": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S12": {
+            "cases": 1
+          },
+          "S13": {
+            "cases": 2
+          }
+        },
+        "judge_serial_seconds": 0,
+        "median_judge_seconds": null
+      }
+    ],
+    "document_automatic": [
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 30,
+          "valid": 18,
+          "untracked": 2,
+          "links_intact": 5,
+          "unclear": 5,
+          "unclear_reviewed": 3
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [
+          "S01-2",
+          "S03-2",
+          "S03-3",
+          "S04-2",
+          "S04-3",
+          "S05-1",
+          "S05-2",
+          "S06-3",
+          "S07-2",
+          "S07-3",
+          "S09-3",
+          "S11-2",
+          "S11-3"
+        ],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S05": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 3
+          },
+          "S08": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S09": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S12": {
+            "cases": 1
+          },
+          "S13": {
+            "cases": 2
+          }
+        },
+        "judge_serial_seconds": 0,
+        "median_judge_seconds": null
+      },
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 30,
+          "valid": 18,
+          "untracked": 2,
+          "links_intact": 5,
+          "unclear": 5,
+          "unclear_reviewed": 3
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [
+          "S01-2",
+          "S03-2",
+          "S03-3",
+          "S04-2",
+          "S04-3",
+          "S05-1",
+          "S05-2",
+          "S06-3",
+          "S07-2",
+          "S07-3",
+          "S09-3",
+          "S11-2",
+          "S11-3"
+        ],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S05": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 3
+          },
+          "S08": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S09": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S12": {
+            "cases": 1
+          },
+          "S13": {
+            "cases": 2
+          }
+        },
+        "judge_serial_seconds": 0,
+        "median_judge_seconds": null
+      },
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 30,
+          "valid": 18,
+          "untracked": 2,
+          "links_intact": 5,
+          "unclear": 5,
+          "unclear_reviewed": 3
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [
+          "S01-2",
+          "S03-2",
+          "S03-3",
+          "S04-2",
+          "S04-3",
+          "S05-1",
+          "S05-2",
+          "S06-3",
+          "S07-2",
+          "S07-3",
+          "S09-3",
+          "S11-2",
+          "S11-3"
+        ],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S05": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 3
+          },
+          "S08": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S09": {
+            "cases": 3,
+            "reviews": 2
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S12": {
+            "cases": 1
+          },
+          "S13": {
+            "cases": 2
+          }
+        },
+        "judge_serial_seconds": 0,
+        "median_judge_seconds": null
+      }
+    ],
+    "hybrid_reference": [
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 23,
+          "valid": 18,
+          "supported_by_judge": 12,
+          "judge_calls": 16,
+          "judge_api_attempts": 16,
+          "prompt_tokens": 44628,
+          "completion_tokens": 923,
+          "judge_invalid": 0,
+          "reuse": 2,
+          "unclear": 5,
+          "unclear_reviewed": 5
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [
+          "S01-2",
+          "S05-2",
+          "S09-2",
+          "S11-2"
+        ],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 1
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 2
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 2
+          },
+          "S05": {
+            "cases": 3,
+            "judge_calls": 1,
+            "reviews": 2
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 1
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 1,
+            "judge_calls": 2
+          },
+          "S08": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S09": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 1
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 1
+          },
+          "S12": {
+            "cases": 1
+          },
+          "S13": {
+            "cases": 2,
+            "reviews": 2,
+            "judge_calls": 2
+          }
+        },
+        "judge_serial_seconds": 12.024886171042453,
+        "median_judge_seconds": 0.737219083996024
+      },
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 23,
+          "valid": 18,
+          "supported_by_judge": 12,
+          "judge_calls": 16,
+          "judge_api_attempts": 16,
+          "prompt_tokens": 44628,
+          "completion_tokens": 936,
+          "judge_invalid": 0,
+          "reuse": 2,
+          "unclear": 5,
+          "unclear_reviewed": 5
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [
+          "S01-2",
+          "S05-2",
+          "S09-2",
+          "S11-2"
+        ],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 1
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 2
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 2
+          },
+          "S05": {
+            "cases": 3,
+            "judge_calls": 1,
+            "reviews": 2
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 1
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 1,
+            "judge_calls": 2
+          },
+          "S08": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S09": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 1
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 1
+          },
+          "S12": {
+            "cases": 1
+          },
+          "S13": {
+            "cases": 2,
+            "reviews": 2,
+            "judge_calls": 2
+          }
+        },
+        "judge_serial_seconds": 12.22126199901686,
+        "median_judge_seconds": 0.7453106460015988
+      },
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 24,
+          "valid": 18,
+          "supported_by_judge": 11,
+          "judge_calls": 16,
+          "judge_api_attempts": 20,
+          "prompt_tokens": 41253,
+          "completion_tokens": 876,
+          "judge_invalid": 1,
+          "reuse": 2,
+          "unclear": 5,
+          "unclear_reviewed": 5
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [
+          "S01-2",
+          "S05-2",
+          "S09-2",
+          "S11-2",
+          "S11-3"
+        ],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 1
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 2
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 2
+          },
+          "S05": {
+            "cases": 3,
+            "judge_calls": 1,
+            "reviews": 2
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 1
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 1,
+            "judge_calls": 2
+          },
+          "S08": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S09": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 1
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 3,
+            "judge_calls": 1
+          },
+          "S12": {
+            "cases": 1
+          },
+          "S13": {
+            "cases": 2,
+            "reviews": 2,
+            "judge_calls": 2
+          }
+        },
+        "judge_serial_seconds": 21.93506962590618,
+        "median_judge_seconds": 0.7157414374960354
+      }
+    ],
+    "hybrid_automatic": [
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 23,
+          "valid": 18,
+          "supported_by_judge": 12,
+          "judge_calls": 16,
+          "judge_api_attempts": 16,
+          "prompt_tokens": 44074,
+          "completion_tokens": 929,
+          "judge_invalid": 0,
+          "reuse": 2,
+          "unclear": 5,
+          "unclear_reviewed": 5
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [
+          "S01-2",
+          "S05-1",
+          "S05-2",
+          "S11-2"
+        ],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 1
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 2
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 2
+          },
+          "S05": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 1
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 1,
+            "judge_calls": 2
+          },
+          "S08": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S09": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 2
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 1
+          },
+          "S12": {
+            "cases": 1
+          },
+          "S13": {
+            "cases": 2,
+            "reviews": 2,
+            "judge_calls": 2
+          }
+        },
+        "judge_serial_seconds": 11.871488630044041,
+        "median_judge_seconds": 0.737219083996024
+      },
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 23,
+          "valid": 18,
+          "supported_by_judge": 12,
+          "judge_calls": 16,
+          "judge_api_attempts": 16,
+          "prompt_tokens": 44074,
+          "completion_tokens": 942,
+          "judge_invalid": 0,
+          "reuse": 2,
+          "unclear": 5,
+          "unclear_reviewed": 5
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [
+          "S01-2",
+          "S05-1",
+          "S05-2",
+          "S11-2"
+        ],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 1
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 2
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 2
+          },
+          "S05": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 1
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 1,
+            "judge_calls": 2
+          },
+          "S08": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S09": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 2
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 1
+          },
+          "S12": {
+            "cases": 1
+          },
+          "S13": {
+            "cases": 2,
+            "reviews": 2,
+            "judge_calls": 2
+          }
+        },
+        "judge_serial_seconds": 12.37519679198158,
+        "median_judge_seconds": 0.7453106460015988
+      },
+      {
+        "counts": {
+          "outdated": 14,
+          "review": 24,
+          "valid": 18,
+          "supported_by_judge": 11,
+          "judge_calls": 16,
+          "judge_api_attempts": 20,
+          "prompt_tokens": 40699,
+          "completion_tokens": 882,
+          "judge_invalid": 1,
+          "reuse": 2,
+          "unclear": 5,
+          "unclear_reviewed": 5
+        },
+        "caught_outdated_ids": [
+          "S01-1",
+          "S01-3",
+          "S02-1",
+          "S02-2",
+          "S03-1",
+          "S04-1",
+          "S05-3",
+          "S06-1",
+          "S06-2",
+          "S07-1",
+          "S10-1",
+          "S10-2",
+          "S10-3",
+          "S11-1"
+        ],
+        "missed_outdated_ids": [],
+        "valid_review_ids": [
+          "S01-2",
+          "S05-1",
+          "S05-2",
+          "S11-2",
+          "S11-3"
+        ],
+        "by_scenario": {
+          "S01": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S02": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 1
+          },
+          "S03": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 2
+          },
+          "S04": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 2
+          },
+          "S05": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S06": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 1
+          },
+          "S07": {
+            "cases": 4,
+            "reviews": 1,
+            "judge_calls": 2
+          },
+          "S08": {
+            "cases": 3,
+            "reviews": 2,
+            "judge_calls": 3
+          },
+          "S09": {
+            "cases": 3,
+            "reviews": 1,
+            "judge_calls": 2
+          },
+          "S10": {
+            "cases": 3,
+            "reviews": 3
+          },
+          "S11": {
+            "cases": 3,
+            "reviews": 3,
+            "judge_calls": 1
+          },
+          "S12": {
+            "cases": 1
+          },
+          "S13": {
+            "cases": 2,
+            "reviews": 2,
+            "judge_calls": 2
+          }
+        },
+        "judge_serial_seconds": 21.785296125919558,
+        "median_judge_seconds": 0.713702374996501
+      }
+    ]
+  },
+  "decision_gate": {
+    "retrieval": [
+      {
+        "preserves_full_stale_ids": true,
+        "minimum_absolute_recall": true,
+        "minimum_inference_savings": false,
+        "valid_review_limit": true
+      },
+      {
+        "preserves_full_stale_ids": true,
+        "minimum_absolute_recall": true,
+        "minimum_inference_savings": false,
+        "valid_review_limit": true
+      },
+      {
+        "preserves_full_stale_ids": true,
+        "minimum_absolute_recall": true,
+        "minimum_inference_savings": false,
+        "valid_review_limit": true
+      }
+    ],
+    "hybrid_reference": [
+      {
+        "preserves_full_stale_ids": true,
+        "minimum_absolute_recall": true,
+        "minimum_inference_savings": true,
+        "valid_review_limit": false,
+        "meaningful_gain_vs_retrieval": false
+      },
+      {
+        "preserves_full_stale_ids": true,
+        "minimum_absolute_recall": true,
+        "minimum_inference_savings": true,
+        "valid_review_limit": false,
+        "meaningful_gain_vs_retrieval": false
+      },
+      {
+        "preserves_full_stale_ids": true,
+        "minimum_absolute_recall": true,
+        "minimum_inference_savings": true,
+        "valid_review_limit": true,
+        "meaningful_gain_vs_retrieval": false
+      }
+    ],
+    "hybrid_automatic": [
+      {
+        "preserves_full_stale_ids": true,
+        "minimum_absolute_recall": true,
+        "minimum_inference_savings": true,
+        "valid_review_limit": false,
+        "meaningful_gain_vs_retrieval": false
+      },
+      {
+        "preserves_full_stale_ids": true,
+        "minimum_absolute_recall": true,
+        "minimum_inference_savings": true,
+        "valid_review_limit": false,
+        "meaningful_gain_vs_retrieval": false
+      },
+      {
+        "preserves_full_stale_ids": true,
+        "minimum_absolute_recall": true,
+        "minimum_inference_savings": true,
+        "valid_review_limit": true,
+        "meaningful_gain_vs_retrieval": false
+      }
+    ]
+  },
+  "warm_cache": {
+    "full": {
+      "cache_hits": 34,
+      "cache_misses_requiring_call": 3,
+      "lookup_seconds": 1.3500015484169126e-05
+    },
+    "retrieval": {
+      "cache_hits": 33,
+      "cache_misses_requiring_call": 2,
+      "lookup_seconds": 9.875016985461116e-06
+    },
+    "passage_reference": {
+      "cache_hits": 0,
+      "cache_misses_requiring_call": 0,
+      "lookup_seconds": 2.9999937396496534e-06
+    },
+    "passage_single_alternative": {
+      "cache_hits": 0,
+      "cache_misses_requiring_call": 0,
+      "lookup_seconds": 2.7500209398567677e-06
+    },
+    "passage_automatic": {
+      "cache_hits": 0,
+      "cache_misses_requiring_call": 0,
+      "lookup_seconds": 2.7920177672058344e-06
+    },
+    "document_reference": {
+      "cache_hits": 0,
+      "cache_misses_requiring_call": 0,
+      "lookup_seconds": 2.875021891668439e-06
+    },
+    "document_automatic": {
+      "cache_hits": 0,
+      "cache_misses_requiring_call": 0,
+      "lookup_seconds": 3.00002284348011e-06
+    },
+    "hybrid_reference": {
+      "cache_hits": 15,
+      "cache_misses_requiring_call": 1,
+      "lookup_seconds": 6.332993507385254e-06
+    },
+    "hybrid_automatic": {
+      "cache_hits": 15,
+      "cache_misses_requiring_call": 1,
+      "lookup_seconds": 6.249989382922649e-06
+    }
+  },
+  "setup": {
+    "baseline_judge_calls": 37,
+    "automatic_selector_calls": 37,
+    "valid_prior_judgments": 37,
+    "automatic_link_coverage": 35,
+    "any_automatic_passages": 35,
+    "setup_prompt_tokens": 226861,
+    "setup_completion_tokens": 4598,
+    "retrieval_setup_wall_seconds": 2.454827458015643,
+    "actual_shared_model_wall_seconds": 62.087505208008224
+  },
+  "judge_variability": [
+    "S10-1",
+    "S11-2",
+    "S11-3",
+    "S12-1"
+  ],
+  "fixture_sha256": {
+    "cases.jsonl": "5de4d929cf6447f5506e99ebc24764d18a9a6970c54a12b2115a9a0189a16faa",
+    "gold.jsonl": "369d8c106214c126fca379c25f2b326c86d4ebe29b9d0b005cb043ad9d9c4d1e",
+    "snapshots.json": "1c7296038b4b37fe02d97cdf8af1e7cc4d0de49a953f6b92fd95c3476b6a1f3e",
+    "protocol.json": "537fc84d08d039ce4858419cb9e622c400f9456f5d540fb628d177e7addb7acc"
+  }
+}

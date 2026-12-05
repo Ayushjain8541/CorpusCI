@@ -2,6 +2,8 @@
 
 **Status — PROVISIONAL with independent AI review.** GPT‑6.2 Astra audited all 40 labels. See the pilot report for the held-out benchmark and the [paired selector comparison](SELECTOR_COMPARISON.md) for the Qwen3-14B rerun or the [SoCLaaS benchmark](SOCLAAS_COMPARISON.md) for the hosted models.
 
+The separate [stale-expectation validation](FOLLOWUP_VALIDATION.md) compares revalidation triggers across documentation edits using a fresh set of provisional labels.
+
 ## Review packet
 
 - [Evidence audit](data/annotation_review.md) contains the questions, expected answers, audited evidence, and exact source links.
