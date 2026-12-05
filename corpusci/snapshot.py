@@ -7,6 +7,8 @@ import re
 import subprocess
 from typing import Mapping
 
+from corpusci.json_data import load_json
+
 
 COMMIT_ID = re.compile(r"[0-9a-f]{40}")
 SHA256 = re.compile(r"[0-9a-f]{64}")
@@ -124,19 +126,12 @@ def source_digest(docs: Mapping[str, str]) -> str:
     })
 
 
-def _json_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
-    result = dict(pairs)
-    if len(result) != len(pairs):
-        raise ValueError("duplicate JSON field")
-    return result
-
-
 def _records(blob: bytes, path: str, fields: set[str]):
     for number, line in enumerate(_utf8(blob, path).split("\n"), start=1):
         if not line.strip():
             continue
         try:
-            row = json.loads(line, object_pairs_hook=_json_object)
+            row = load_json(line)
             if not isinstance(row, dict) or row.keys() != fields:
                 raise ValueError("expected fields " + ", ".join(sorted(fields)))
             if any(not isinstance(value, str) or not value.strip() for value in row.values()):
@@ -165,7 +160,12 @@ def read_snapshot(
     if cases_path not in entries:
         raise SnapshotError(f"Missing evaluation file: {cases_path}")
     cases_blob = _blob(repo, cases_path, entries[cases_path])
-    reviews_blob = _blob(repo, reviews_path, entries[reviews_path]) if reviews_path in entries else b""
+    if reviews_path in entries:
+        reviews_blob = _blob(repo, reviews_path, entries[reviews_path])
+    elif any(path.startswith(reviews_path + "/") for path in entries):
+        raise SnapshotError(f"{reviews_path!r} must be a regular Git blob.")
+    else:
+        reviews_blob = b""
 
     cases = {}
     for number, row in _records(cases_blob, cases_path, {"id", "question", "expected_answer"}):

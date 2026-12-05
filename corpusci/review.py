@@ -5,6 +5,7 @@ from typing import Callable, Sequence
 
 from corpusci.impact import Impact
 from corpusci.judge import JudgeError
+from corpusci.json_data import load_json
 from corpusci.snapshot import Case, Snapshot, canonical_digest
 
 
@@ -47,7 +48,7 @@ def _ask_source(complete: Callable[[Sequence[dict[str, str]]], str], case: Case,
         {"role": "user", "content": json.dumps(user, ensure_ascii=False)},
     ])
     try:
-        response = json.loads(raw)
+        response = load_json(raw)
     except (ValueError, TypeError, RecursionError) as error:
         raise JudgeError("invalid_source_json") from error
     if not isinstance(response, dict) or response.keys() != {"status", "sources"}:

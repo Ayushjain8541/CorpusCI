@@ -76,3 +76,10 @@ class SnapshotTests(unittest.TestCase):
             read_snapshot(self.repo, self.base, docs_dir='x/../docs')
         with self.assertRaises(SnapshotError):
             read_docs(self.repo, self.git('rev-parse', 'HEAD^{tree}'))
+
+    def test_rejects_directory_at_optional_review_file_path(self):
+        reviews = self.cases.parent / "reviews.jsonl"
+        reviews.mkdir()
+        (reviews / "note").write_text("This is not a retention file.")
+        with self.assertRaisesRegex(SnapshotError, r"reviews.jsonl.*regular Git blob"):
+            read_snapshot(self.repo, self.commit())

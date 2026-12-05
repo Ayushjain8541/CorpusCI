@@ -74,3 +74,14 @@ class GateTests(unittest.TestCase):
         self.assertIsNone(result.cases[0].source)
         self.assertEqual(result.cases[0].app_reason, "not_selected")
         self.assertEqual(self.app_calls, [])
+
+    def test_conflicting_duplicate_status_fields_cannot_pass_app_check(self):
+        def complete(messages):
+            payload = json.loads(messages[-1]["content"])
+            if "evidence" in payload:
+                return '{"status":"SUPPORTED","sources":[1]}'
+            return '{"status":"MISMATCH","status":"MATCH"}'
+
+        result = run(self.base, self.revised, complete, self.ask)
+        self.assertEqual(result.status, "INCOMPLETE")
+        self.assertEqual(result.cases[0].app_reason, "answer_judge_error")

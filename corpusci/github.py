@@ -2,7 +2,6 @@
 import argparse
 from base64 import b64encode
 from dataclasses import dataclass
-import json
 import os
 from pathlib import Path
 import subprocess
@@ -13,6 +12,7 @@ from urllib.parse import urlsplit
 
 from corpusci.__main__ import main as corpusci_main
 from corpusci.http import JsonHttpError, request_json
+from corpusci.json_data import load_json
 from corpusci.report import EXIT_CODES, valid_web_repo
 from corpusci.snapshot import COMMIT_ID, SHA256
 
@@ -41,9 +41,11 @@ class Pull:
 
 
 class GitHubClient:
-    def __init__(self, repository: str, token: str):
+    def __init__(self, repository: str, token: str, *, status_token: str):
         if not valid_web_repo(repository) or not token.strip():
             raise GitHubError("invalid_github_configuration")
+        if not status_token.strip() or status_token == token:
+            raise GitHubError("invalid_status_publisher")
         self.repository = repository
         self.api = f"https://api.github.com/repos/{repository}"
         self.headers = {
@@ -51,6 +53,7 @@ class GitHubClient:
             "Authorization": f"Bearer {token}",
             "X-GitHub-Api-Version": "2022-11-28",
         }
+        self.status_headers = {**self.headers, "Authorization": f"Bearer {status_token}"}
 
     def get_pull(self, number: int) -> Pull:
         try:
@@ -70,10 +73,10 @@ class GitHubClient:
             raise GitHubError("invalid_pull_response") from error
 
     def post_status(self, commit: str, state: str, target_url: str) -> None:
-        if not COMMIT_ID.fullmatch(commit) or state not in STATUS_STATES.values():
+        if not COMMIT_ID.fullmatch(commit) or (state != "pending" and state not in STATUS_STATES.values()):
             raise GitHubError("invalid_commit_status")
         try:
-            request_json(f"{self.api}/statuses/{commit}", method="POST", headers=self.headers, body={
+            request_json(f"{self.api}/statuses/{commit}", method="POST", headers=self.status_headers, body={
                 "context": STATUS_CONTEXT,
                 "state": state,
                 "target_url": target_url,
@@ -135,6 +138,7 @@ def _fetch(repo: Path, repository: str, checked: Pull, token: str) -> None:
                GIT_CONFIG_KEY_0="http.https://github.com/.extraheader",
                GIT_CONFIG_VALUE_0=f"Authorization: Basic {basic}",
                GIT_CONFIG_KEY_1="http.followRedirects", GIT_CONFIG_VALUE_1="false")
+    env.pop("CORPUSCI_GITHUB_STATUS_TOKEN", None)
     _git(repo, "fetch", "--quiet", "--no-tags", "--no-recurse-submodules",
          f"https://github.com/{repository}.git",
          f"{checked.base}:refs/corpusci/base", f"refs/pull/{checked.number}/head:refs/corpusci/head", env=env)
@@ -155,7 +159,7 @@ def _check_and_publish(client: GitHubClient, checked: Pull, run_url: str, token:
             "--out", str(output), "--web-repo", client.repository,
         ])
         try:
-            report = json.loads((output / "report.json").read_text(encoding="utf-8"))
+            report = load_json((output / "report.json").read_text(encoding="utf-8"))
             text = (output / "report.md").read_text(encoding="utf-8")
         except (OSError, ValueError) as error:
             raise GitHubError("missing_or_invalid_check_report") from error
@@ -189,11 +193,18 @@ def main(argv: Sequence[str] | None = None) -> int:
         summary = os.environ.get("GITHUB_STEP_SUMMARY")
         if not summary:
             raise GitHubError("missing_step_summary")
-        client = GitHubClient(args.repository, token)
+        client = GitHubClient(args.repository, token,
+                              status_token=os.environ.get("CORPUSCI_GITHUB_STATUS_TOKEN", ""))
         checked = client.get_pull(args.pr)
         if not _checks_pr(checked) or checked.base != os.environ.get("GITHUB_SHA"):
             raise GitHubError("requires_open_same_repository_pr_at_workflow_base")
-        return _check_and_publish(client, checked, args.run_url, token, Path(summary))
+        client.post_status(checked.head, "pending", args.run_url)
+        try:
+            return _check_and_publish(client, checked, args.run_url, token, Path(summary))
+        except (GitHubError, OSError):
+            if client.get_pull(checked.number) == checked:
+                client.post_status(checked.head, "error", args.run_url)
+            raise
     except (GitHubError, OSError) as error:
         print(error if isinstance(error, GitHubError) else "cannot_write_step_summary", file=sys.stderr)
         return EXIT_CODES["INCOMPLETE"]

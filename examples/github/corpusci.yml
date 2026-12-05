@@ -11,7 +11,10 @@ on:
 permissions:
   contents: read
   pull-requests: read
-  statuses: write
+
+concurrency:
+  group: corpusci-pilot-pr-${{ inputs.pr_number }}
+  cancel-in-progress: false
 
 jobs:
   check:
@@ -23,10 +26,18 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+      - name: Create the status publisher token
+        id: publisher
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.CORPUSCI_GITHUB_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CORPUSCI_GITHUB_APP_PRIVATE_KEY }}
+          permission-statuses: write
       - name: Evaluate the candidate commit
         env:
           PR_NUMBER: ${{ inputs.pr_number }}
           GITHUB_TOKEN: ${{ github.token }}
+          CORPUSCI_GITHUB_STATUS_TOKEN: ${{ steps.publisher.outputs.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           CORPUSCI_JUDGE_URL: ${{ vars.CORPUSCI_JUDGE_URL }}
           CORPUSCI_JUDGE_MODEL: ${{ vars.CORPUSCI_JUDGE_MODEL }}

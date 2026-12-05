@@ -67,3 +67,10 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(result.verdict, "ERROR")
         self.assertEqual(result.error, "http_429")
         self.assertIsNone(result.review_key)
+
+    def test_conflicting_duplicate_status_fields_cannot_pass_source_check(self):
+        result = judge_source(
+            lambda _: '{"status":"POTENTIALLY_OUTDATED","status":"SUPPORTED","sources":[1]}',
+            self.candidate, self.case, self.impact,
+        )
+        self.assertEqual(result.verdict, "ERROR")

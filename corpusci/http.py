@@ -6,6 +6,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from corpusci.json_data import load_json
+
 
 MAX_RESPONSE_BYTES = 1024 * 1024
 
@@ -60,6 +62,6 @@ def request_json(
     if len(content) > MAX_RESPONSE_BYTES:
         raise JsonHttpError("response_too_large")
     try:
-        return json.loads(content.decode("utf-8"))
+        return load_json(content.decode("utf-8"))
     except (ValueError, RecursionError) as error:
         raise JsonHttpError("invalid_response_json") from error

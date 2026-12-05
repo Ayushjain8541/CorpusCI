@@ -1,11 +1,18 @@
+from contextlib import redirect_stderr
 from dataclasses import replace
+from io import StringIO
+import os
+from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import patch
 
-from corpusci.github import GitHubClient, GitHubError, Pull, publish_if_current
+from corpusci.github import GitHubClient, GitHubError, Pull, main, publish_if_current
 
 
 class FakeGitHub:
+    repository = "example/pilot"
+
     def __init__(self, pull):
         self.pull = pull
         self.posts = []
@@ -76,10 +83,29 @@ class PublicationTests(unittest.TestCase):
         self.assertTrue(publish_if_current(current, self.checked, report, self.run_url))
         self.assertEqual(current.posts, [(self.checked.head, "error", self.run_url)])
 
+    def test_preparation_failure_replaces_same_head_status(self):
+        current = FakeGitHub(self.checked)
+        with tempfile.TemporaryDirectory() as directory:
+            summary = str(Path(directory) / "summary")
+            with (
+                patch.dict(os.environ, {"GITHUB_TOKEN": "reader", "CORPUSCI_GITHUB_STATUS_TOKEN": "publisher",
+                                        "GITHUB_SHA": self.checked.base, "GITHUB_STEP_SUMMARY": summary}),
+                patch("corpusci.github.GitHubClient", return_value=current),
+                patch("corpusci.github._fetch", side_effect=GitHubError("git_fetch_failed")),
+                redirect_stderr(StringIO()) as stderr,
+            ):
+                outcome = main(["--repository", "example/pilot", "--pr", str(self.checked.number),
+                                "--run-url", self.run_url])
+        self.assertEqual(outcome, 3)
+        self.assertIn("git_fetch_failed", stderr.getvalue())
+        self.assertEqual(current.posts, [(self.checked.head, "pending", self.run_url),
+                                         (self.checked.head, "error", self.run_url)])
+
+
 
 class GitHubClientTests(unittest.TestCase):
     def test_posts_the_required_context_to_the_commit_status_endpoint(self):
-        client = GitHubClient("example/pilot", "test-only")
+        client = GitHubClient("example/pilot", "test-only", status_token="publisher")
         with patch("corpusci.github.request_json", return_value={"state": "success"}) as request:
             client.post_status("b" * 40, "success", "https://github.com/example/pilot/actions/runs/5")
         args, kwargs = request.call_args
@@ -89,7 +115,7 @@ class GitHubClientTests(unittest.TestCase):
         self.assertEqual(kwargs["body"]["state"], "success")
 
     def test_fork_is_identified_from_pull_metadata(self):
-        client = GitHubClient("example/pilot", "test-only")
+        client = GitHubClient("example/pilot", "test-only", status_token="publisher")
         reply = {"number": 17, "state": "open",
                  "base": {"repo": {"full_name": "example/pilot"}, "sha": "a" * 40, "ref": "main"},
                  "head": {"repo": {"full_name": "someone/pilot"}, "sha": "b" * 40}}
@@ -99,3 +125,20 @@ class GitHubClientTests(unittest.TestCase):
         with patch("corpusci.github.request_json", return_value=reply):
             with self.assertRaisesRegex(GitHubError, "invalid_pull_response"):
                 client.get_pull(17)
+
+    def test_read_token_is_never_used_to_publish_the_status(self):
+        client = GitHubClient("example/pilot", "reader", status_token="publisher")
+        reply = {"number": 17, "state": "open",
+                 "base": {"repo": {"full_name": "example/pilot"}, "sha": "a" * 40, "ref": "main"},
+                 "head": {"repo": {"full_name": "example/pilot"}, "sha": "b" * 40}}
+        with patch("corpusci.github.request_json", return_value=reply) as request:
+            pull = client.get_pull(17)
+            client.post_status(pull.head, "pending", "https://github.com/example/pilot/actions/runs/5")
+        tokens = [call.kwargs["headers"]["Authorization"] for call in request.call_args_list]
+        self.assertEqual(tokens, ["Bearer reader", "Bearer publisher"])
+
+    def test_requires_a_distinct_publisher_credential(self):
+        for publisher in ("", "reader"):
+            with self.subTest(publisher=publisher):
+                with self.assertRaisesRegex(GitHubError, "invalid_status_publisher"):
+                    GitHubClient("example/pilot", "reader", status_token=publisher)

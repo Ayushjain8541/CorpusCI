@@ -71,7 +71,9 @@ class BM25:
             for term, frequency in counts.items():
                 self.postings[term].append((index, frequency))
         self.average = sum(lengths) / len(lengths) if lengths else 0.0
-        self.norm = [1.2 * (0.25 + 0.75 * length / self.average) for length in lengths]
+        self.norm = [
+            1.2 * (0.25 + 0.75 * length / self.average) for length in lengths
+        ] if self.average else []
 
     def retrieve(self, query, depth):
         scores = defaultdict(float)

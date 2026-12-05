@@ -5,6 +5,7 @@ from typing import Callable, Sequence
 
 from corpusci.http import JsonHttpError, request_json, validate_url
 from corpusci.judge import JudgeError
+from corpusci.json_data import load_json
 from corpusci.snapshot import Case, SHA256
 
 
@@ -67,7 +68,7 @@ def check_answer(
 ) -> str:
     user = {"question": case.question, "expected_answer": case.expected_answer, "actual_answer": response.answer}
     try:
-        verdict = json.loads(complete([
+        verdict = load_json(complete([
             {"role": "system", "content": ANSWER_PROMPT},
             {"role": "user", "content": json.dumps(user, ensure_ascii=False)},
         ]))

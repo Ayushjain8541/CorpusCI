@@ -52,3 +52,10 @@ class ImpactTests(unittest.TestCase):
         impact = find_impacts(base, candidate).cases["added"]
         self.assertEqual(impact.reasons, ("CASE_ADDED",))
         self.assertEqual(impact.candidate_evidence, ())
+
+    def test_markdown_rule_only_delta_does_not_crash_scanning(self):
+        base = snapshot(self.docs, [self.refund])
+        candidate = snapshot({**self.docs, "docs/divider.md": "---\n"}, [self.refund])
+        scan = find_impacts(base, candidate)
+        self.assertEqual(scan.delta.added, ("docs/divider.md",))
+        self.assertIn("CHANGED_DOCUMENT", scan.cases["refund"].reasons)
