@@ -1,0 +1,12 @@
+{"id":"FAPI-05","status":"PROPOSED","support":"full","path":"docs/en/docs/tutorial/first-steps.md","start":5602,"end":5705,"reason":"no_match_in_frozen_evidence"}
+{"id":"FAPI-14","status":"PROPOSED","support":"full","path":"docs/en/docs/tutorial/request-form-models.md","start":1308,"end":1362,"reason":"no_match_in_frozen_evidence"}
+{"id":"FAPI-16","status":"PROPOSED","support":"full","path":"docs/en/docs/tutorial/request-files.md","start":1773,"end":1915,"reason":"no_match_in_frozen_evidence"}
+{"id":"FAPI-18","status":"PROPOSED","support":"full","path":"docs/en/docs/tutorial/encoder.md","start":1261,"end":1466,"reason":"no_match_in_frozen_evidence"}
+{"id":"FAPI-20","status":"PROPOSED","support":"full","path":"docs/en/docs/tutorial/background-tasks.md","start":42,"end":570,"reason":"no_match_in_frozen_evidence"}
+{"id":"FAPI-22","status":"PROPOSED","support":"full","path":"docs/en/docs/async.md","start":22956,"end":23464,"reason":"no_match_in_frozen_evidence"}
+{"id":"FAPI-28","status":"PROPOSED","support":"full","path":"docs/en/docs/advanced/response-headers.md","start":877,"end":1206,"reason":"no_match_in_frozen_evidence"}
+{"id":"FAPI-30","status":"PROPOSED","support":"full","path":"docs/en/docs/tutorial/server-sent-events.md","start":127,"end":363,"reason":"no_match_in_frozen_evidence"}
+{"id":"FAPI-30","status":"PROPOSED","support":"full","path":"docs/en/docs/tutorial/stream-json-lines.md","start":1183,"end":1314,"reason":"no_match_in_frozen_evidence"}
+{"id":"FAPI-31","status":"PROPOSED","support":"full","path":"docs/en/docs/advanced/response-change-status-code.md","start":484,"end":1186,"reason":"no_match_in_frozen_evidence"}
+{"id":"FAPI-37","status":"NEEDS_REVIEW","support":"partial","path":"docs/en/docs/tutorial/background-tasks.md","start":1699,"end":1891,"reason":"no_match_in_frozen_evidence"}
+{"id":"FAPI-39","status":"NEEDS_REVIEW","support":"partial","path":"docs/en/docs/tutorial/cors.md","start":4169,"end":4272,"reason":"no_match_in_frozen_evidence"}

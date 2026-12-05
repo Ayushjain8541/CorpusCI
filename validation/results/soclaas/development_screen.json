@@ -1,0 +1,83 @@
+{
+  "dataset": "fastapi",
+  "split": "dev",
+  "sort_priority": [
+    "multi_complete",
+    "supported_complete",
+    "multi_clean_proposals",
+    "clean_proposals",
+    "unsupported_non_full",
+    "span_precision",
+    "lower_latency"
+  ],
+  "screened": [
+    {
+      "model": "qwen3.8:27b",
+      "calls": 10,
+      "multi_complete": 2,
+      "multi_total": 2,
+      "multi_clean_proposals": 1,
+      "supported_complete": 5,
+      "supported_total": 9,
+      "clean_proposals": 4,
+      "unsupported_non_full": 0,
+      "issues": 1,
+      "truncated": 1,
+      "valid_spans": 8,
+      "predicted_spans": 12,
+      "median_seconds": 0.9425250620115548
+    },
+    {
+      "model": "qwen3.6:35b",
+      "calls": 10,
+      "multi_complete": 1,
+      "multi_total": 2,
+      "multi_clean_proposals": 1,
+      "supported_complete": 5,
+      "supported_total": 9,
+      "clean_proposals": 5,
+      "unsupported_non_full": 1,
+      "issues": 0,
+      "truncated": 0,
+      "valid_spans": 7,
+      "predicted_spans": 10,
+      "median_seconds": 1.0319196039927192
+    },
+    {
+      "model": "qwen4:35b",
+      "calls": 10,
+      "multi_complete": 0,
+      "multi_total": 2,
+      "multi_clean_proposals": 0,
+      "supported_complete": 4,
+      "supported_total": 9,
+      "clean_proposals": 4,
+      "unsupported_non_full": 1,
+      "issues": 3,
+      "truncated": 3,
+      "valid_spans": 4,
+      "predicted_spans": 5,
+      "median_seconds": 1.582515271002194
+    },
+    {
+      "model": "gpt-oss-120b",
+      "calls": 10,
+      "multi_complete": 0,
+      "multi_total": 2,
+      "multi_clean_proposals": 0,
+      "supported_complete": 3,
+      "supported_total": 9,
+      "clean_proposals": 3,
+      "unsupported_non_full": 1,
+      "issues": 6,
+      "truncated": 6,
+      "valid_spans": 3,
+      "predicted_spans": 3,
+      "median_seconds": 10.390656333504012
+    }
+  ],
+  "advanced": [
+    "qwen3.8:27b",
+    "qwen3.6:35b"
+  ]
+}

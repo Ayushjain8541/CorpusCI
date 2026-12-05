@@ -1,6 +1,6 @@
 # CorpusCI public documentation pilot
 
-**Status — PROVISIONAL with independent AI review.** GPT‑6.2 Astra audited all 40 labels. See the pilot report for the held-out benchmark and the [paired selector comparison](SELECTOR_COMPARISON.md) for the Qwen3-14B rerun.
+**Status — PROVISIONAL with independent AI review.** GPT‑6.2 Astra audited all 40 labels. See the pilot report for the held-out benchmark and the [paired selector comparison](SELECTOR_COMPARISON.md) for the Qwen3-14B rerun or the [SoCLaaS benchmark](SOCLAAS_COMPARISON.md) for the hosted models.
 
 ## Review packet
 

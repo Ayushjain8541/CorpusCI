@@ -1,0 +1,221 @@
+{
+  "counts": {
+    "cases": 30,
+    "model_calls": 30,
+    "invalid_references_or_outputs": 0,
+    "prompt_tokens": 74686,
+    "completion_tokens": 3349,
+    "proposed": 28,
+    "supported_cases": 30,
+    "valid_spans": 21,
+    "predicted_spans": 34,
+    "found_spans": 21,
+    "required_spans": 30,
+    "complete_cases": 21,
+    "lex_valid_spans": 28,
+    "lex_predicted_spans": 29,
+    "lex_found_spans": 28,
+    "lex_required_spans": 30,
+    "lex_complete_cases": 28,
+    "retrieval_complete_cases": 28,
+    "selector_complete_when_retrieved": 21,
+    "retrieval_misses": 2,
+    "selector_misses_with_complete_retrieval": 7,
+    "proposed_valid_spans": 20,
+    "proposed_predicted_spans": 32,
+    "complete_proposed_cases": 20,
+    "misleading_proposals": 8,
+    "manual_review_including_untracked_and_hidden_errors": 10,
+    "needs_review": 2
+  },
+  "per_type": {
+    "extractive_techqa": {
+      "cases": 30,
+      "model_calls": 30,
+      "invalid_references_or_outputs": 0,
+      "prompt_tokens": 74686,
+      "completion_tokens": 3349,
+      "proposed": 28,
+      "supported_cases": 30,
+      "valid_spans": 21,
+      "predicted_spans": 34,
+      "found_spans": 21,
+      "required_spans": 30,
+      "complete_cases": 21,
+      "lex_valid_spans": 28,
+      "lex_predicted_spans": 29,
+      "lex_found_spans": 28,
+      "lex_required_spans": 30,
+      "lex_complete_cases": 28,
+      "retrieval_complete_cases": 28,
+      "selector_complete_when_retrieved": 21,
+      "retrieval_misses": 2,
+      "selector_misses_with_complete_retrieval": 7,
+      "proposed_valid_spans": 20,
+      "proposed_predicted_spans": 32,
+      "complete_proposed_cases": 20,
+      "misleading_proposals": 8,
+      "manual_review_including_untracked_and_hidden_errors": 10,
+      "needs_review": 2
+    }
+  },
+  "latency_seconds_median": 1.0773799794988008,
+  "latency_seconds_total": 34.49675975102582,
+  "dataset": "techqa",
+  "corpus": {
+    "revision": "0b5bbc84b7f07d6d09d063130e90b716d8d4a32a",
+    "labels": "published_extractive",
+    "sample_seed": "corpusci-techqa-v1",
+    "no_expected_answer": 300,
+    "non_verbatim_answer": 11,
+    "eligible_exact_answer": 599
+  },
+  "document_count": 28481,
+  "chunk_count": 95801,
+  "index_seconds_including_load": 4.986408791999565,
+  "depth_locked_from_dev": 5,
+  "split": "held_out",
+  "dev_retrieval": {
+    "question": {
+      "5": {
+        "found_spans": 2,
+        "required_spans": 10,
+        "relevant_chunks": 2,
+        "retrieved_chunks": 50,
+        "complete_cases": 2,
+        "document_hits": 5,
+        "supported_cases": 10,
+        "ranking_seconds_at_max_depth": 2.019832458056044
+      },
+      "10": {
+        "found_spans": 5,
+        "required_spans": 10,
+        "relevant_chunks": 6,
+        "retrieved_chunks": 100,
+        "complete_cases": 5,
+        "document_hits": 7,
+        "supported_cases": 10,
+        "ranking_seconds_at_max_depth": 2.019832458056044
+      },
+      "20": {
+        "found_spans": 6,
+        "required_spans": 10,
+        "relevant_chunks": 7,
+        "retrieved_chunks": 200,
+        "complete_cases": 6,
+        "document_hits": 7,
+        "supported_cases": 10,
+        "ranking_seconds_at_max_depth": 2.019832458056044
+      }
+    },
+    "question_answer": {
+      "5": {
+        "found_spans": 10,
+        "required_spans": 10,
+        "relevant_chunks": 9,
+        "retrieved_chunks": 50,
+        "complete_cases": 10,
+        "document_hits": 10,
+        "supported_cases": 10,
+        "ranking_seconds_at_max_depth": 2.7571270840708166
+      },
+      "10": {
+        "found_spans": 10,
+        "required_spans": 10,
+        "relevant_chunks": 10,
+        "retrieved_chunks": 100,
+        "complete_cases": 10,
+        "document_hits": 10,
+        "supported_cases": 10,
+        "ranking_seconds_at_max_depth": 2.7571270840708166
+      },
+      "20": {
+        "found_spans": 10,
+        "required_spans": 10,
+        "relevant_chunks": 10,
+        "retrieved_chunks": 200,
+        "complete_cases": 10,
+        "document_hits": 10,
+        "supported_cases": 10,
+        "ranking_seconds_at_max_depth": 2.7571270840708166
+      }
+    }
+  },
+  "evaluated_split_retrieval": {
+    "question": {
+      "5": {
+        "found_spans": 15,
+        "required_spans": 30,
+        "relevant_chunks": 15,
+        "retrieved_chunks": 150,
+        "complete_cases": 15,
+        "document_hits": 18,
+        "supported_cases": 30,
+        "ranking_seconds_at_max_depth": 4.346014084876515
+      },
+      "10": {
+        "found_spans": 16,
+        "required_spans": 30,
+        "relevant_chunks": 16,
+        "retrieved_chunks": 300,
+        "complete_cases": 16,
+        "document_hits": 19,
+        "supported_cases": 30,
+        "ranking_seconds_at_max_depth": 4.346014084876515
+      },
+      "20": {
+        "found_spans": 18,
+        "required_spans": 30,
+        "relevant_chunks": 18,
+        "retrieved_chunks": 600,
+        "complete_cases": 18,
+        "document_hits": 23,
+        "supported_cases": 30,
+        "ranking_seconds_at_max_depth": 4.346014084876515
+      }
+    },
+    "question_answer": {
+      "5": {
+        "found_spans": 28,
+        "required_spans": 30,
+        "relevant_chunks": 32,
+        "retrieved_chunks": 150,
+        "complete_cases": 28,
+        "document_hits": 28,
+        "supported_cases": 30,
+        "ranking_seconds_at_max_depth": 6.991191210981924
+      },
+      "10": {
+        "found_spans": 28,
+        "required_spans": 30,
+        "relevant_chunks": 32,
+        "retrieved_chunks": 300,
+        "complete_cases": 28,
+        "document_hits": 28,
+        "supported_cases": 30,
+        "ranking_seconds_at_max_depth": 6.991191210981924
+      },
+      "20": {
+        "found_spans": 28,
+        "required_spans": 30,
+        "relevant_chunks": 32,
+        "retrieved_chunks": 600,
+        "complete_cases": 28,
+        "document_hits": 29,
+        "supported_cases": 30,
+        "ranking_seconds_at_max_depth": 6.991191210981924
+      }
+    }
+  },
+  "settings": {
+    "model": "qwen3.6:35b",
+    "model_revision": null,
+    "backend": "compatible_http",
+    "temperature": 0,
+    "prompt_sha256": "e00d9a2ed7d2725a022b2b3e12c184ddb6d086f5d0e302276544f21e46fb4d0b",
+    "python": "3.15.2",
+    "hardware": "arm64",
+    "mlx_lm": null,
+    "no_thinking": false
+  }
+}
