@@ -1,10 +1,12 @@
 """Deterministic retrieval, passage tracking and review policies for the stale-expectation pilot."""
 from bisect import bisect_right
-from collections import Counter, defaultdict
+from collections import Counter
 from dataclasses import dataclass
 from hashlib import sha256
 import json
 import re
+
+from corpusci.retrieval import fused_retrieve
 
 HEADINGS = re.compile(r"^(#{1,6})[ \t]+(.+)$")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
@@ -71,19 +73,6 @@ def evidence_change(before, after):
     if before == after:
         return "unchanged"
     return "order" if Counter(before) == Counter(after) else "content"
-
-
-def fused_retrieve(index, question, answer, branch_depth, top_k):
-    scores = defaultdict(float)
-    branches = {
-        "question": index.retrieve(question, branch_depth),
-        "question_and_expectation": index.retrieve(question + "\n" + answer, branch_depth),
-    }
-    for chunks in branches.values():
-        for rank, chunk in enumerate(chunks, 1):
-            scores[chunk] += 1 / (60 + rank)
-    ranked = sorted(scores, key=lambda chunk: (-scores[chunk], chunk.path, chunk.span.start))
-    return ranked[:top_k], branches
 
 
 def evidence_items(docs, scopes, chunks):
