@@ -37,7 +37,7 @@ def _require_config(name: str) -> str:
     return value
 
 
-def _run_check(args: argparse.Namespace) -> int:
+def _run_check(args: argparse.Namespace, app_url: str | None) -> int:
     try:
         args.out.mkdir(parents=True)
     except OSError:
@@ -57,7 +57,7 @@ def _run_check(args: argparse.Namespace) -> int:
             _require_config("CORPUSCI_JUDGE_URL"), _require_config("CORPUSCI_JUDGE_MODEL"),
             os.environ.get("CORPUSCI_JUDGE_TOKEN"),
         )
-        app = HttpApp(_require_config("CORPUSCI_APP_URL"), os.environ.get("CORPUSCI_APP_TOKEN"))
+        app = HttpApp(app_url or _require_config("CORPUSCI_APP_URL"), os.environ.get("CORPUSCI_APP_TOKEN"))
         report = run(*snapshots, judge.complete, app.answer)
     except (SnapshotError, JudgeError, AppError) as error:
         report = RunError(args.base, args.head, str(error))
@@ -72,10 +72,10 @@ def _run_check(args: argparse.Namespace) -> int:
     return EXIT_CODES[status]
 
 
-def main(argv: Sequence[str] | None = None) -> int:
+def main(argv: Sequence[str] | None = None, *, app_url: str | None = None) -> int:
     args = _parser().parse_args(argv)
     if args.command == "check":
-        return _run_check(args)
+        return _run_check(args, app_url)
     try:
         print(source_digest(read_docs(args.repo, args.commit, args.docs_dir)))
     except SnapshotError as error:

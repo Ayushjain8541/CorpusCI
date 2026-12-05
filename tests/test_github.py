@@ -142,3 +142,10 @@ class GitHubClientTests(unittest.TestCase):
             with self.subTest(publisher=publisher):
                 with self.assertRaisesRegex(GitHubError, "invalid_status_publisher"):
                     GitHubClient("example/pilot", "reader", status_token=publisher)
+
+    def test_report_only_client_cannot_publish_with_its_reader(self):
+        client = GitHubClient("example/pilot", "reader", status_token=None)
+        with patch("corpusci.github.request_json") as request:
+            with self.assertRaisesRegex(GitHubError, "invalid_status_publisher"):
+                client.post_status("a" * 40, "success", "https://github.com/example/pilot/actions/runs/5")
+        request.assert_not_called()

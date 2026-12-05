@@ -73,7 +73,13 @@ For a flagged expectation, edit the answer in the PR and rerun. To keep an answe
 
 The retention applies only while the source and eval digests, case and verdict match. A judge or index failure remains incomplete. If the report exceeds GitHub's job summary limit, the workflow publishes an incomplete status with the checked revisions. Run the CLI locally for the full report. [GitHub job summary limits](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#step-isolation-and-limits)
 
-## Pilot walkthrough and tests
+## Built-in live pilot
+
+This repository's [pilot workflow](.github/workflows/corpusci-pilot.yml) builds a fresh SQLite staging index from the synthetic policy under `pilot/knowledge/`. The staging app binds to loopback within the Actions job. It returns its own candidate index digest. The App publishes `corpusci/pilot` so the synthetic run is distinguishable from an adoption workflow's production check. The `corpusci-pilot` environment provides the hosted judge and status-publisher credentials.
+
+To exercise the workflow, open a same-repository PR updating the 30-day rule to 14 days with the old expected answer. Dispatch **CorpusCI pilot** with the PR number and `candidate` mode. The change should request review. Update the answer in `corpusci/cases.jsonl` to 14 days. Run `stale-cache` to exercise an application regression with the correct index digest, then run `candidate` to verify that the corrected answer passes. Set `publish_status` to false to inspect the workflow summary without writing a commit status. Both staging modes query the actual candidate index. The stale-cache mode deliberately returns the answer from the baseline index afterward.
+
+## Adopting the workflow and running tests
 
 Change a real refund rule from 30 days to 14 while keeping the old expected answer. With the candidate index staged, run CorpusCI and inspect the review flag. Update the eval answer to 14 days and have the code owner approve the revised diff. The previous commit's check cannot satisfy the updated head. Have staging serve the old answer against the candidate index and verify a failure. Once it serves the updated answer, rerun the check and verify the approved head can pass.
 
