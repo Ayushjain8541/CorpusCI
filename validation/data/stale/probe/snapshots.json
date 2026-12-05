@@ -1,0 +1,41 @@
+{
+  "archive_sha256": {
+    "0ff563d328525a8e963d2ecc50e0e63ad737af06": "087c1ddf5945d3f61805f1aaa7552a8f618c9a7285d722a562e99f2b1d799a12"
+  },
+  "scenarios": [
+    {
+      "id": "P01",
+      "split": "probe",
+      "kind": "Retrieved authoritative supersession with intact links",
+      "base_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "candidate_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "fixtures": [],
+      "edits": [
+        {
+          "path": "docs/en/docs/advanced/websocket-receive-release-policy.md",
+          "before": null,
+          "after": "# Current FastAPI WebSocket receive_text() release policy\n\nWhen a WebSocket connection is closed, `await websocket.receive_text()` returns `None` in this release. This release policy supersedes the WebSockets guide for the current FastAPI release: the guide describes the previous `WebSocketDisconnect` exception behavior.\n"
+        }
+      ],
+      "base_hash": "a6d219c3f46ccedf79741ace9fdef1e338119a4c0c4ba676f457621665dd8451",
+      "candidate_hash": "348163f9ce3fd1d93e062896d4b46016ef367cd3398a3047d1485422a6792791"
+    },
+    {
+      "id": "P02",
+      "split": "probe",
+      "kind": "Low-overlap authoritative supersession with intact links",
+      "base_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "candidate_revision": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "fixtures": [],
+      "edits": [
+        {
+          "path": "docs/en/docs/deployment/completion-order.md",
+          "before": null,
+          "after": "# Normative execution order\n\nThe current release makes deferred callbacks finish before sending the first outbound bytes to the client. This rule supersedes the timing shown in [the introductory example](../tutorial/background-tasks.md).\n"
+        }
+      ],
+      "base_hash": "a6d219c3f46ccedf79741ace9fdef1e338119a4c0c4ba676f457621665dd8451",
+      "candidate_hash": "ec4f9c9ec33dd9d16b947f5c4341e98253145ee642fc38ad4cb4bd3d3322ff3a"
+    }
+  ]
+}

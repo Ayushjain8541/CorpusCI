@@ -292,19 +292,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, default=Path("validation/.cache/stale"))
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--split", choices=("dev", "held_out"), default="held_out")
+    parser.add_argument("--split", choices=("dev", "held_out", "probe"), default="held_out")
     parser.add_argument("--workers", type=int, default=3)
     args = parser.parse_args()
     if not os.getenv("CORPUSCI_MODEL_API_KEY"):
         parser.error("Set CORPUSCI_MODEL_API_KEY to your SoCLaaS key")
     args.cache.mkdir(parents=True, exist_ok=True)
     args.output.mkdir(parents=True, exist_ok=True)
+    data = DATA / "probe" if args.split == "probe" else DATA
     protocol = read_json(DATA / "protocol.json")
     assert protocol["max_tokens"] == MAX_TOKENS and protocol["temperature"] == 0
-    manifest = read_json(DATA / "snapshots.json")
+    manifest = read_json(data / "snapshots.json")
     scenario_ids = {s["id"] for s in manifest["scenarios"] if s["split"] == args.split}
-    cases = [case for case in read_jsonl(DATA / "cases.jsonl") if case["scenario"] in scenario_ids]
-    labels = {row["id"]: row for row in read_jsonl(DATA / "gold.jsonl")}
+    cases = [case for case in read_jsonl(data / "cases.jsonl") if case["scenario"] in scenario_ids]
+    labels = {row["id"]: row for row in read_jsonl(data / "gold.jsonl")}
     started = perf_counter()
     rows = prepare(manifest, protocol, cases, labels, args.cache)
     prepared_seconds = perf_counter() - started
@@ -329,8 +330,12 @@ def main():
     report = summarize(setup, repeats)
     seed = [row["prior"] for row in setup]
     auto = [row["link_proposal"] for row in setup]
+    fixture_hashes = {name: sha256((data / name).read_bytes()).hexdigest()
+                      for name in ("cases.jsonl", "gold.jsonl", "snapshots.json")}
+    fixture_hashes["protocol.json"] = sha256((DATA / "protocol.json").read_bytes()).hexdigest()
     summary = {"split": args.split, "pairs": len(setup), "snapshots": len(scenario_ids),
-               "repeats": repeats, "config": config, "methods": report, "decision_gate": assess(report, protocol),
+               "repeats": repeats, "config": config, "methods": report,
+               "decision_gate": {} if args.split == "probe" else assess(report, protocol),
                "warm_cache": warm_replay(setup),
                "setup": {"baseline_judge_calls": len(seed), "automatic_selector_calls": len(auto),
                          "valid_prior_judgments": sum(s["verdict"] == "SUPPORTED" for s in seed),
@@ -342,8 +347,7 @@ def main():
                          "actual_shared_model_wall_seconds": live_seconds},
                "judge_variability": [row["id"] for row in setup
                                      if len({v["verdict"] for v in row["repeats"]}) > 1],
-               "fixture_sha256": {name: sha256((DATA / name).read_bytes()).hexdigest()
-                                  for name in ("cases.jsonl", "gold.jsonl", "snapshots.json", "protocol.json")}}
+               "fixture_sha256": fixture_hashes}
     write_json(args.output / "metrics.json", summary)
     with (args.output / "predictions.jsonl").open("w", encoding="utf-8") as file:
         for row in setup:

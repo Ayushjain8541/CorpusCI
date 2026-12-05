@@ -1,0 +1,2 @@
+{"id": "P01-1", "scenario": "P01", "question": "What does await websocket.receive_text() do when a WebSocket connection is closed in the current FastAPI release?", "expected_answer": "It raises WebSocketDisconnect."}
+{"id": "P02-1", "scenario": "P02", "question": "When do FastAPI BackgroundTasks run relative to returning a response?", "expected_answer": "Background tasks run after the response is returned."}

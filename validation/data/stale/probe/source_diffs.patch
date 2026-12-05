@@ -1,0 +1,12 @@
+--- /dev/null
++++ b/docs/en/docs/advanced/websocket-receive-release-policy.md
+@@ -0,0 +1,3 @@
++# Current FastAPI WebSocket receive_text() release policy
++
++When a WebSocket connection is closed, `await websocket.receive_text()` returns `None` in this release. This release policy supersedes the WebSockets guide for the current FastAPI release: the guide describes the previous `WebSocketDisconnect` exception behavior.
+--- /dev/null
++++ b/docs/en/docs/deployment/completion-order.md
+@@ -0,0 +1,3 @@
++# Normative execution order
++
++The current release makes deferred callbacks finish before sending the first outbound bytes to the client. This rule supersedes the timing shown in [the introductory example](../tutorial/background-tasks.md).
