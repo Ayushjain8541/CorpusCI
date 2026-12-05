@@ -1,0 +1,37 @@
+name: CorpusCI pilot
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Number of the same-repository PR to check
+        required: true
+        type: number
+
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main' && github.ref_protected
+    runs-on: ubuntu-24.04
+    environment: corpusci-pilot
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Evaluate the candidate commit
+        env:
+          PR_NUMBER: ${{ inputs.pr_number }}
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          CORPUSCI_JUDGE_URL: ${{ vars.CORPUSCI_JUDGE_URL }}
+          CORPUSCI_JUDGE_MODEL: ${{ vars.CORPUSCI_JUDGE_MODEL }}
+          CORPUSCI_JUDGE_TOKEN: ${{ secrets.CORPUSCI_JUDGE_TOKEN }}
+          CORPUSCI_APP_URL: ${{ vars.CORPUSCI_APP_URL }}
+          CORPUSCI_APP_TOKEN: ${{ secrets.CORPUSCI_APP_TOKEN }}
+        run: |
+          python3 -m corpusci.github --repository "$GITHUB_REPOSITORY" --pr "$PR_NUMBER" --run-url "$RUN_URL"

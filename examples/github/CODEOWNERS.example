@@ -1,0 +1,4 @@
+# Copy to .github/CODEOWNERS and substitute a team with write access.
+/.github/CODEOWNERS @YOUR-ORG/YOUR-TEAM
+/.github/workflows/corpusci.yml @YOUR-ORG/YOUR-TEAM
+/corpusci/ @YOUR-ORG/YOUR-TEAM
