@@ -186,7 +186,8 @@ def run(dataset, args, model):
                           "backend": "compatible_http" if args.endpoint else "mlx",
                           "temperature": 0, "prompt_sha256": sha256(PROMPT.encode()).hexdigest(),
                           "python": platform.python_version(), "hardware": platform.machine(),
-                          "mlx_lm": version("mlx-lm") if not args.endpoint else None}
+                          "mlx_lm": version("mlx-lm") if not args.endpoint else None,
+                          "no_thinking": args.no_thinking}
     write_json(output / "metrics.json", report)
 
 
@@ -201,13 +202,16 @@ def main():
     parser.add_argument("--model", default=MODEL)
     parser.add_argument("--revision", default=MODEL_REVISION)
     parser.add_argument("--model-path", help="Local MLX model directory for the recorded revision")
+    parser.add_argument("--no-thinking", action="store_true", help="Disable thinking in the local chat template")
     parser.add_argument("--endpoint", help="Optional compatible API base URL, including /v1")
     args = parser.parse_args()
+    if args.no_thinking and args.endpoint:
+        parser.error("--no-thinking is configured on the server when using --endpoint")
     args.cache.mkdir(parents=True, exist_ok=True)
     model = None
     if not args.retrieval_only:
         model = (HTTPModel(args.endpoint, args.model) if args.endpoint
-                 else LocalModel(args.model_path or args.model, args.revision))
+                 else LocalModel(args.model_path or args.model, args.revision, no_thinking=args.no_thinking))
     for dataset in args.dataset or ("fastapi", "techqa"):
         run(dataset, args, model)
 

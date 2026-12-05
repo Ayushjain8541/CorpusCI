@@ -3,9 +3,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+from validation.compare_selectors import check_pair
 from validation.corpora import download
 
-from validation.selector import select
+from validation.selector import LocalModel, select
 
 from validation.evidence import Chunk, Span, chunk_documents, contains, lexical_spans, score, source_spans
 
@@ -30,6 +31,36 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(chunks[-1].span.end, len(doc))
         self.assertGreater(len(chunks), 1)
         self.assertTrue(all(a.span.end > b.span.start for a, b in zip(chunks, chunks[1:])))
+
+    def test_paired_comparison_rejects_reordered_candidates(self):
+        baseline = {
+            "id": "case", "type": "multi_passage", "support": "full",
+            "candidates": [{"path": "first"}, {"path": "second"}],
+            "candidate_complete": True, "lexical_counts": [0, 0, 0, 2],
+        }
+        changed = {**baseline, "candidates": list(reversed(baseline["candidates"]))}
+        check_pair(baseline, baseline)
+        with self.assertRaisesRegex(ValueError, "candidates mismatch for case"):
+            check_pair(baseline, changed)
+
+    def test_local_chat_template_preserves_default_and_can_disable_thinking(self):
+        class Tokenizer:
+            def apply_chat_template(self, messages, **options):
+                return messages, options
+
+        model = LocalModel.__new__(LocalModel)
+        model.tokenizer = Tokenizer()
+        messages = [{"role": "user", "content": "Evidence request"}]
+        for disabled in (False, True):
+            with self.subTest(disabled=disabled):
+                model.no_thinking = disabled
+                delivered, options = model.format_prompt(messages)
+                self.assertEqual(delivered, messages)
+                self.assertEqual(options, {
+                    "tokenize": False,
+                    "add_generation_prompt": True,
+                    **({"enable_thinking": False} if disabled else {}),
+                })
 
     def test_selector_rejects_a_nonexistent_source_reference(self):
         def bad_selector(_):

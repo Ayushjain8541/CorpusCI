@@ -15,15 +15,22 @@ PROMPT = Path(__file__).with_name("selector_prompt.txt").read_text(encoding="utf
 
 
 class LocalModel:
-    def __init__(self, model=MODEL, revision=MODEL_REVISION):
+    def __init__(self, model=MODEL, revision=MODEL_REVISION, *, no_thinking=False):
         from mlx_lm import load
         self.model, self.tokenizer = load(model, revision=revision)
+        self.no_thinking = no_thinking
+
+    def format_prompt(self, messages):
+        options = {"enable_thinking": False} if self.no_thinking else {}
+        return self.tokenizer.apply_chat_template(
+            messages, tokenize=False, add_generation_prompt=True, **options,
+        )
 
     def __call__(self, messages):
         from mlx_lm import stream_generate
         from mlx_lm.sample_utils import make_sampler
 
-        prompt = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+        prompt = self.format_prompt(messages)
         parts = []
         for response in stream_generate(self.model, self.tokenizer, prompt, max_tokens=MAX_TOKENS,
                                         sampler=make_sampler(temp=0)):
