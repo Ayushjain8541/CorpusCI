@@ -39,8 +39,11 @@ def units(text, max_chars=260):
 
 
 def chunk_documents(docs, chunk_chars=1500, overlap_chars=330):
+    if chunk_chars <= 0:
+        raise ValueError("chunk_chars must be positive")
+    max_unit_chars = min(260, chunk_chars)
     for path, text in docs.items():
-        pieces = list(units(text))
+        pieces = list(units(text, max_chars=max_unit_chars))
         first, last = 0, 0
         while first < len(pieces):
             while last < len(pieces) and pieces[last][1] - pieces[first][0] <= chunk_chars:
@@ -49,8 +52,9 @@ def chunk_documents(docs, chunk_chars=1500, overlap_chars=330):
             if last == len(pieces):
                 break
             end = pieces[last - 1][1]
+            max_overlap = min(overlap_chars, chunk_chars - (pieces[last][1] - end))
             next_first = last
-            while next_first > first + 1 and end - pieces[next_first - 1][0] <= overlap_chars:
+            while next_first > first + 1 and end - pieces[next_first - 1][0] <= max_overlap:
                 next_first -= 1
             first = next_first
 

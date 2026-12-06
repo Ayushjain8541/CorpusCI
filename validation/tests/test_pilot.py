@@ -32,6 +32,22 @@ class PilotTests(unittest.TestCase):
         self.assertGreater(len(chunks), 1)
         self.assertTrue(all(a.span.end > b.span.start for a, b in zip(chunks, chunks[1:])))
 
+    def test_small_chunk_budget_covers_a_long_line(self):
+        chunks = list(chunk_documents({"doc": "x" * 200}, chunk_chars=100))
+        self.assertEqual([chunk.span for chunk in chunks],
+                         [Span("doc", 0, 100), Span("doc", 100, 200)])
+
+    def test_overlap_leaves_room_for_new_text(self):
+        doc = "a" * 60 + "\n" + "b" * 30 + "\n" + "c" * 80
+        chunks = list(chunk_documents({"doc": doc}, chunk_chars=100))
+        self.assertEqual([chunk.span for chunk in chunks],
+                         [Span("doc", 0, 92), Span("doc", 92, 172)])
+
+    def test_non_positive_chunk_budget_is_rejected(self):
+        for budget in (0, -1):
+            with self.subTest(budget=budget), self.assertRaises(ValueError):
+                list(chunk_documents({"doc": "x"}, chunk_chars=budget))
+
     def test_paired_comparison_rejects_reordered_candidates(self):
         baseline = {
             "id": "case", "type": "multi_passage", "support": "full",
