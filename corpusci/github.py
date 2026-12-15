@@ -15,7 +15,8 @@ from corpusci.__main__ import main as corpusci_main
 from corpusci.http import JsonHttpError, request_json
 from corpusci.json_data import load_json
 from corpusci.report import EXIT_CODES, valid_web_repo
-from corpusci.snapshot import COMMIT_ID, SHA256
+from corpusci.snapshot import SHA256
+from corpusci.sources.git import COMMIT_ID
 
 
 STATUS_CONTEXT = "corpusci/mvp"

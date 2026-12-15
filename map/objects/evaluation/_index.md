@@ -3,4 +3,4 @@
 
 - [Case impact and evidence — `Impact` and `Evidence`](evidence.md) - Why a case is selected and which candidate passages the judge sees. (verified)
 - [Expectation review — `SourceDecision`](review-decision.md) - Source-only findings, citation checks, and scoped retention decisions. (verified)
-- [Git snapshot — `Snapshot`, `Case`, and `Retention`](snapshot.md) - Committed Markdown, cases, review records, and their digests. (verified)
+- [Knowledge snapshot — `Snapshot`, `Capture`, `Case`, and `Retention`](snapshot.md) - Git or captured documents, cases, review records, and their digests. (verified)

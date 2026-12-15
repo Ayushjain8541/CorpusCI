@@ -3,8 +3,8 @@ type: object
 cluster: evaluation
 universe: live
 status: verified
-verified_at: 2026-12-06
-verified_revision: 9ec5392
+verified_at: 2026-12-15
+verified_revision: 25f3073ddc
 entity: ../../../corpusci/review.py
 description: Source-only findings, citation checks, and scoped retention decisions.
 ---
@@ -29,7 +29,7 @@ Consumes [candidate evidence](evidence.md) and [snapshot](snapshot.md) identity;
 ## If you change this
 
 - **Hits:** Source judge outcomes, which cases reach staging, and the interpretation of existing retention records. Start with [review tests](../../../tests/test_review.py) and [gate tests](../../../tests/test_gate.py).
-- **Does not hit:** A change confined to retention keys does not change the [Markdown source digest](../../../corpusci/snapshot.py#L123-L126) used to identify the staging index.
+- **Does not hit:** A change confined to retention keys does not change the [source digest](../../../corpusci/snapshot.py#L55-L58) used to identify the staging index.
 
 ## Surfaces
 

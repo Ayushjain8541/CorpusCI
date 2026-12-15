@@ -1,6 +1,6 @@
 # CorpusCI — repository entry point
 
-CorpusCI checks how Git-backed knowledge base changes affect evaluation expectations and staging answers.
+CorpusCI checks how knowledge base changes affect evaluation expectations and staging answers.
 
 | Task | Start here |
 | --- | --- |

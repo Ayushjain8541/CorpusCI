@@ -3,8 +3,8 @@ type: object
 cluster: evaluation
 universe: live
 status: verified
-verified_at: 2026-12-06
-verified_revision: 9ec5392
+verified_at: 2026-12-15
+verified_revision: 655a160273
 entity: ../../../corpusci/impact.py
 description: Why a case is selected and which candidate passages the judge sees.
 ---
@@ -19,12 +19,12 @@ Candidate and base retrieval can differ even if the evaluation case does not. Se
 
 ## Shape
 
-- `find_impacts` tracks case changes, compares retrieved evidence, and looks at the changed-document indexes; removed cases are recorded but not judged. The outgoing excerpts come from the candidate, not the base. See [`impact.py:58–99`](../../../corpusci/impact.py#L58-L99).
-- Evidence records file path, line range and text. The report uses the candidate commit for evidence links; see [`report.py:58–66`](../../../corpusci/report.py#L58-L66).
+- `find_impacts` tracks case changes, compares retrieved evidence, and looks at the changed-document indexes; removed cases are recorded but not judged. The outgoing excerpts come from the candidate, not the base. See [`impact.py:64–105`](../../../corpusci/impact.py#L64-L105).
+- Evidence records a stable document ID, line range and text. Only Git commit checks can link to immutable GitHub lines; saved captures display the checked excerpts without linking to mutable sources. See [`report.py:84–91`](../../../corpusci/report.py#L84-L91) and [`report.py:167–175`](../../../corpusci/report.py#L167-L175).
 
 ## Connected to
 
-Consumes [Git snapshots](snapshot.md); supplies the excerpts behind [source review](review-decision.md) and the [run report](../delivery/report.md).
+Consumes [knowledge snapshots](snapshot.md); supplies the excerpts behind [source review](review-decision.md) and the [run report](../delivery/report.md).
 
 ## If you change this
 

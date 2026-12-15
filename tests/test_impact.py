@@ -6,7 +6,7 @@ from corpusci.snapshot import Case, Snapshot, source_digest
 
 
 def snapshot(docs, cases):
-    return Snapshot("a" * 40, docs, {case.id: case for case in cases}, {},
+    return Snapshot(docs, {case.id: case for case in cases}, {},
                     source_digest(docs), sha256(b"eval").hexdigest(), sha256(b"").hexdigest())
 
 

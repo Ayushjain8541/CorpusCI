@@ -22,8 +22,6 @@ class CaseResult:
 
 @dataclass(frozen=True)
 class RunReport:
-    base_commit: str
-    candidate_commit: str
     base_source_sha256: str
     candidate_source_sha256: str
     base_cases_sha256: str
@@ -87,7 +85,7 @@ def run(
     scan = find_impacts(base, candidate)
     results = tuple(_check_case(base, candidate, impact, complete, ask) for impact in scan.cases.values())
     return RunReport(
-        base.commit, candidate.commit, base.source_sha256, candidate.source_sha256,
+        base.source_sha256, candidate.source_sha256,
         base.cases_sha256, candidate.cases_sha256, candidate.retentions_sha256, scan.delta,
         _gate_status(results), results,
     )

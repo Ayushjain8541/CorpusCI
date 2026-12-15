@@ -13,7 +13,7 @@ class ReviewTests(unittest.TestCase):
     evidence = Evidence("docs/refunds.md", 1, 1, "Refunds are accepted for 14 days.")
     impact = Impact(case.id, ("CHANGED_DOCUMENT",), (evidence,))
     docs = {evidence.path: evidence.text}
-    candidate = Snapshot("1" * 40, docs, {case.id: case}, {}, source_digest(docs), "b" * 64, "c" * 64)
+    candidate = Snapshot(docs, {case.id: case}, {}, source_digest(docs), "b" * 64, "c" * 64)
 
     def test_flag_requires_resolution_and_binds_to_current_source_and_eval(self):
         def complete(messages):
@@ -22,7 +22,7 @@ class ReviewTests(unittest.TestCase):
             return '{"status":"POTENTIALLY_OUTDATED","sources":[1]}'
 
         flag = judge_source(complete, self.candidate, self.case, self.impact)
-        retained = replace(self.candidate, commit="2" * 40, retentions_sha256="d" * 64, retentions={
+        retained = replace(self.candidate, retentions_sha256="d" * 64, retentions={
             self.case.id: Retention(self.case.id, flag.review_key, "A temporary contractual exception.")
         })
         resolved = judge_source(complete, retained, self.case, self.impact)

@@ -7,7 +7,7 @@
 <p align="center"><strong>Catch stale RAG answers before they ship.</strong></p>
 
 <p align="center">
-  Review the answers your retrieval-augmented generation (RAG) app <em>should</em> give after a Markdown change,
+  Review the answers your retrieval-augmented generation (RAG) app <em>should</em> give after a knowledge base change,
   then check what it <em>actually</em> says in staging.
 </p>
 
@@ -16,6 +16,7 @@
     <a href="#try-the-demo">Try the demo</a> ·
     <a href="#quickstart">Run locally</a> ·
     <a href="#read-the-report">Read the report</a> ·
+    <a href="#gate-a-postgresql-or-s3-release">Use PostgreSQL or S3</a> ·
     <a href="#set-up-github">Set up GitHub</a>
   </strong>
 </p>
@@ -52,7 +53,7 @@ Set `publish_status` to `false` to get the run summary without publishing the se
 
 ## How it works
 
-1. **Find affected cases.** Compare two Git commits and select evaluation cases based on changes to the Markdown or the cases themselves.
+1. **Find affected cases.** Compare two Git commits or two saved knowledge snapshots. Select evaluation cases based on changes to documents or the cases themselves.
 2. **Check the expectation.** An LLM judge reviews the expected answer against passages from the proposed docs. CorpusCI surfaces the evidence for review; it never rewrites an expectation.
 3. **Check the app.** For supported or explicitly retained expectations, CorpusCI checks that staging used the intended index and compares the actual and expected answers for meaning.
 
@@ -135,6 +136,80 @@ Add `--web-repo OWNER/REPO` to link evidence to exact lines on GitHub. For a dif
 
 Use a fresh `--out` directory for each run.
 
+## Gate a PostgreSQL or S3 release
+
+Run CorpusCI from your release pipeline before promoting a staged index. Capture the candidate once, build staging from that file, and compare it to the capture from the **last successfully promoted release**. CorpusCI doesn't watch either service for live changes or promote releases for you.
+
+If you're setting up the first baseline, capture the exact corpus behind the deployed index and save its evaluation cases with it. If you can't recover that corpus, first establish a baseline by building and deploying an index from a controlled capture. Don't assume that today's live data matches an older index.
+
+### 1. Capture the candidate
+
+Use one of these adapters. Use the same `--corpus` name and stable document IDs for base and candidate. `--out` must name a new file in an existing directory.
+
+<details>
+<summary>PostgreSQL</summary>
+
+```sh
+python3 -m pip install 'psycopg[binary]'
+```
+
+Save a single query in `capture.sql`. It must return a unique, stable `document_id` and the document `content`, both PostgreSQL `text`:
+
+```sql
+SELECT id::text AS document_id, body::text AS content
+FROM staged_knowledge_documents;
+```
+
+Set `CORPUSCI_POSTGRES_DSN` from your CI secret store. Connect as a role with `CONNECT` on the database, `USAGE` on the relevant schema, and `SELECT` on the intended tables or views. CorpusCI runs the query in a read-only transaction.
+
+```sh
+python3 -m corpusci capture postgresql --query-file capture.sql \
+  --corpus support --out candidate.json
+```
+
+</details>
+
+<details>
+<summary>AWS S3</summary>
+
+```sh
+python3 -m pip install boto3
+python3 -m corpusci capture s3 --bucket my-knowledge-bucket --prefix releases/candidate/ \
+  --corpus support --out candidate.json
+```
+
+Use AWS's normal credential and region configuration. Grant `s3:ListBucket` scoped to the release prefix and `s3:GetObject` for its objects. CorpusCI reads UTF-8 `.md` and `.txt` objects, with keys relative to the prefix as document IDs.
+
+Finish publishing the release prefix before capture and don't change it during capture. S3 does not offer a point-in-time snapshot of an entire prefix. Conditional reads detect some concurrent changes but cannot make a changing prefix safe to capture.
+
+</details>
+
+Git can also produce the same artifact with `capture git --repo REPO --commit SHA --corpus support --out candidate.json`. The Git quickstart and GitHub PR check do not require captures or optional SDKs.
+
+PostgreSQL and S3 reject an empty result by default. Use `--allow-empty` only to intentionally release an empty corpus. Keep captures in protected storage: they contain the full document text. Both captures and the retrieval indexes need to fit in the check runner's memory.
+
+### 2. Build staging from the capture
+
+Index the `documents` map in `candidate.json`, not a fresh read from the source. Store the capture's `source_sha256` on the resulting index, and have staging report the digest on the index that actually answered. To verify and print that digest independently:
+
+```sh
+python3 -m corpusci source-id --snapshot candidate.json
+```
+
+### 3. Check and promote
+
+Use the same [judge and staging settings](#3-run-the-check) as for Git. Supply cases in the same JSONL format, with at least one case for each revision. Pass the same file twice if the cases haven't changed. No Git or storage SDK access is needed for this check.
+
+```sh
+python3 -m corpusci check --base-snapshot baseline.json --head-snapshot candidate.json \
+  --base-cases baseline-cases.jsonl --head-cases candidate-cases.jsonl \
+  --out ./corpusci-report
+```
+
+Resolve flags by updating the candidate cases or supplying an approved retention file with `--head-reviews`, then rerun against the same captures. Your CI process must control who can approve those case and review files; a review key is not authorization. Require `PASS` to promote. After successful promotion, save the candidate capture and cases as the next baseline.
+
+Capture-based checks emit report schema v2, with corpus name, adapter names, and source digests instead of commit IDs. The existing Git check still emits schema v1 and can publish GitHub commit status.
+
 ## Read the report
 
 Open `report.md` for the verdict, source passages, and which cases ran or were skipped. Use `report.json` to consume the same results in automation.
@@ -146,12 +221,12 @@ Open `report.md` for the verdict, source passages, and which cases ran or were s
 | `REVIEW_REQUIRED` | 2 | An expectation looks outdated or the evidence is unclear. Review the source passages. |
 | `INCOMPLETE` | 3 | A required check couldn't finish or be verified. Check the reported error, such as a judge failure or index mismatch. |
 
-To resolve a review, update `corpusci/cases.jsonl` and rerun on the new commit. If the answer should stay, record why using the exact review key from the report.
+To resolve a review, update the candidate cases and rerun. A Git check reads the updated cases from a new commit. If the answer should stay, record why using the exact review key from the report.
 
 <details>
 <summary>Record a retention decision</summary>
 
-Add one JSON line to `corpusci/reviews.jsonl`:
+Add one JSON line to `corpusci/reviews.jsonl` for Git, or to the file passed with `--head-reviews` for saved captures:
 
 ```json
 {"id":"refund","review_key":"<key from the report>","reason":"Existing customers retain the 30-day window under the transition clause."}

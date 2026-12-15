@@ -65,7 +65,8 @@ class PublicationTests(unittest.TestCase):
         incomplete_metadata = self.report("PASS")
         del incomplete_metadata["candidate_source_sha256"]
         for report in (incomplete_metadata, self.report("UNKNOWN"),
-                       {**self.report("PASS"), "base_commit": "c" * 40}):
+                       {**self.report("PASS"), "base_commit": "c" * 40},
+                       {**self.report("PASS"), "schema_version": 2}):
             self.assertFalse(publish_if_current(current, self.checked, report, self.run_url))
         self.assertEqual(current.posts, [])
 

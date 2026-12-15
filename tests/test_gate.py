@@ -11,10 +11,9 @@ class GateTests(unittest.TestCase):
     case = Case("refund", "How long is the refund period?", "30 days")
     base_docs = {"docs/refunds.md": "# Refunds\nRefunds are accepted for 30 days.\n"}
     head_docs = {"docs/refunds.md": "# Refunds\nRefunds are accepted for 14 days.\n"}
-    base = Snapshot("a" * 40, base_docs, {case.id: case}, {}, source_digest(base_docs), "d" * 64, "e" * 64)
-    head = replace(base, commit="b" * 40, docs=head_docs, source_sha256=source_digest(head_docs))
-    revised = replace(head, commit="c" * 40, cases={case.id: replace(case, expected_answer="14 days")},
-                      cases_sha256="f" * 64)
+    base = Snapshot(base_docs, {case.id: case}, {}, source_digest(base_docs), "d" * 64, "e" * 64)
+    head = replace(base, docs=head_docs, source_sha256=source_digest(head_docs))
+    revised = replace(head, cases={case.id: replace(case, expected_answer="14 days")}, cases_sha256="f" * 64)
 
     def setUp(self):
         self.app_calls = []
