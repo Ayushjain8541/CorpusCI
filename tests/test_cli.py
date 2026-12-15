@@ -167,9 +167,9 @@ class CliTests(unittest.TestCase):
         path.write_text(json.dumps(payload), encoding="utf-8")
         return path
 
-    def snapshot_args(self, base, head, name, *, base_cases=None):
+    def snapshot_args(self, base, head, name, *, base_cases=None, head_cases=None):
         return ("check", "--base-snapshot", str(base), "--head-snapshot", str(head),
-                "--base-cases", str(base_cases or self.case_file), "--head-cases", str(self.case_file),
+                "--base-cases", str(base_cases or self.case_file), "--head-cases", str(head_cases or self.case_file),
                 "--out", str(self.repo / name))
 
     def test_git_capture_matches_git_source_id(self):
@@ -191,9 +191,18 @@ class CliTests(unittest.TestCase):
         self.assertEqual(self.cli("source-id", "--snapshot", str(captured)).stdout, live_id.stdout)
 
     def test_saved_captures_gate_a_release_without_reopening_source(self):
-        base = self.capture_fixture("base.json", {"refund.md": "Refunds within 30 days.", "old.md": "Old hours."},
-                                    adapter="postgresql")
-        head = self.capture_fixture("head.json", {"refund.md": "Refunds within 14 days.", "new.md": "New hours."})
+        (self.doc.parent / "new.md").write_text("New hours.")
+        head = self.repo / "head.json"
+        capture = self.cli("capture", "git", "--repo", str(self.repo), "--commit", self.commit(),
+                           "--corpus", "support", "--out", str(head))
+        self.assertEqual(capture.returncode, 0, capture.stderr)
+        head_digest = capture.stdout.strip()
+        self.doc.write_text("Refunds no longer accepted.")
+        (self.repo / ".git").rename(self.repo / "unavailable-git")
+        base = self.capture_fixture("base.json", {
+            "docs/refunds.md": "Refunds within 30 days.", "docs/old.md": "Old hours.",
+        }, adapter="postgresql")
+        base_digest = json.loads(base.read_text())["source_sha256"]
         base_cases = self.repo / "base-cases.jsonl"
         self.write_case("30 days")
         base_cases.write_bytes(self.case_file.read_bytes())
@@ -205,24 +214,27 @@ class CliTests(unittest.TestCase):
 
         self.write_case("14 days")
         self.app_answer = "14 days"
-        self.index_digest = json.loads(base.read_text())["source_sha256"]
+        self.index_digest = base_digest
         stale = self.cli(*self.snapshot_args(base, head, "stale", base_cases=base_cases), env=offline)
         self.assertEqual(stale.returncode, 3, stale.stderr)
         self.assertEqual(self.report(self.repo / "stale")["cases"][0]["app_reason"], "index_digest_mismatch")
+        self.assertEqual(len(self.judge_calls), 2)
+        self.assertTrue(all("evidence" in call for call in self.judge_calls))
 
-        self.index_digest = json.loads(head.read_text())["source_sha256"]
+        self.index_digest = head_digest
         passed = self.cli(*self.snapshot_args(base, head, "passed", base_cases=base_cases), env=offline)
         self.assertEqual(passed.returncode, 0, passed.stderr)
         report = self.report(self.repo / "passed")
         self.assertEqual((report["schema_version"], report["corpus"], report["base_adapter"],
-                          report["candidate_adapter"]), (2, "support", "postgresql", "s3"))
+                          report["candidate_adapter"]), (2, "support", "postgresql", "git"))
         self.assertEqual(report["document_delta"],
-                         {"added": ["new.md"], "modified": ["refund.md"], "deleted": ["old.md"]})
+                         {"added": ["docs/new.md"], "modified": ["docs/refunds.md"], "deleted": ["docs/old.md"]})
         self.assertNotIn("candidate_commit", report)
-        self.assertEqual(report["candidate_source_sha256"], self.index_digest)
+        self.assertEqual(report["base_source_sha256"], base_digest)
+        self.assertEqual(report["candidate_source_sha256"], head_digest)
         self.assertEqual(report["cases"][0]["app_status"], "MATCH")
         markdown = (self.repo / "passed/report.md").read_text()
-        self.assertIn("refund.md:1-1", markdown)
+        self.assertIn("docs/refunds.md:1-2", markdown)
         self.assertNotIn("github.com", markdown)
 
     def test_intentionally_empty_head_keeps_deletion_visible(self):
@@ -241,22 +253,28 @@ class CliTests(unittest.TestCase):
         foreign = self.capture_fixture("foreign.json", {"refund.md": "Other."}, corpus="other")
         corrupt = self.capture_fixture("corrupt.json", {"refund.md": "Saved."})
         corrupt.write_text(corrupt.read_text().replace("Saved.", "Changed."))
-        for name, before, after, flags, corpus, base_adapter in (
-            ("tampered", corrupt, head, (), None, None),
-            ("wrong-corpus", base, foreign, (), None, "postgresql"),
-            ("missing-reviews", base, head, ("--head-reviews", str(self.repo / "missing.jsonl")), "support",
-             "postgresql"),
+        missing = self.repo / "missing.json"
+        for name, before, after, inputs, flags, corpus, checked_pair in (
+            ("tampered", corrupt, head, {}, (), None, (None, head)),
+            ("missing-capture", base, missing, {}, (), None, (base, None)),
+            ("wrong-corpus", base, foreign, {}, (), None, (base, foreign)),
+            ("missing-cases", base, head, {"head_cases": missing}, (), "support", (base, head)),
+            ("missing-reviews", base, head, {}, ("--head-reviews", str(missing)), "support", (base, head)),
         ):
             with self.subTest(name=name):
-                result = self.cli(*self.snapshot_args(before, after, name), *flags)
+                result = self.cli(*self.snapshot_args(before, after, name, **inputs), *flags)
                 self.assertEqual(result.returncode, 3, result.stderr)
                 report = self.report(self.repo / name)
-                self.assertEqual((report["schema_version"], report["status"], report["cases"]),
-                                 (2, "INCOMPLETE", []))
-                self.assertEqual((report["corpus"], report["base_adapter"], report["candidate_adapter"]),
-                                 (corpus, base_adapter, "s3"))
-                self.assertEqual(report["candidate_source_sha256"], json.loads(after.read_text())["source_sha256"])
-                self.assertNotIn("document_delta", report)
+                self.assertEqual(report.keys(), {
+                    "schema_version", "status", "error", "cases", "corpus", "base_adapter",
+                    "candidate_adapter", "base_source_sha256", "candidate_source_sha256",
+                })
+                self.assertEqual((report["schema_version"], report["status"], report["cases"], report["corpus"]),
+                                 (2, "INCOMPLETE", [], corpus))
+                for side, validated in zip(("base", "candidate"), checked_pair, strict=True):
+                    metadata = json.loads(validated.read_text()) if validated else {}
+                    self.assertEqual(report[f"{side}_adapter"], metadata.get("adapter"))
+                    self.assertEqual(report[f"{side}_source_sha256"], metadata.get("source_sha256"))
         self.assertEqual(self.judge_calls + self.app_calls, [])
 
     def test_snapshot_usage_rejects_git_flags(self):
@@ -265,7 +283,21 @@ class CliTests(unittest.TestCase):
         for flags in (("--web-repo", "example/pilot"), ("--docs-dir", "docs"), ("--repo", str(self.repo))):
             self.assertEqual(self.cli(*self.snapshot_args(base, head, "mixed"), *flags).returncode, 2)
         self.assertEqual(self.cli("source-id", "--snapshot", str(base), "--commit", self.base).returncode, 2)
+        self.assertEqual(self.cli("source-id").returncode, 2)
+        incomplete = self.repo / "incomplete"
+        self.assertEqual(self.cli("check", "--base-snapshot", str(base), "--out", str(incomplete)).returncode, 2)
+        self.assertFalse(incomplete.exists())
         self.assertFalse((self.repo / "mixed").exists())
+
+    def test_postgresql_capture_without_dsn_fails_before_capture(self):
+        output = self.repo / "capture.json"
+        env = {key: value for key, value in self.env.items() if key != "CORPUSCI_POSTGRES_DSN"}
+        result = self.cli("capture", "postgresql", "--query-file", str(self.repo / "query.sql"),
+                          "--corpus", "support", "--out", str(output), env=env)
+        self.assertEqual(result.returncode, 3, result.stderr)
+        self.assertIn("CORPUSCI_POSTGRES_DSN", result.stderr)
+        self.assertEqual(result.stdout, "")
+        self.assertFalse(output.exists())
 
     def test_missing_backend_dependency_leaves_no_artifact(self):
         output = self.repo / "capture.json"
@@ -281,5 +313,5 @@ class CliTests(unittest.TestCase):
                                   env=dict(self.env, CORPUSCI_POSTGRES_DSN=dsn, PYTHONPATH=""))
                 self.assertEqual(result.returncode, 3, result.stderr)
                 self.assertIn(dependency, result.stderr)
-                self.assertNotIn(dsn, result.stderr)
+                self.assertNotIn("never-print-this", result.stdout + result.stderr)
                 self.assertFalse(output.exists())
