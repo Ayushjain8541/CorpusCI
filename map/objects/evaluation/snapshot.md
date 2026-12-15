@@ -3,15 +3,15 @@ type: object
 cluster: evaluation
 universe: live
 status: verified
-verified_at: 2026-12-06
-verified_revision: 9ec5392
+verified_at: 2026-12-15
+verified_revision: 25f3073ddc
 entity: ../../../corpusci/snapshot.py
-description: Committed Markdown, cases, review records, and their digests.
+description: Git or captured documents, cases, review records, and their digests.
 ---
 
-# Git snapshot — `Snapshot`, `Case`, and `Retention`
+# Knowledge snapshot — `Snapshot`, `Capture`, `Case`, and `Retention`
 
-A snapshot binds the source and evaluation inputs to a base or candidate commit, not to the runner's working tree.
+A snapshot binds source and evaluation inputs to the exact corpus being checked. Git reads a commit; PostgreSQL and S3 save release text before the check.
 
 ## Why this shape
 
@@ -19,8 +19,8 @@ Source and evaluation identities are separate: correcting an expected answer can
 
 ## Shape
 
-- Markdown is read from Git blobs. The source digest is derived from sorted path-to-content hashes; see [`snapshot.py:91–126`](../../../corpusci/snapshot.py#L91-L126).
-- Cases have stable unique IDs, questions, and expected answers. The optional retention file has case IDs, review keys, and reasons. Both have separate digests; see [`snapshot.py:149–189`](../../../corpusci/snapshot.py#L149-L189).
+- Adapters read stable document IDs and exact text. Git reads committed Markdown; capture mode persists a versioned document map with a verified source digest. See [`sources/git.py:64–95`](../../../corpusci/sources/git.py#L64-L95) and [`capture.py:67–132`](../../../corpusci/capture.py#L67-L132).
+- Cases live separately from captures and in the same revision as the documents for legacy Git checks. Cases and optional retention records have stable case IDs and separate byte digests. See [`snapshot.py:81–111`](../../../corpusci/snapshot.py#L81-L111).
 
 ## Connected to
 
@@ -28,12 +28,12 @@ The source digest is consumed by the [staging answer contract](../delivery/stagi
 
 ## If you change this
 
-- **Hits:** The loaders and `source-id` in the [CLI](../../../corpusci/__main__.py#L40-L84), the [pilot's index metadata](../../../pilot/staging.py#L17-L19), and [snapshot](../../../tests/test_snapshot.py) and [CLI tests](../../../tests/test_cli.py).
-- **Does not hit:** The benchmark's [frozen snapshot schema](../validation/benchmark.md); it is not loaded by `read_snapshot`.
+- **Hits:** The [CLI](../../../corpusci/__main__.py#L118-L181), the [pilot's index metadata](../../../pilot/staging.py#L18-L21), and the [Git snapshot](../../../tests/test_snapshot.py), [capture](../../../tests/test_capture.py) and [CLI](../../../tests/test_cli.py) tests.
+- **Does not hit:** The benchmark's separate [frozen snapshot schema](../validation/benchmark.md).
 
 ## Surfaces
 
-Maintainers write committed inputs; the CLI and GitHub runner read their serialized form.
+Maintainers run against commits or capture proposed knowledge from Git, PostgreSQL, or a published S3 prefix. Snapshot-mode staging and CorpusCI both consume the saved text instead of rereading the source.
 
 ## See
 
