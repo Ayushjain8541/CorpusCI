@@ -8,8 +8,9 @@ from typing import Sequence
 from corpusci.app import AppError, HttpApp
 from corpusci.gate import run
 from corpusci.judge import JudgeClient, JudgeError
-from corpusci.report import EXIT_CODES, RunError, valid_web_repo, write_report
-from corpusci.snapshot import SnapshotError, read_docs, read_snapshot, source_digest
+from corpusci.report import EXIT_CODES, GitRevisions, RunError, valid_web_repo, write_report
+from corpusci.snapshot import SnapshotError, source_digest
+from corpusci.sources.git import GitSource
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -50,7 +51,7 @@ def _run_check(args: argparse.Namespace, app_url: str | None) -> int:
             web_repo = None
             raise SnapshotError("Expected --web-repo as OWNER/REPO.")
         snapshots = [
-            read_snapshot(args.repo, commit, args.docs_dir, args.cases_path, args.reviews_path)
+            GitSource(args.repo, commit, args.docs_dir).read_check_input(args.cases_path, args.reviews_path)
             for commit in (args.base, args.head)
         ]
         judge = JudgeClient(
@@ -60,10 +61,10 @@ def _run_check(args: argparse.Namespace, app_url: str | None) -> int:
         app = HttpApp(app_url or _require_config("CORPUSCI_APP_URL"), os.environ.get("CORPUSCI_APP_TOKEN"))
         report = run(*snapshots, judge.complete, app.answer)
     except (SnapshotError, JudgeError, AppError) as error:
-        report = RunError(args.base, args.head, str(error))
+        report = RunError(str(error))
 
     try:
-        write_report(report, args.out, web_repo)
+        write_report(report, args.out, GitRevisions(args.base, args.head), web_repo)
     except OSError:
         print("CorpusCI could not write its report.", file=sys.stderr)
         return EXIT_CODES["INCOMPLETE"]
@@ -77,7 +78,7 @@ def main(argv: Sequence[str] | None = None, *, app_url: str | None = None) -> in
     if args.command == "check":
         return _run_check(args, app_url)
     try:
-        print(source_digest(read_docs(args.repo, args.commit, args.docs_dir)))
+        print(source_digest(GitSource(args.repo, args.commit, args.docs_dir).read_documents()))
     except SnapshotError as error:
         print(error, file=sys.stderr)
         return EXIT_CODES["INCOMPLETE"]

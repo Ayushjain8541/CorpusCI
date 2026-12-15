@@ -1,4 +1,4 @@
-"""Find candidate cases and evidence from the Git corpus and the document delta."""
+"""Find candidate cases and evidence from the corpus and the document delta."""
 from dataclasses import dataclass
 
 from corpusci.retrieval import BM25, Chunk, fused_retrieve

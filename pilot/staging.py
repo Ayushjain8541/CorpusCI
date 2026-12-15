@@ -8,7 +8,8 @@ from socketserver import TCPServer
 import sqlite3
 import threading
 
-from corpusci.snapshot import read_docs, source_digest
+from corpusci.snapshot import source_digest
+from corpusci.sources.git import GitSource
 
 
 MODES = ("candidate", "stale-cache")
@@ -50,9 +51,9 @@ class LoopbackServer(HTTPServer):
 def staged_app(repo: Path, base: str, head: str, docs_dir: str, mode: str):
     if mode not in MODES:
         raise ValueError("Invalid pilot staging mode.")
-    candidate = Index(read_docs(repo, head, docs_dir))
+    candidate = Index(GitSource(repo, head, docs_dir).read_documents())
     try:
-        baseline = Index(read_docs(repo, base, docs_dir)) if mode == "stale-cache" else None
+        baseline = Index(GitSource(repo, base, docs_dir).read_documents()) if mode == "stale-cache" else None
     except (OSError, RuntimeError, ValueError):
         candidate.connection.close()
         raise

@@ -4,7 +4,8 @@ import subprocess
 import unittest
 
 from corpusci.http import request_json
-from corpusci.snapshot import read_docs, source_digest
+from corpusci.snapshot import source_digest
+from corpusci.sources.git import GitSource
 from pilot.staging import staged_app
 
 
@@ -26,8 +27,8 @@ class PilotStagingTests(unittest.TestCase):
                 git("commit", "-qm", f"Set refund window to {days} days")
                 commits.append(git("rev-parse", "HEAD"))
             base, head = commits
-            expected = source_digest(read_docs(repo, head, "knowledge"))
-            old_digest = source_digest(read_docs(repo, base, "knowledge"))
+            expected = source_digest(GitSource(repo, head, "knowledge").read_documents())
+            old_digest = source_digest(GitSource(repo, base, "knowledge").read_documents())
             question = {"question": "How long do customers have to request refunds?", "source_sha256": old_digest}
             for mode, days in (("candidate", 14), ("stale-cache", 30)):
                 with self.subTest(mode=mode), staged_app(repo, base, head, "knowledge", mode) as url:

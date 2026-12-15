@@ -5,7 +5,8 @@ import subprocess
 import tempfile
 import unittest
 
-from corpusci.snapshot import SnapshotError, read_docs, read_snapshot, source_digest
+from corpusci.snapshot import SnapshotError, source_digest
+from corpusci.sources.git import GitSource
 
 
 class SnapshotTests(unittest.TestCase):
@@ -37,17 +38,17 @@ class SnapshotTests(unittest.TestCase):
         self.doc.write_text('Refunds within 14 days.\n')
         head = self.commit()
         self.doc.write_text('Uncommitted content.\n')
-        before = read_snapshot(self.repo, self.base)
-        after = read_snapshot(self.repo, head)
+        before = GitSource(self.repo, self.base).read_check_input()
+        after = GitSource(self.repo, head).read_check_input()
         self.assertIn('30 days', before.docs['docs/refunds.md'])
         self.assertIn('14 days', after.docs['docs/refunds.md'])
         self.assertNotEqual(before.source_sha256, after.source_sha256)
         self.assertEqual(after.retentions_sha256, hashlib.sha256(b'').hexdigest())
 
     def test_expectation_edit_does_not_move_source_revision(self):
-        before = read_snapshot(self.repo, self.base)
+        before = GitSource(self.repo, self.base).read_check_input()
         self.cases.write_text(json.dumps({**self.case, 'expected_answer': '14 days'}) + '\n')
-        after = read_snapshot(self.repo, self.commit())
+        after = GitSource(self.repo, self.commit()).read_check_input()
         self.assertEqual(before.source_sha256, after.source_sha256)
         self.assertNotEqual(before.cases_sha256, after.cases_sha256)
 
@@ -55,31 +56,31 @@ class SnapshotTests(unittest.TestCase):
         self.doc.unlink()
         self.doc.symlink_to('/not/a/corpus/path')
         with self.assertRaisesRegex(SnapshotError, 'regular Git blob'):
-            read_snapshot(self.repo, self.commit())
+            GitSource(self.repo, self.commit()).read_check_input()
 
     def test_rejects_duplicate_case_id(self):
         self.cases.write_text((json.dumps(self.case) + '\n') * 2)
         with self.assertRaisesRegex(SnapshotError, r'cases.jsonl:2: duplicate case id'):
-            read_snapshot(self.repo, self.commit())
+            GitSource(self.repo, self.commit()).read_check_input()
 
     def test_source_id_works_without_an_eval_file(self):
         self.cases.unlink()
-        docs = read_docs(self.repo, self.commit())
+        docs = GitSource(self.repo, self.commit()).read_documents()
         blob_digest = hashlib.sha256(b'Refunds within 30 days.\n').hexdigest()
         expected = hashlib.sha256(f'{{"docs/refunds.md":"{blob_digest}"}}'.encode()).hexdigest()
         self.assertEqual(source_digest(docs), expected)
 
     def test_rejects_non_commit_and_noncanonical_inputs(self):
         with self.assertRaises(SnapshotError):
-            read_snapshot(self.repo, 'HEAD')
+            GitSource(self.repo, 'HEAD').read_check_input()
         with self.assertRaises(SnapshotError):
-            read_snapshot(self.repo, self.base, docs_dir='x/../docs')
+            GitSource(self.repo, self.base, 'x/../docs').read_check_input()
         with self.assertRaises(SnapshotError):
-            read_docs(self.repo, self.git('rev-parse', 'HEAD^{tree}'))
+            GitSource(self.repo, self.git('rev-parse', 'HEAD^{tree}')).read_documents()
 
     def test_rejects_directory_at_optional_review_file_path(self):
         reviews = self.cases.parent / "reviews.jsonl"
         reviews.mkdir()
         (reviews / "note").write_text("This is not a retention file.")
         with self.assertRaisesRegex(SnapshotError, r"reviews.jsonl.*regular Git blob"):
-            read_snapshot(self.repo, self.commit())
+            GitSource(self.repo, self.commit()).read_check_input()

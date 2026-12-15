@@ -16,9 +16,13 @@ _REPOSITORY = re.compile(r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+")
 
 
 @dataclass(frozen=True)
+class GitRevisions:
+    base_commit: str
+    candidate_commit: str
+
+
+@dataclass(frozen=True)
 class RunError:
-    base_commit: str | None
-    candidate_commit: str | None
     error: str
 
 
@@ -67,19 +71,19 @@ def _case_lines(row: CaseResult, commit: str, web_repo: str | None) -> list[str]
     return lines
 
 
-def _markdown(report: RunReport | RunError, web_repo: str | None) -> str:
+def _markdown(report: RunReport | RunError, revisions: GitRevisions, web_repo: str | None) -> str:
     if isinstance(report, RunError):
         return "\n".join([
             "# CorpusCI — INCOMPLETE", "", "Input or configuration error",
             _block(report.error), "Revisions",
-            _block(f"Base: {report.base_commit}\nCandidate: {report.candidate_commit}"),
+            _block(f"Base: {revisions.base_commit}\nCandidate: {revisions.candidate_commit}"),
         ])
 
     cases = report.cases
     lines = [
         f"# CorpusCI — {report.status}", "",
-        f"- Base commit: {report.base_commit}",
-        f"- Candidate commit: {report.candidate_commit}",
+        f"- Base commit: {revisions.base_commit}",
+        f"- Candidate commit: {revisions.candidate_commit}",
         f"- Base source digest: {report.base_source_sha256}",
         f"- Candidate source digest: {report.candidate_source_sha256}",
         f"- Base eval digest: {report.base_cases_sha256}",
@@ -108,7 +112,7 @@ def _markdown(report: RunReport | RunError, web_repo: str | None) -> str:
             lines.append("")
     lines.extend(["## Cases", ""])
     for row in cases:
-        lines.extend(_case_lines(row, report.candidate_commit, web_repo))
+        lines.extend(_case_lines(row, revisions.candidate_commit, web_repo))
         lines.append("")
     return "\n".join(lines)
 
@@ -125,12 +129,14 @@ def _atomic_text(path: Path, content: str) -> None:
             temporary.unlink(missing_ok=True)
 
 
-def write_report(report: RunReport | RunError, output_dir: Path, web_repo: str | None = None) -> None:
+def write_report(
+    report: RunReport | RunError, output_dir: Path, revisions: GitRevisions, web_repo: str | None = None,
+) -> None:
     if web_repo is not None and not valid_web_repo(web_repo):
         raise ValueError("Expected a GitHub repository as OWNER/REPO.")
     output_dir.mkdir(parents=True, exist_ok=True)
-    data = {"schema_version": 1, **asdict(report)}
+    data = {"schema_version": 1, **asdict(revisions), **asdict(report)}
     if isinstance(report, RunError):
         data.update(status="INCOMPLETE", cases=[])
-    _atomic_text(output_dir / "report.md", _markdown(report, web_repo))
+    _atomic_text(output_dir / "report.md", _markdown(report, revisions, web_repo))
     _atomic_text(output_dir / "report.json", json.dumps(data, ensure_ascii=False, indent=2) + "\n")

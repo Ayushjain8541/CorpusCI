@@ -127,6 +127,8 @@ class CliTests(unittest.TestCase):
         self.assertEqual(len(self.app_calls), 2)
         self.assertEqual(self.app_calls[0]["source_sha256"], self.index_digest)
         report = self.report(out)
+        self.assertEqual(report["schema_version"], 1)
+        self.assertEqual(report["base_commit"], self.base)
         self.assertEqual(report["candidate_commit"], self.revised_head)
         self.assertEqual(report["candidate_source_sha256"], self.index_digest)
         self.assertEqual(report["cases"][0]["app_status"], "MATCH")
