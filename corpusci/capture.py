@@ -1,4 +1,5 @@
 """Persist and verify immutable inputs from knowledge-source adapters."""
+from contextlib import suppress
 from dataclasses import dataclass
 import json
 import os
@@ -20,7 +21,9 @@ _INVALID_ID_CHAR = re.compile(r"[\x00-\x1f\x7f-\x9f\u2028\u2029]")
 class SourceAdapter(Protocol):
     name: str
 
-    def read_documents(self) -> dict[str, str]: ...
+    def read_documents(self) -> dict[str, str]:
+        """Return documents or raise SnapshotError with a payload-free diagnostic."""
+        ...
 
 
 @dataclass(frozen=True)
@@ -70,6 +73,8 @@ def capture_source(
     _validate_adapter(adapter)
     try:
         raw_documents = source.read_documents()
+    except SnapshotError:
+        raise
     except Exception:
         raise SnapshotError(f"Cannot read documents from the {adapter} source.") from None
     documents = _validate_documents(raw_documents)
@@ -92,7 +97,9 @@ def capture_source(
             # Link only the complete file; an occupied destination is never replaced.
             os.link(temp.name, output)
         finally:
-            os.unlink(temp.name)
+            # Cleanup cannot change the publication result; the temp file is private.
+            with suppress(OSError):
+                os.unlink(temp.name)
     except FileExistsError:
         raise SnapshotError("Capture output already exists.") from None
     except OSError:

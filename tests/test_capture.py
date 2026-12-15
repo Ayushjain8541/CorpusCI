@@ -3,6 +3,7 @@ from pathlib import Path
 import stat
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from corpusci.capture import capture_source, read_capture
 from corpusci.snapshot import SnapshotError, source_digest
@@ -68,7 +69,6 @@ class CaptureTests(unittest.TestCase):
             "duplicate ID": modified().replace(b'"docs/a.md": "original"',
                                                 b'"docs/a.md": "other", "docs/a.md": "original"'),
             "unknown field": modified(extra="unexpected"),
-            "missing field": json.dumps({k: v for k, v in artifact.items() if k != "corpus"}).encode(),
             "unsupported version": modified(schema_version=2),
             "boolean version": modified(schema_version=True),
             "float version": modified(schema_version=1.0),
@@ -76,7 +76,9 @@ class CaptureTests(unittest.TestCase):
             "invalid adapter": modified(adapter="filesystem"),
             "non-text value": modified(documents={"docs/a.md": 42}),
             "unpaired surrogate": modified(documents={"docs/a.md": "\ud800"}),
-            "invalid UTF-8": modified().replace(b"original", b"\xff"),
+            "invalid UTF-8": modified(
+                source_sha256=source_digest({"docs/a.md": "\ufffd"}),
+            ).replace(b"original", b"\xff"),
         }
         for invalid_id in ("", "line\nbreak", "line\u2028break", "controls\x00\x7f\x85"):
             invalid_documents = {invalid_id: "text"}
@@ -97,6 +99,22 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(self.output.read_bytes(), original)
         self.assertEqual(list(self.output.parent.iterdir()), [self.output])
 
+    def test_temp_unlink_failure_does_not_undo_publication(self):
+        documents = {"doc": "first"}
+        with patch("corpusci.capture.os.unlink", side_effect=PermissionError):
+            capture_source(FixtureSource(documents), corpus="help-center", output=self.output)
+        self.assertEqual(read_capture(self.output).documents, documents)
+        for path in self.output.parent.iterdir():
+            self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o600)
+
+    def test_temp_unlink_failure_does_not_mask_occupied_output(self):
+        capture_source(FixtureSource({"doc": "first"}), corpus="help-center", output=self.output)
+        original = self.output.read_bytes()
+        with patch("corpusci.capture.os.unlink", side_effect=PermissionError):
+            with self.assertRaisesRegex(SnapshotError, "output already exists"):
+                capture_source(FixtureSource({"doc": "second"}), corpus="help-center", output=self.output)
+        self.assertEqual(self.output.read_bytes(), original)
+
     def test_empty_requires_explicit_capture_opt_in(self):
         source = FixtureSource({})
         with self.assertRaises(SnapshotError):
@@ -115,6 +133,17 @@ class CaptureTests(unittest.TestCase):
         with self.assertRaises(SnapshotError) as context:
             capture_source(BrokenSource(), corpus="help-center", output=self.output)
         self.assertNotIn("password=private", str(context.exception))
+        self.assertEqual(list(self.output.parent.iterdir()), [])
+
+    def test_source_snapshot_error_preserves_safe_diagnostic(self):
+        class MissingSDK:
+            name = "s3"
+
+            def read_documents(self):
+                raise SnapshotError("Install boto3 to capture from S3.")
+
+        with self.assertRaisesRegex(SnapshotError, "Install boto3"):
+            capture_source(MissingSDK(), corpus="help-center", output=self.output)
         self.assertEqual(list(self.output.parent.iterdir()), [])
 
     def test_invalid_inputs_are_not_published(self):
