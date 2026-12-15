@@ -69,6 +69,7 @@ class CaptureTests(unittest.TestCase):
             "duplicate ID": modified().replace(b'"docs/a.md": "original"',
                                                 b'"docs/a.md": "other", "docs/a.md": "original"'),
             "unknown field": modified(extra="unexpected"),
+            "missing field": json.dumps({key: val for key, val in artifact.items() if key != "corpus"}).encode(),
             "unsupported version": modified(schema_version=2),
             "boolean version": modified(schema_version=True),
             "float version": modified(schema_version=1.0),
