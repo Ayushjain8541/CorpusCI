@@ -1,10 +1,15 @@
+from contextlib import redirect_stderr, redirect_stdout
 import io
+import json
+from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 import traceback
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+from corpusci.__main__ import main
 from corpusci.snapshot import SnapshotError
 from corpusci.sources.s3 import S3Source
 
@@ -98,9 +103,14 @@ class S3SourceTests(unittest.TestCase):
         for listing in (pages, [list(reversed(page)) for page in reversed(pages)]):
             with self.subTest(listing=listing):
                 client = S3Client(listing, objects)
-                with sdk_patch(client):
-                    documents = S3Source(BUCKET, PREFIX).read_documents()
-                self.assertEqual(documents, {
+                with TemporaryDirectory() as temp, sdk_patch(client), redirect_stdout(io.StringIO()) as stdout:
+                    output = Path(temp) / "release.json"
+                    result = main(["capture", "s3", "--bucket", BUCKET, "--prefix", PREFIX,
+                                   "--corpus", "support", "--out", str(output)])
+                    self.assertEqual(result, 0)
+                    payload = json.loads(output.read_text(encoding="utf-8"))
+                self.assertEqual(stdout.getvalue().strip(), payload["source_sha256"])
+                self.assertEqual(payload["documents"], {
                     "nested//guide.txt": "\ufeffCafé\r\n",
                     "z.md": "Last page? No trailing newline",
                 })
@@ -116,8 +126,14 @@ class S3SourceTests(unittest.TestCase):
                     PREFIX + "a.md": ('"opaque-a-9"', b"First document"),
                     PREFIX + "b.md": ('"opaque-b-2"', failure),
                 })
-                with sdk_patch(client):
-                    self.assert_safe_failure(S3Source(BUCKET, PREFIX).read_documents, "S3")
+                with TemporaryDirectory() as temp, sdk_patch(client), redirect_stderr(io.StringIO()) as stderr:
+                    output = Path(temp) / "release.json"
+                    result = main(["capture", "s3", "--bucket", BUCKET, "--prefix", PREFIX,
+                                   "--corpus", "support", "--out", str(output)])
+                    self.assertEqual(result, 3)
+                    self.assertFalse(output.exists())
+                self.assertIn("S3", stderr.getvalue())
+                self.assertNotIn(SECRET, stderr.getvalue())
                 self.assertEqual(len(client.bodies), 1 if later_page is failure else 2)
                 self.assertTrue(all(body.closed for body in client.bodies))
 

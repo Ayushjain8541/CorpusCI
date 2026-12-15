@@ -1,5 +1,9 @@
+from contextlib import redirect_stdout
 import hashlib
+from io import StringIO
+import json
 import logging
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -8,7 +12,8 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from corpusci.snapshot import SnapshotError, source_digest
+from corpusci.__main__ import main
+from corpusci.snapshot import SnapshotError
 from corpusci.sources.postgresql import PostgreSQLSource
 
 
@@ -106,13 +111,22 @@ class PostgreSQLSourceTests(unittest.TestCase):
     def test_rows_capture_by_stable_ids(self):
         rows = [('z-doc', ' café\r\n'), ('a-doc', '')]
         driver, connection = self.fixture(rows)
-        with patch.dict(sys.modules, psycopg=driver):
-            documents = self.source.read_documents()
-        self.assertEqual(documents, {'a-doc': '', 'z-doc': ' café\r\n'})
+        output = self.query_file.with_name("release.json")
+        with (
+            patch.dict(sys.modules, psycopg=driver),
+            patch.dict(os.environ, CORPUSCI_POSTGRES_DSN=DSN),
+            redirect_stdout(StringIO()) as stdout,
+        ):
+            result = main(["capture", "postgresql", "--query-file", str(self.query_file),
+                           "--corpus", "support", "--out", str(output)])
+        self.assertEqual(result, 0)
+        payload = json.loads(output.read_text(encoding="utf-8"))
+        self.assertEqual(payload["documents"], {'a-doc': '', 'z-doc': ' café\r\n'})
         empty_hash = hashlib.sha256(b'').hexdigest()
         cafe_hash = hashlib.sha256(b' caf\xc3\xa9\r\n').hexdigest()
         expected = hashlib.sha256(f'{{"a-doc":"{empty_hash}","z-doc":"{cafe_hash}"}}'.encode()).hexdigest()
-        self.assertEqual(source_digest(documents), expected)
+        self.assertEqual(payload["source_sha256"], expected)
+        self.assertEqual(stdout.getvalue().strip(), expected)
         self.assertTrue(connection.result.closed)
         self.assertTrue(connection.closed)
 

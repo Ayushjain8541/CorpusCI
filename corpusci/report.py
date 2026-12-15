@@ -1,4 +1,4 @@
-"""Render human and machine reports for an exact candidate commit."""
+"""Render human and machine reports for checked knowledge revisions."""
 from dataclasses import asdict, dataclass
 import json
 import os
@@ -22,6 +22,25 @@ class GitRevisions:
 
 
 @dataclass(frozen=True)
+class CaptureIdentity:
+    corpus: str
+    adapter: str
+    source_sha256: str
+
+
+@dataclass(frozen=True)
+class CaptureRevisions:
+    base: CaptureIdentity | None
+    candidate: CaptureIdentity | None
+
+    @property
+    def corpus(self) -> str | None:
+        if self.base and self.candidate and self.base.corpus == self.candidate.corpus:
+            return self.base.corpus
+        return None
+
+
+@dataclass(frozen=True)
 class RunError:
     error: str
 
@@ -35,7 +54,7 @@ def _block(value: str) -> str:
     return "\n" + textwrap.indent(value, "    ", lambda _: True) + "\n"
 
 
-def _case_lines(row: CaseResult, commit: str, web_repo: str | None) -> list[str]:
+def _case_lines(row: CaseResult, evidence_root: str | None) -> list[str]:
     lines = [f"### {row.case.id}", f"- Impact: {', '.join(row.impact.reasons) or 'not selected'}"]
     if row.source is None:
         lines.append("- Source check: skipped")
@@ -63,27 +82,40 @@ def _case_lines(row: CaseResult, commit: str, web_repo: str | None) -> list[str]
         label = f"Evidence {index}, lines {evidence.start_line}–{evidence.end_line}"
         if row.source and index in row.source.citations:
             label += " (cited)"
-        if web_repo:
-            url = (f"https://github.com/{web_repo}/blob/{commit}/{quote(evidence.path, safe='/')}"
-                   f"#L{evidence.start_line}-L{evidence.end_line}")
+        if evidence_root:
+            url = f"{evidence_root}/{quote(evidence.path, safe='/')}#L{evidence.start_line}-L{evidence.end_line}"
             label = f"[{label}]({url})"
         lines.extend([label, _block(f"{evidence.path}:{evidence.start_line}-{evidence.end_line}\n{evidence.text}")])
     return lines
 
 
-def _markdown(report: RunReport | RunError, revisions: GitRevisions, web_repo: str | None) -> str:
+def _markdown(
+    report: RunReport | RunError, revisions: GitRevisions | CaptureRevisions, evidence_root: str | None,
+) -> str:
+    if isinstance(revisions, GitRevisions):
+        revision_lines = [f"Base commit: {revisions.base_commit}", f"Candidate commit: {revisions.candidate_commit}"]
+        error_revisions = f"Base: {revisions.base_commit}\nCandidate: {revisions.candidate_commit}"
+    else:
+        base, candidate = revisions.base, revisions.candidate
+        revision_lines = [f"Corpus: {revisions.corpus or 'unverified'}",
+                          f"Base adapter: {base.adapter if base else 'unverified'}",
+                          f"Candidate adapter: {candidate.adapter if candidate else 'unverified'}"]
+        error_revisions = "\n".join([
+            *revision_lines,
+            f"Base source digest: {base.source_sha256 if base else 'unverified'}",
+            f"Candidate source digest: {candidate.source_sha256 if candidate else 'unverified'}",
+        ])
     if isinstance(report, RunError):
         return "\n".join([
             "# CorpusCI — INCOMPLETE", "", "Input or configuration error",
             _block(report.error), "Revisions",
-            _block(f"Base: {revisions.base_commit}\nCandidate: {revisions.candidate_commit}"),
+            _block(error_revisions),
         ])
 
     cases = report.cases
     lines = [
         f"# CorpusCI — {report.status}", "",
-        f"- Base commit: {revisions.base_commit}",
-        f"- Candidate commit: {revisions.candidate_commit}",
+        *(f"- {line}" for line in revision_lines),
         f"- Base source digest: {report.base_source_sha256}",
         f"- Candidate source digest: {report.candidate_source_sha256}",
         f"- Base eval digest: {report.base_cases_sha256}",
@@ -112,7 +144,7 @@ def _markdown(report: RunReport | RunError, revisions: GitRevisions, web_repo: s
             lines.append("")
     lines.extend(["## Cases", ""])
     for row in cases:
-        lines.extend(_case_lines(row, revisions.candidate_commit, web_repo))
+        lines.extend(_case_lines(row, evidence_root))
         lines.append("")
     return "\n".join(lines)
 
@@ -130,13 +162,29 @@ def _atomic_text(path: Path, content: str) -> None:
 
 
 def write_report(
-    report: RunReport | RunError, output_dir: Path, revisions: GitRevisions, web_repo: str | None = None,
+    report: RunReport | RunError, output_dir: Path, revisions: GitRevisions | CaptureRevisions,
+    web_repo: str | None = None,
 ) -> None:
-    if web_repo is not None and not valid_web_repo(web_repo):
-        raise ValueError("Expected a GitHub repository as OWNER/REPO.")
+    evidence_root = None
+    if web_repo is not None:
+        if not isinstance(revisions, GitRevisions) or not valid_web_repo(web_repo):
+            raise ValueError("GitHub evidence links require Git revisions and OWNER/REPO.")
+        evidence_root = f"https://github.com/{web_repo}/blob/{revisions.candidate_commit}"
     output_dir.mkdir(parents=True, exist_ok=True)
-    data = {"schema_version": 1, **asdict(revisions), **asdict(report)}
+    if isinstance(revisions, GitRevisions):
+        metadata = {"schema_version": 1, **asdict(revisions)}
+    else:
+        base, candidate = revisions.base, revisions.candidate
+        metadata = {
+            "schema_version": 2,
+            "corpus": revisions.corpus,
+            "base_adapter": base.adapter if base else None,
+            "candidate_adapter": candidate.adapter if candidate else None,
+            "base_source_sha256": base.source_sha256 if base else None,
+            "candidate_source_sha256": candidate.source_sha256 if candidate else None,
+        }
+    data = {**metadata, **asdict(report)}
     if isinstance(report, RunError):
         data.update(status="INCOMPLETE", cases=[])
-    _atomic_text(output_dir / "report.md", _markdown(report, revisions, web_repo))
+    _atomic_text(output_dir / "report.md", _markdown(report, revisions, evidence_root))
     _atomic_text(output_dir / "report.json", json.dumps(data, ensure_ascii=False, indent=2) + "\n")

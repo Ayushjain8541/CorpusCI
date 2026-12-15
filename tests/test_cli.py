@@ -9,6 +9,8 @@ import tempfile
 import threading
 import unittest
 
+from corpusci.snapshot import source_digest
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -40,6 +42,7 @@ class CliTests(unittest.TestCase):
         self.revised_head = self.commit()
 
         self.app_calls = []
+        self.judge_calls = []
         self.app_answer = "30 days"
         self.index_digest = None
         self.judge_fault = None
@@ -56,6 +59,7 @@ class CliTests(unittest.TestCase):
                     reply = {"answer": owner.app_answer, "indexed_source_sha256": owner.index_digest}
                 elif self.path == "/v1/chat/completions":
                     data = json.loads(payload["messages"][-1]["content"])
+                    owner.judge_calls.append(data)
                     expected = data["expected_answer"]
                     if "evidence" in data:
                         supported = any(expected in evidence["text"] for evidence in data["evidence"])
@@ -101,9 +105,9 @@ class CliTests(unittest.TestCase):
         self.git("commit", "-qm", "fixture")
         return self.git("rev-parse", "HEAD")
 
-    def cli(self, *args):
-        return subprocess.run([sys.executable, "-m", "corpusci", *args], cwd=ROOT,
-                              env=self.env, text=True, capture_output=True, timeout=15)
+    def cli(self, *args, env=None):
+        return subprocess.run([sys.executable, "-S", "-m", "corpusci", *args], cwd=ROOT,
+                              env=self.env if env is None else env, text=True, capture_output=True, timeout=15)
 
     def check(self, head, name):
         out = self.repo / name
@@ -155,3 +159,127 @@ class CliTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 3, result.stderr)
                 self.assertEqual(self.report(out)["cases"][0]["source"]["error"], error)
         self.assertEqual(self.app_calls, [])
+
+    def capture_fixture(self, name, documents, *, corpus="support", adapter="s3"):
+        path = self.repo / name
+        payload = {"schema_version": 1, "corpus": corpus, "adapter": adapter,
+                   "source_sha256": source_digest(documents), "documents": documents}
+        path.write_text(json.dumps(payload), encoding="utf-8")
+        return path
+
+    def snapshot_args(self, base, head, name, *, base_cases=None):
+        return ("check", "--base-snapshot", str(base), "--head-snapshot", str(head),
+                "--base-cases", str(base_cases or self.case_file), "--head-cases", str(self.case_file),
+                "--out", str(self.repo / name))
+
+    def test_git_capture_matches_git_source_id(self):
+        captured = self.repo / "release.json"
+        result = self.cli("capture", "git", "--repo", str(self.repo), "--commit", self.head,
+                          "--corpus", "support", "--out", str(captured))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        pins = ("source-id", "--repo", str(self.repo), "--commit", self.head)
+        live_id = self.cli(*pins)
+        saved_id = self.cli("source-id", "--snapshot", str(captured), env=dict(self.env, PATH=""))
+        self.assertEqual((live_id.returncode, saved_id.returncode), (0, 0))
+        self.assertEqual(saved_id.stdout, live_id.stdout)
+        self.assertEqual(json.loads(captured.read_text())["documents"],
+                         {"docs/refunds.md": "# Refunds\nReturns qualify for 14 days.\n"})
+        self.doc.write_text("Uncommitted replacement.")
+        duplicate = self.cli("capture", "git", "--repo", str(self.repo), "--commit", self.base,
+                             "--corpus", "support", "--out", str(captured))
+        self.assertEqual(duplicate.returncode, 3, duplicate.stderr)
+        self.assertEqual(self.cli("source-id", "--snapshot", str(captured)).stdout, live_id.stdout)
+
+    def test_saved_captures_gate_a_release_without_reopening_source(self):
+        base = self.capture_fixture("base.json", {"refund.md": "Refunds within 30 days.", "old.md": "Old hours."},
+                                    adapter="postgresql")
+        head = self.capture_fixture("head.json", {"refund.md": "Refunds within 14 days.", "new.md": "New hours."})
+        base_cases = self.repo / "base-cases.jsonl"
+        self.write_case("30 days")
+        base_cases.write_bytes(self.case_file.read_bytes())
+        offline = dict(self.env, PATH="")
+        args = self.snapshot_args(base, head, "review", base_cases=base_cases)
+        review = self.cli(*args, env=offline)
+        self.assertEqual(review.returncode, 2, review.stderr)
+        self.assertEqual(self.app_calls, [])
+
+        self.write_case("14 days")
+        self.app_answer = "14 days"
+        self.index_digest = json.loads(base.read_text())["source_sha256"]
+        stale = self.cli(*self.snapshot_args(base, head, "stale", base_cases=base_cases), env=offline)
+        self.assertEqual(stale.returncode, 3, stale.stderr)
+        self.assertEqual(self.report(self.repo / "stale")["cases"][0]["app_reason"], "index_digest_mismatch")
+
+        self.index_digest = json.loads(head.read_text())["source_sha256"]
+        passed = self.cli(*self.snapshot_args(base, head, "passed", base_cases=base_cases), env=offline)
+        self.assertEqual(passed.returncode, 0, passed.stderr)
+        report = self.report(self.repo / "passed")
+        self.assertEqual((report["schema_version"], report["corpus"], report["base_adapter"],
+                          report["candidate_adapter"]), (2, "support", "postgresql", "s3"))
+        self.assertEqual(report["document_delta"],
+                         {"added": ["new.md"], "modified": ["refund.md"], "deleted": ["old.md"]})
+        self.assertNotIn("candidate_commit", report)
+        self.assertEqual(report["candidate_source_sha256"], self.index_digest)
+        self.assertEqual(report["cases"][0]["app_status"], "MATCH")
+        markdown = (self.repo / "passed/report.md").read_text()
+        self.assertIn("refund.md:1-1", markdown)
+        self.assertNotIn("github.com", markdown)
+
+    def test_intentionally_empty_head_keeps_deletion_visible(self):
+        base = self.capture_fixture("base.json", {"refund.md": "Refunds within 14 days."})
+        head = self.capture_fixture("empty.json", {})
+        result = self.cli(*self.snapshot_args(base, head, "deleted"))
+        self.assertEqual(result.returncode, 2, result.stderr)
+        report = self.report(self.repo / "deleted")
+        self.assertEqual(report["document_delta"]["deleted"], ["refund.md"])
+        self.assertEqual(report["cases"][0]["impact"]["candidate_evidence"], [])
+        self.assertEqual(self.app_calls, [])
+
+    def test_invalid_capture_is_incomplete_without_services(self):
+        base = self.capture_fixture("base.json", {"refund.md": "Old."}, adapter="postgresql")
+        head = self.capture_fixture("head.json", {"refund.md": "New."})
+        foreign = self.capture_fixture("foreign.json", {"refund.md": "Other."}, corpus="other")
+        corrupt = self.capture_fixture("corrupt.json", {"refund.md": "Saved."})
+        corrupt.write_text(corrupt.read_text().replace("Saved.", "Changed."))
+        for name, before, after, flags, corpus, base_adapter in (
+            ("tampered", corrupt, head, (), None, None),
+            ("wrong-corpus", base, foreign, (), None, "postgresql"),
+            ("missing-reviews", base, head, ("--head-reviews", str(self.repo / "missing.jsonl")), "support",
+             "postgresql"),
+        ):
+            with self.subTest(name=name):
+                result = self.cli(*self.snapshot_args(before, after, name), *flags)
+                self.assertEqual(result.returncode, 3, result.stderr)
+                report = self.report(self.repo / name)
+                self.assertEqual((report["schema_version"], report["status"], report["cases"]),
+                                 (2, "INCOMPLETE", []))
+                self.assertEqual((report["corpus"], report["base_adapter"], report["candidate_adapter"]),
+                                 (corpus, base_adapter, "s3"))
+                self.assertEqual(report["candidate_source_sha256"], json.loads(after.read_text())["source_sha256"])
+                self.assertNotIn("document_delta", report)
+        self.assertEqual(self.judge_calls + self.app_calls, [])
+
+    def test_snapshot_usage_rejects_git_flags(self):
+        base = self.capture_fixture("base.json", {"refund.md": "Old."})
+        head = self.capture_fixture("head.json", {"refund.md": "New."})
+        for flags in (("--web-repo", "example/pilot"), ("--docs-dir", "docs"), ("--repo", str(self.repo))):
+            self.assertEqual(self.cli(*self.snapshot_args(base, head, "mixed"), *flags).returncode, 2)
+        self.assertEqual(self.cli("source-id", "--snapshot", str(base), "--commit", self.base).returncode, 2)
+        self.assertFalse((self.repo / "mixed").exists())
+
+    def test_missing_backend_dependency_leaves_no_artifact(self):
+        output = self.repo / "capture.json"
+        query = self.repo / "capture.sql"
+        query.write_text("SELECT 'refund'::text AS document_id, '14 days'::text AS content;")
+        dsn = "postgresql://fixture:never-print-this@localhost/example"
+        for adapter, flags, dependency in (
+            ("postgresql", ("--query-file", str(query)), "psycopg"),
+            ("s3", ("--bucket", "fixture-bucket", "--prefix", "release/"), "boto3"),
+        ):
+            with self.subTest(adapter=adapter):
+                result = self.cli("capture", adapter, "--corpus", "support", "--out", str(output), *flags,
+                                  env=dict(self.env, CORPUSCI_POSTGRES_DSN=dsn, PYTHONPATH=""))
+                self.assertEqual(result.returncode, 3, result.stderr)
+                self.assertIn(dependency, result.stderr)
+                self.assertNotIn(dsn, result.stderr)
+                self.assertFalse(output.exists())
