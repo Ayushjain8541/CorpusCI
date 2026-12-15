@@ -4,7 +4,7 @@ cluster: delivery
 universe: live
 status: verified
 verified_at: 2026-12-15
-verified_revision: 25f3073ddc
+verified_revision: 95542c91de
 entity: ../../../corpusci/report.py
 description: Structured results, human evidence, and exit status.
 ---
@@ -20,7 +20,7 @@ The caller needs a durable decision and enough evidence to distinguish a skipped
 ## Shape
 
 - Aggregation prioritizes incomplete checks over mismatches over unresolved expectation reviews. See [`gate.py:69–91`](../../../corpusci/gate.py#L69-L91) and the [exit code mapping](../../../corpusci/report.py#L14).
-- Git reports retain schema v1 and real commit IDs. Saved-capture reports use schema v2 with corpus, adapter names and the verified source digests. Input/configuration errors produce an incomplete report rather than fabricated case results. See [`report.py:92–149`](../../../corpusci/report.py#L92-L149) and [`report.py:164–190`](../../../corpusci/report.py#L164-L190).
+- Git reports retain schema v1 and real commit IDs. Saved-capture reports use schema v2 with corpus, adapter names and the verified source digests. Input/configuration errors produce an incomplete report rather than fabricated case results. See [`report.py:95–152`](../../../corpusci/report.py#L95-L152) and [`report.py:167–193`](../../../corpusci/report.py#L167-L193).
 
 ## Connected to
 
