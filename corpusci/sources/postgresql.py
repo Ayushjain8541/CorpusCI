@@ -1,4 +1,5 @@
 """Capture exact document text from one trusted PostgreSQL query."""
+from contextlib import closing
 from pathlib import Path
 
 from corpusci.snapshot import SnapshotError
@@ -26,10 +27,14 @@ class PostgreSQLSource:
                 query = query_file.read()
         except (OSError, UnicodeError):
             raise SnapshotError('Cannot read PostgreSQL query from a UTF-8 SQL file.') from None
+        if '\0' in query:
+            raise SnapshotError('PostgreSQL query file must not contain NUL characters.')
 
         documents: dict[str, str] = {}
         try:
-            with psycopg.connect(self._dsn, connect_timeout=_CONNECT_TIMEOUT) as connection:
+            # Closing this dedicated connection aborts its read-only transaction
+            # without a rollback call that could log raw driver diagnostics.
+            with closing(psycopg.connect(self._dsn, connect_timeout=_CONNECT_TIMEOUT)) as connection:
                 connection.read_only = True
                 with connection.cursor() as cursor:
                     # The extended protocol rejects more than one SQL statement.

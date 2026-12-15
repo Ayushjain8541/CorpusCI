@@ -1,4 +1,5 @@
 import hashlib
+import logging
 from pathlib import Path
 import sys
 import tempfile
@@ -24,7 +25,8 @@ class Cursor:
     def __init__(self, connection, rows, columns, rejection):
         self.connection = connection
         self.rows = iter(rows)
-        self.description = (
+        self.description = None
+        self._description = (
             [SimpleNamespace(name=name, type_code=oid) for name, oid in columns]
             if columns is not None else None
         )
@@ -43,12 +45,15 @@ class Cursor:
         assert query == self.connection.query, 'execute the original SQL file text'
         if self.rejection is not None:
             raise self.rejection
+        self.description = self._description
 
     def __iter__(self):
         return self.rows
 
 
 class Connection:
+    rollback_error = None
+
     def __init__(self, query, rows, columns, rejection):
         self.query = query
         self.read_only = None
@@ -58,7 +63,12 @@ class Connection:
     def __enter__(self):
         return self
 
-    def __exit__(self, *_):
+    def __exit__(self, exc_type, *_):
+        if exc_type is not None and self.rollback_error is not None:
+            logging.getLogger('psycopg').warning('error on rollback: %s', self.rollback_error)
+        self.close()
+
+    def close(self):
         self.closed = True
 
     def cursor(self):
@@ -133,7 +143,12 @@ class PostgreSQLSourceTests(unittest.TestCase):
         driver, connection = self.fixture(
             query=query, rejection=DriverError(f'cannot INSERT in a read-only transaction: {query} ({DSN})'),
         )
-        with patch.dict(sys.modules, psycopg=driver), self.assertRaises(SnapshotError) as raised:
+        connection.rollback_error = DriverError(f'rollback failed for {DSN}')
+        with (
+            patch.dict(sys.modules, psycopg=driver),
+            self.assertNoLogs('psycopg', level='WARNING'),
+            self.assertRaises(SnapshotError) as raised,
+        ):
             self.source.read_documents()
         rendered = ''.join(traceback.format_exception(raised.exception))
         for secret in (query, DSN, 'secret-password', 'private text'):
@@ -141,6 +156,17 @@ class PostgreSQLSourceTests(unittest.TestCase):
             self.assertNotIn(secret, repr(self.source))
         self.assertTrue(connection.result.closed)
         self.assertTrue(connection.closed)
+
+    def test_refuses_embedded_nul_before_connecting(self):
+        self.query_file.write_bytes(QUERY.encode('utf-8') + b'\x00-- private SQL')
+
+        def connect(*_, **__):
+            self.fail('must reject NUL in the query before connecting')
+
+        driver = SimpleNamespace(connect=connect, Error=DriverError)
+        with patch.dict(sys.modules, psycopg=driver), self.assertRaisesRegex(SnapshotError, 'NUL') as raised:
+            self.source.read_documents()
+        self.assertNotIn('private SQL', ''.join(traceback.format_exception(raised.exception)))
 
     def test_connection_failure_keeps_credentials_out_of_errors(self):
         def connect(*_, **__):
