@@ -50,7 +50,13 @@ def _signature(docs: dict[str, str], chunks: list[Chunk]) -> list[tuple[str, str
 def _source_evidence(chunk: Chunk, docs: dict[str, str]) -> Evidence:
     span = chunk.span
     doc = docs[span.path]
-    excerpt = doc[span.start:span.end].rstrip("\n")
+    end = span.end
+    while end > span.start and doc[end - 1] == "\n":
+        end -= 1
+    # A CR paired with the LF at the boundary is a delimiter, not excerpt content.
+    if span.start < end < len(doc) and doc[end - 1] == "\r" and doc[end] == "\n":
+        end -= 1
+    excerpt = doc[span.start:end]
     start_line = doc.count("\n", 0, span.start) + 1
     return Evidence(span.path, start_line, start_line + excerpt.count("\n"), excerpt)
 

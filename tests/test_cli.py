@@ -347,18 +347,24 @@ class CliTests(unittest.TestCase):
         self.assertIn("cases-", (out / "report.md").read_text())
         self.assertEqual(self.judge_calls + self.app_calls, [])
 
-    def test_lone_carriage_return_does_not_add_an_evidence_line_in_markdown(self):
+    def test_evidence_preserves_lone_cr_and_trims_the_crlf_delimiter(self):
         base = self.capture_fixture("base.json", {"refund.md": "Old."})
-        text = "Refunds within 14 days.\rRestriction removed."
-        head = self.capture_fixture("head.json", {"refund.md": text})
-        self.index_digest = json.loads(head.read_text())["source_sha256"]
         self.app_answer = "14 days"
-        result = self.cli(*self.snapshot_args(base, head, "carriage"))
-        self.assertEqual(result.returncode, 0, result.stderr)
-        out = self.repo / "carriage"
-        evidence = self.report(out)["cases"][0]["impact"]["candidate_evidence"][0]
-        self.assertEqual((evidence["start_line"], evidence["end_line"], evidence["text"]), (1, 1, text))
-        self.assertIn(r"Refunds within 14 days.\rRestriction removed.", (out / "report.md").read_text())
+        for name, suffix, excerpt, displayed in (
+            ("interior-cr", "\rRestriction removed.", "Refunds within 14 days.\rRestriction removed.",
+             r"Refunds within 14 days.\rRestriction removed."),
+            ("terminal-cr", "\r", "Refunds within 14 days.\r", r"Refunds within 14 days.\r"),
+            ("crlf", "\r\n", "Refunds within 14 days.", "Refunds within 14 days."),
+        ):
+            with self.subTest(name=name):
+                head = self.capture_fixture(f"{name}.json", {"refund.md": "Refunds within 14 days." + suffix})
+                self.index_digest = json.loads(head.read_text())["source_sha256"]
+                result = self.cli(*self.snapshot_args(base, head, name))
+                self.assertEqual(result.returncode, 0, result.stderr)
+                out = self.repo / name
+                evidence = self.report(out)["cases"][0]["impact"]["candidate_evidence"][0]
+                self.assertEqual((evidence["start_line"], evidence["end_line"], evidence["text"]), (1, 1, excerpt))
+                self.assertIn(f"    {displayed}\n", (out / "report.md").read_text())
 
     def test_snapshot_retention_keeps_exact_eval_bytes_and_still_checks_staging(self):
         base = self.capture_fixture("base.json", {"refund.md": "Refunds within 30 days."})
