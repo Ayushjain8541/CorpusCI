@@ -47,7 +47,7 @@ class S3Client:
                 continue
             yield {"Contents": [{"Key": PREFIX + key, "ETag": etag} for key, etag in page]}
 
-    def get_object(self, *, Bucket, Key, IfMatch=None):
+    def get_object(self, *, Bucket, Key, IfMatch):
         if Bucket != BUCKET:
             raise AssertionError(Bucket)
         if any(not body.closed for body in self.bodies):
@@ -55,7 +55,7 @@ class S3Client:
         if Key not in self.objects:
             raise OSError(f"NoSuchKey: {Key}, {SECRET}")
         etag, content = self.objects[Key]
-        if IfMatch is not None and IfMatch != etag:
+        if IfMatch is None or IfMatch != etag:
             raise OSError(f"PreconditionFailed: {Key}, {etag}, {SECRET}")
         body = ObjectBody(content)
         self.bodies.append(body)
