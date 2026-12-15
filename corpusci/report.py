@@ -51,6 +51,9 @@ def valid_web_repo(repo: str) -> bool:
 
 def _block(value: str) -> str:
     # Indent every physical line, including blank lines. Candidate text never becomes Markdown.
+    # Evidence line ranges count LF; show lone CR without introducing a displayed line.
+    if "\r" in value:
+        value = value.replace("\r\n", "\n").replace("\r", r"\r")
     return "\n" + textwrap.indent(value, "    ", lambda _: True) + "\n"
 
 

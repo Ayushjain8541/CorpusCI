@@ -169,7 +169,7 @@ def _run_check(args: argparse.Namespace, app_url: str | None, *, snapshot_mode: 
         app = HttpApp(app_url or _require_config("CORPUSCI_APP_URL"), os.environ.get("CORPUSCI_APP_TOKEN"))
         report = run(before, after, judge.complete, app.answer)
     except (SnapshotError, JudgeError, AppError) as error:
-        report = RunError(str(error))
+        report = RunError(str(error).encode("utf-8", errors="backslashreplace").decode("utf-8"))
 
     try:
         write_report(report, args.out, revisions, web_repo)

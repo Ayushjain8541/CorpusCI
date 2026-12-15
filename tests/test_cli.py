@@ -1,5 +1,8 @@
+from contextlib import redirect_stdout
+from hashlib import sha256
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from io import StringIO
 import os
 from pathlib import Path
 from socketserver import TCPServer
@@ -8,7 +11,9 @@ import sys
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
 
+from corpusci.__main__ import main
 from corpusci.snapshot import source_digest
 
 
@@ -315,3 +320,65 @@ class CliTests(unittest.TestCase):
                 self.assertIn(dependency, result.stderr)
                 self.assertNotIn("never-print-this", result.stdout + result.stderr)
                 self.assertFalse(output.exists())
+
+    def test_invalid_cases_at_non_utf8_path_still_get_an_incomplete_report(self):
+        base = self.capture_fixture("base.json", {"refund.md": "Old."})
+        head = self.capture_fixture("head.json", {"refund.md": "New."})
+        path = self.repo / "cases-\udcff.jsonl"
+        read_bytes = Path.read_bytes
+
+        def read_fixture(file):
+            # Some filesystems cannot create a filename that decodes with surrogateescape.
+            if file == path:
+                return b"not JSON\n"
+            return read_bytes(file)
+
+        with patch.object(Path, "read_bytes", read_fixture), redirect_stdout(StringIO()) as stdout:
+            outcome = main(self.snapshot_args(base, head, "bad-label", head_cases=path))
+
+        self.assertEqual(outcome, 3)
+        self.assertEqual(stdout.getvalue().strip(), "INCOMPLETE")
+        out = self.repo / "bad-label"
+        report = self.report(out)
+        self.assertEqual((report["schema_version"], report["status"], report["cases"]), (2, "INCOMPLETE", []))
+        self.assertEqual(report["base_source_sha256"], json.loads(base.read_text())["source_sha256"])
+        self.assertEqual(report["candidate_source_sha256"], json.loads(head.read_text())["source_sha256"])
+        self.assertIn("cases-", report["error"])
+        self.assertIn("cases-", (out / "report.md").read_text())
+        self.assertEqual(self.judge_calls + self.app_calls, [])
+
+    def test_lone_carriage_return_does_not_add_an_evidence_line_in_markdown(self):
+        base = self.capture_fixture("base.json", {"refund.md": "Old."})
+        text = "Refunds within 14 days.\rRestriction removed."
+        head = self.capture_fixture("head.json", {"refund.md": text})
+        self.index_digest = json.loads(head.read_text())["source_sha256"]
+        self.app_answer = "14 days"
+        result = self.cli(*self.snapshot_args(base, head, "carriage"))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        out = self.repo / "carriage"
+        evidence = self.report(out)["cases"][0]["impact"]["candidate_evidence"][0]
+        self.assertEqual((evidence["start_line"], evidence["end_line"], evidence["text"]), (1, 1, text))
+        self.assertIn(r"Refunds within 14 days.\rRestriction removed.", (out / "report.md").read_text())
+
+    def test_snapshot_retention_keeps_exact_eval_bytes_and_still_checks_staging(self):
+        base = self.capture_fixture("base.json", {"refund.md": "Refunds within 30 days."})
+        head = self.capture_fixture("head.json", {"refund.md": "Refunds within 14 days."})
+        self.write_case("30 days")
+        case_digest = sha256(self.case_file.read_bytes()).hexdigest()
+        review = self.cli(*self.snapshot_args(base, head, "needs-retention"))
+        self.assertEqual(review.returncode, 2, review.stderr)
+        key = self.report(self.repo / "needs-retention")["cases"][0]["source"]["review_key"]
+        reason = "Grandfathered orders retain the earlier window."
+        record = {"id": "refund", "review_key": key, "reason": reason}
+        content = (json.dumps(record) + " \r\n").encode("utf-8")
+        reviews = self.repo / "approved.jsonl"
+        reviews.write_bytes(content)
+        self.index_digest = json.loads(head.read_text())["source_sha256"]
+        result = self.cli(*self.snapshot_args(base, head, "retained"), "--head-reviews", str(reviews))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = self.report(self.repo / "retained")
+        self.assertEqual((report["base_cases_sha256"], report["candidate_cases_sha256"]), (case_digest, case_digest))
+        self.assertEqual(report["candidate_retentions_sha256"], sha256(content).hexdigest())
+        self.assertEqual(report["cases"][0]["retention_reason"], reason)
+        self.assertEqual(report["cases"][0]["app_status"], "MATCH")
+        self.assertEqual([call["source_sha256"] for call in self.app_calls], [self.index_digest])
